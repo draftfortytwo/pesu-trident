@@ -188,15 +188,15 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .hint-arrow{position:relative;width:28px;height:28px;display:grid;place-items:center;color:var(--navy);transition:color .35s var(--ease)}
 .hint-arrow::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--orange);transform:scale(0);transition:transform .45s var(--ease)}
 .hint-arrow svg{position:relative;width:15px;height:15px;transition:transform .45s var(--ease)}
-.track:hover .hint-text::after,.track:focus-visible .hint-text::after{transform:scaleX(1)}
-.track:hover .hint-arrow,.track:focus-visible .hint-arrow{color:#fff}
-.track:hover .hint-arrow::before,.track:focus-visible .hint-arrow::before{transform:scale(1)}
-.track:hover .hint-arrow svg,.track:focus-visible .hint-arrow svg{transform:rotate(-45deg)}
+.track:hover .hint-text::after,.track:focus-visible .hint-text::after,.track.is-active .hint-text::after{transform:scaleX(1)}
+.track:hover .hint-arrow,.track:focus-visible .hint-arrow,.track.is-active .hint-arrow{color:#fff}
+.track:hover .hint-arrow::before,.track:focus-visible .hint-arrow::before,.track.is-active .hint-arrow::before{transform:scale(1)}
+.track:hover .hint-arrow svg,.track:focus-visible .hint-arrow svg,.track.is-active .hint-arrow svg{transform:rotate(-45deg)}
 /* icons fill solid on hover */
 .track-icon .f,.track-icon .d{transition:fill .4s var(--ease),stroke .4s var(--ease)}
-.track:hover .track-icon .f,.track:focus-visible .track-icon .f{fill:var(--navy)}
-.track:hover .track-icon .d,.track:focus-visible .track-icon .d{stroke:#fff}
-.track:hover,.track:focus-visible{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 40px -22px rgba(20,24,32,.18),0 4px 12px -6px rgba(20,24,32,.08);border-color:rgba(20,24,32,.12);z-index:1}
+.track:hover .track-icon .f,.track:focus-visible .track-icon .f,.track.is-active .track-icon .f{fill:var(--navy)}
+.track:hover .track-icon .d,.track:focus-visible .track-icon .d,.track.is-active .track-icon .d{stroke:#fff}
+.track:hover,.track:focus-visible,.track.is-active{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 40px -22px rgba(20,24,32,.18),0 4px 12px -6px rgba(20,24,32,.08);border-color:rgba(20,24,32,.12);z-index:1}
 .tracks-foot{margin-top:clamp(36px,4vw,56px)}
 @media (max-width:1100px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:960px){.sec-head{grid-template-columns:minmax(0,1fr);align-items:start}}

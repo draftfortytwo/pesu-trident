@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { tracks } from '@/content/site';
 import { Arrow, TrackIcon } from '../Icons';
-import { gsap, useGSAP, revealIn, MOTION_OK } from '@/lib/gsap';
+import { gsap, ScrollTrigger, useGSAP, revealIn, MOTION_OK } from '@/lib/gsap';
 
 export function TrackCard({ t }: { t: (typeof tracks)[number] }) {
   return (
@@ -29,7 +29,14 @@ export function TrackCard({ t }: { t: (typeof tracks)[number] }) {
 export default function Tracks() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
-    gsap.matchMedia().add(MOTION_OK, () => revealIn(root.current!));
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => revealIn(root.current!));
+    // phones and touch screens have no hover: the card crossing the middle of the screen takes on the hover look
+    mm.add('(hover: none), (max-width: 760px)', () => {
+      root.current!.querySelectorAll<HTMLElement>('.track').forEach(card => {
+        ScrollTrigger.create({ trigger: card, start: 'top 55%', end: 'bottom 55%', toggleClass: { targets: card, className: 'is-active' } });
+      });
+    });
   }, { scope: root });
 
   return (
