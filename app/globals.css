@@ -84,7 +84,7 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .hero h1{margin:0;font-weight:300;line-height:1}
 .pesu{display:block;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:.04em;line-height:1;color:var(--navy);margin-bottom:2px}
 .hero-title{display:block;font-size:clamp(52px,7vw,116px);font-weight:700;letter-spacing:-.01em;line-height:.92;color:var(--navy);margin-left:-.04em;white-space:nowrap}
-.year{display:inline-block;font-size:clamp(20px,1.9vw,27px);font-weight:700;letter-spacing:.02em;line-height:1;color:var(--orange-text);background:#FFE8D1;border-radius:999px;padding:9px 20px 10px;margin-top:16px}
+.year{display:inline-block;font-size:clamp(14px,1.33vw,19px);font-weight:700;letter-spacing:.02em;line-height:1;color:var(--orange-text);background:#FFE8D1;border-radius:6px;padding:6px 12px 7px;margin-top:8px}
 .rule{width:88px;height:1px;background:var(--orange);margin:clamp(24px,2.6vw,34px) 0;transform-origin:0 50%}
 .acronym .cap{font-weight:500;color:var(--navy);transition:color .6s var(--ease)}
 .acronym .cap.lit{color:var(--orange-text)}

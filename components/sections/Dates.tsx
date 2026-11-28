@@ -46,18 +46,23 @@ export default function Dates() {
       if (!wide) {
         items.forEach(i => { i.style.left = i.style.top = ''; });
         tl.style.height = '';
-        const H = tl.clientHeight || 1;
-        fracs = items.map(i => (i.offsetTop + 14) / H);
+        // the vertical line runs from the first marker to the last
+        const first = items[0].offsetTop + 14, lastDot = items[items.length - 1].offsetTop + 14;
+        const span = Math.max(lastDot - first, 1);
+        tl.querySelectorAll<HTMLElement>('.tl-track, .tl-fill').forEach(l => { l.style.top = first + 'px'; l.style.bottom = 'auto'; l.style.height = span + 'px'; });
+        fracs = items.map(i => (i.offsetTop + 14 - first) / span);
         return;
       }
+      tl.querySelectorAll<HTMLElement>('.tl-track, .tl-fill').forEach(l => { l.style.top = l.style.bottom = l.style.height = ''; });
       const r = 104, y0 = 14, y = (k: number) => y0 + k * 2 * r;
-      const d = `M 0 ${y(0)} H ${W - r} A ${r} ${r} 0 0 1 ${W - r} ${y(1)} H ${r} A ${r} ${r} 0 0 0 ${r} ${y(2)} H ${W}`;
+      const xL = r + 14, xR = Math.max(Math.round(W * .55), xL + 360);
+      // the path ends at the last milestone, not at the edge
+      const d = `M 0 ${y(0)} H ${W - r} A ${r} ${r} 0 0 1 ${W - r} ${y(1)} H ${r} A ${r} ${r} 0 0 0 ${r} ${y(2)} H ${xR}`;
       track.setAttribute('d', d);
       fill.setAttribute('d', d);
       svg.setAttribute('height', String(y(2) + 20));
-      const arc = Math.PI * r, L1 = W - r, L2 = W - 2 * r, L3 = W - r;
+      const arc = Math.PI * r, L1 = W - r, L2 = W - 2 * r, L3 = xR - r;
       total = L1 + arc + L2 + arc + L3;
-      const xL = r + 14, xR = Math.max(Math.round(W * .55), xL + 360);
       // two stops per row; the middle row runs right to left, so its first stop is on the right
       const stops: [number, number][] = [[0, xL], [0, xR], [1, xR], [1, xL], [2, xL], [2, xR]];
       fracs = stops.map(([row, x], i) => {
