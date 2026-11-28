@@ -60,7 +60,8 @@ export default function CallForPapers() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <p className="eyebrow" data-reveal>What we&apos;re looking for</p>
+              <span className="sec-num" aria-hidden="true" data-parallax>01</span>
+              <p className="eyebrow eyebrow--plain" data-reveal>What we&apos;re looking for</p>
               <h2 id="fit-title" className="statement" data-reveal>A clear technical <strong>contribution.</strong></h2>
             </div>
             <p className="sec-intro" data-reveal>{cfp.primaryArea}</p>
@@ -83,7 +84,8 @@ export default function CallForPapers() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <p className="eyebrow" data-reveal>Tracks and topics</p>
+              <span className="sec-num" aria-hidden="true" data-parallax>02</span>
+              <p className="eyebrow eyebrow--plain" data-reveal>Tracks and topics</p>
               <h2 id="cfp-tracks-title" className="statement" data-reveal>Four tracks, <strong>every topic.</strong></h2>
             </div>
             <p className="sec-intro" data-reveal>{cfp.indicative}</p>
@@ -118,7 +120,8 @@ export default function CallForPapers() {
           <ReviewStack
             items={cfp.review}
             head={<>
-              <p className="eyebrow" data-reveal>Review process</p>
+              <span className="sec-num" aria-hidden="true" data-parallax>03</span>
+              <p className="eyebrow eyebrow--plain" data-reveal>Review process</p>
               <h2 id="review-title" className="statement" data-reveal>How papers are <strong>reviewed.</strong></h2>
             </>}
           />
@@ -130,7 +133,8 @@ export default function CallForPapers() {
         <div className="wrap">
           <div className="format-grid">
             <div>
-              <p className="eyebrow" data-reveal>Paper format and language</p>
+              <span className="sec-num" aria-hidden="true" data-parallax>04</span>
+              <p className="eyebrow eyebrow--plain" data-reveal>Paper format and language</p>
               <h2 id="format-title" className="statement" data-reveal>Six pages, <strong>IEEE template.</strong></h2>
               <ul className="format-list" data-stagger>
                 {cfp.format.map(x => <li key={x}><Check />{x}</li>)}
@@ -156,7 +160,8 @@ export default function CallForPapers() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <p className="eyebrow" data-reveal>Code of ethics</p>
+              <span className="sec-num" aria-hidden="true" data-parallax>05</span>
+              <p className="eyebrow eyebrow--plain" data-reveal>Code of ethics</p>
               <h2 id="ethics-title" className="statement" data-reveal>What we ask of <strong>every participant.</strong></h2>
             </div>
           </div>

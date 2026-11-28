@@ -424,6 +424,12 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .format-aside p{margin:0;font-size:16px;font-weight:400;line-height:1.55;color:#2E3D5C}
 .format-aside .btn{justify-self:start}
 
+/* CfP section titles: big outlined numeral behind the heading, plain label */
+:has(> .sec-num){position:relative;isolation:isolate}
+.sec-num{position:absolute;z-index:-1;top:-.3em;left:-.05em;font-size:clamp(130px,15vw,230px);font-weight:700;line-height:1;letter-spacing:-.04em;color:rgba(0,45,116,.035);-webkit-text-stroke:1.5px rgba(0,45,116,.22);pointer-events:none;user-select:none;font-variant-numeric:tabular-nums}
+.eyebrow--plain{background:none;padding:0;border-radius:0;font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-text);margin-bottom:20px}
+@media (max-width:600px){.sec-num{top:-.36em;-webkit-text-stroke-width:1.2px}}
+
 /* review: plain grid by default, a pinned deck when motion is on */
 .review-side{margin-bottom:clamp(44px,5vw,72px)}
 .review-progress{display:none}
