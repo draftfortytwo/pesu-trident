@@ -31,6 +31,11 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // let other pinned elements (e.g. the track pills) follow the header up and down
+  useEffect(() => {
+    document.documentElement.classList.toggle('hdr-hidden', hidden && !open);
+  }, [hidden, open]);
+
   // close the menu when the page changes
   useEffect(() => { setOpen(false); }, [pathname]);
 

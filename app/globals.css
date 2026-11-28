@@ -365,3 +365,77 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .track-nav a:hover{background:#FFE8D1;border-color:#FFD2A6}
 .track-nav a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
 @media (max-width:900px){.track-page-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- call for papers ---------- */
+.cfp-hero .statement{max-width:18ch}
+.cfp-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.cfp-glance{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:clamp(24px,2.6vw,32px);margin-top:8px}
+.cfp-glance h2{font-size:15px;font-weight:500;color:var(--orange-text);margin:0 0 6px}
+.cfp-scope{margin-top:26px;max-width:64ch}
+.cfp-scope p{font-size:clamp(17px,1.4vw,19px);font-weight:400;line-height:1.65;color:#2E3D5C;margin:0 0 .9em}
+.cfp-scope p:last-child{color:var(--ink);font-weight:500;margin:0}
+.cfp-facts{margin:0}
+.cfp-facts > div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.cfp-facts dt{font-size:14px;font-weight:400;color:var(--ink-soft)}
+.cfp-facts dd{margin:0;font-size:clamp(17px,1.4vw,20px);font-weight:700;color:var(--navy);letter-spacing:-.01em;text-align:right}
+.cfp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+.cfp-fit{background:var(--ivory)}
+.fit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.fit-card{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:clamp(24px,2.6vw,32px)}
+.fit-card h3{font-size:clamp(20px,1.7vw,23px);font-weight:700;color:var(--navy);margin:0 0 16px}
+.fit-card ul{list-style:none;margin:0;padding:0}
+.fit-card li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--hair);font-size:16px;font-weight:400;line-height:1.5;color:var(--ink)}
+.fit-card li svg{flex:none;width:22px;height:22px;border-radius:50%;padding:2px;margin-top:1px}
+.fit-card--yes li svg{color:#fff;background:var(--orange)}
+.fit-card--no li svg{color:var(--ink-soft);background:rgba(0,45,116,.08)}
+
+.cfp-tracks{background:var(--white)}
+.track-jump-bar{position:sticky;top:var(--header-h);z-index:20;margin:0 calc(50% - 50vw) clamp(24px,3vw,40px);background:rgba(251,249,245,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);transition:top .45s var(--ease)}
+.hdr-hidden .track-jump-bar{top:0}
+.track-jump{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-block:12px}
+.track-jump::-webkit-scrollbar{display:none}
+.track-jump a{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--hair);background:#fff;color:var(--navy);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.track-jump a span{color:var(--orange-text);transition:color .35s var(--ease)}
+.track-jump a:hover{border-color:rgba(0,45,116,.25)}
+.track-jump a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+.track-jump a[aria-current] span{color:#FFB46B}
+.cfp-track{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);padding:clamp(36px,4vw,56px) 0;border-top:1px solid var(--hair);scroll-margin-top:calc(var(--header-h) + 80px)}
+.cfp-track:first-child{border-top:0;padding-top:8px}
+.cfp-track-head .track-icon{margin-bottom:16px}
+.cfp-track-head h3{font-size:clamp(26px,2.6vw,36px);font-weight:700;line-height:1.1;letter-spacing:-.01em;color:var(--navy);margin:8px 0 12px}
+.cfp-track-head p{margin:0 0 22px;font-size:16.5px;font-weight:400;line-height:1.6;color:#2E3D5C;max-width:44ch}
+.cfp-track-head .track-chairs{margin:0 0 22px}
+
+.cfp-review{background:var(--ivory)}
+.review-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.review-card{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:24px}
+.review-num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#FFE8D1;color:var(--orange-text);font-size:15px;font-weight:700}
+.review-card h3{font-size:19px;font-weight:700;color:var(--navy);margin:16px 0 8px}
+.review-card p{margin:0;font-size:15.5px;font-weight:400;line-height:1.55;color:#2E3D5C}
+
+.cfp-format{background:var(--white)}
+.format-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.format-list{list-style:none;margin:28px 0 0;padding:0}
+.format-list li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--hair);font-size:16.5px;font-weight:400;line-height:1.55;color:var(--ink)}
+.format-list li svg{flex:none;width:22px;height:22px;border-radius:50%;padding:2px;color:#fff;background:var(--navy);margin-top:1px}
+.format-aside{background:#FFF0E0;border-radius:20px;padding:clamp(24px,2.6vw,32px);display:grid;gap:22px;position:sticky;top:calc(var(--header-h) + 24px)}
+.format-aside h3{font-size:19px;font-weight:700;color:var(--navy);margin:0 0 6px}
+.format-aside p{margin:0;font-size:16px;font-weight:400;line-height:1.55;color:#2E3D5C}
+.format-aside .btn{justify-self:start}
+
+.cfp-ethics{background:var(--ivory)}
+.ethics-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,64px)}
+.ethics-list li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--hair);font-size:16.5px;font-weight:400;line-height:1.55;color:var(--ink)}
+.ethics-list li span{font-size:14px;font-weight:500;color:var(--orange-text);min-width:2ch}
+
+@media (max-width:960px){
+  .cfp-hero-grid{grid-template-columns:minmax(0,1fr)}
+  .fit-grid,.cfp-track,.format-grid{grid-template-columns:minmax(0,1fr)}
+  .review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .format-aside{position:static}
+  .ethics-list{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .review-grid{grid-template-columns:minmax(0,1fr)}
+}

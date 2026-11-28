@@ -39,7 +39,6 @@ export const nav: NavItem[] = [
 export const comingSoon: Record<string, { title: string; intro: string }> = {
   'about-pes': { title: 'About PES', intro: 'PES University, its research centres C-ISFCR and C-IoT, the campus and how to reach it.' },
   committee: { title: 'Committee', intro: 'The chief patron, patrons, advisors, general and technical chairs, and the chairs of each track.' },
-  'call-for-papers': { title: 'Call for Papers', intro: 'The full scope of the conference, every topic in each of the four tracks, the review process and the code of ethics.' },
   submission: { title: 'Submission', intro: 'Step-by-step guidelines: the IEEE template, Microsoft CMT, anonymity, IEEE PDF eXpress, the copyright form and presentation.' },
   registration: { title: 'Registration', intro: 'Fees by category, what registration includes, how to pay and the early-bird deadline.' },
   'key-speakers': { title: 'Key Speakers', intro: 'Keynote speakers from academia, industry and government, with their talks.' },
@@ -71,27 +70,111 @@ export type Track = {
   icon: 'shield' | 'grid' | 'chip' | 'globe';
   chair: string;
   coChair: string;
+  summary: string;
   topics: string[];
 };
 
 export const tracks: Track[] = [
   {
     id: '01', name: 'Trustworthy Systems', icon: 'shield', chair: 'Dr. Shruti Jadon', coChair: 'Dr. Sapna VM',
-    topics: ['Network security, zero trust, IDS and IPS', 'Post-quantum and lightweight cryptography', 'Blockchain and decentralised identity', 'Software, cloud and supply-chain security', 'Deepfake, media and digital forensics', 'Malware analysis, biometrics and privacy'],
+    summary: 'Security, cryptography, blockchain, privacy and digital trust across networks, software, cloud and mobile.',
+    topics: [
+      'Network and communication security, including zero trust, IDS/IPS and DDoS',
+      'Cryptography, including post-quantum and lightweight cryptography',
+      'Blockchain, distributed ledger technology and decentralised identity',
+      'Software, cloud and mobile security, DevSecOps and supply-chain security',
+      'Deepfake and media forensics',
+      'Digital, network and cloud forensics, and evidence integrity',
+      'Malware analysis',
+      'Biometrics and digital identity',
+      'Privacy',
+    ],
   },
   {
     id: '02', name: 'Resilient Infrastructure', icon: 'grid', chair: 'Dr. Adithya B', coChair: 'Dr. Ashok KP',
-    topics: ['Cyber-physical systems and OT security', 'ICS, SCADA, smart grid and AMI security', 'Industry 4.0 and 5.0', 'Critical-infrastructure protection', 'Digital twins', 'Fault-tolerant and self-healing systems'],
+    summary: 'Cyber-physical and critical-infrastructure security, digital forensics, incident response, and dependable, fault-tolerant systems.',
+    topics: [
+      'Cyber-physical systems and OT security',
+      'ICS, SCADA, smart grid and AMI security',
+      'Industry 4.0 and 5.0, and critical-infrastructure protection',
+      'Digital twins',
+      'Dependable, fault-tolerant and self-healing systems',
+    ],
   },
   {
     id: '03', name: 'Intelligent Systems', icon: 'chip', chair: 'Dr. Roopa R', coChair: 'Dr. Swetha P',
-    topics: ['Trustworthy, explainable and governed AI', 'Robust and adversarial machine learning', 'AI for security, SOC and SIEM analytics', 'Threat intelligence and incident response', 'Security of AI and LLM-agent safety', 'Autonomous vehicles, robotics and UAVs'],
+    summary: 'Trustworthy AI, AI for security and the security of AI, plus autonomous and edge intelligence.',
+    topics: [
+      'Trustworthy and responsible AI, explainability and AI governance',
+      'Robust and adversarial machine learning',
+      'AI and ML for security: intrusion, malware, phishing, anomaly and fraud detection',
+      'Zero-day attacks, incident response, threat intelligence, and SOC and SIEM analytics',
+      'Security of AI: poisoning, model extraction, generative-AI misuse, LLM-agent safety and guardrails',
+      'Autonomous vehicles, robotics and UAVs',
+    ],
   },
   {
     id: '04', name: 'Digital Ecosystems and Networks', icon: 'globe', chair: 'Dr. Nagasundari S', coChair: 'Dr. Radhika',
-    topics: ['IoT and IIoT architectures and security', 'Edge and fog computing, TinyML', '5G, 6G and non-terrestrial networks', 'Green networking', 'Digital public infrastructure', 'Climate, water and disaster resilience'],
+    summary: 'IoT, edge, 5G/6G, non-terrestrial networks, and sustainable, humanitarian and societal digital infrastructure.',
+    topics: [
+      'IoT and IIoT architectures, platforms and security',
+      'Edge and fog computing, and TinyML',
+      '5G, 6G, non-terrestrial and satellite-integrated networks',
+      'Network communication and network hardware/software attacks, ethical and malicious',
+      'Green and energy-efficient networking',
+      'Digital public infrastructure and humanitarian technology',
+      'Smart agriculture, water, waste, climate and disaster resilience',
+    ],
   },
 ];
+
+/** Call for Papers page */
+export const cfp = {
+  scope: [
+    'TRIDENT builds on the strengths of PES University’s Center for Information Security, Forensics and Cyber Resilience and its Center for Internet of Things. It showcases the convergence of cybersecurity, cyber-physical systems, AI, IT–IoT–OT, digital forensics and resilient digital infrastructure, along with the sustainability of these technologies.',
+    'The conference seeks original, unpublished, technically rigorous research in one of four tracks.',
+  ],
+  welcome: [
+    'A clear technical contribution, backed by sound methods and results',
+    'Theoretical, experimental, systems-oriented or applied work',
+    'Original and unpublished research',
+  ],
+  declined: [
+    'Work outside the scope of the four tracks',
+    'Purely descriptive or survey-only papers without new insight',
+    'Work lacking technical depth or evaluation',
+  ],
+  primaryArea: 'Choose the primary subject area that best fits your contribution, so that reviewers with the right expertise are assigned.',
+  indicative: 'The topic lists are indicative, not exhaustive. Work aligned with a track’s broader theme is welcome even if its specific topic isn’t listed.',
+  review: [
+    { title: 'Plagiarism screening', text: 'Every manuscript is screened for plagiarism before review.' },
+    { title: 'Double-blind review', text: 'Remove names, affiliations, acknowledgements and anything else that identifies the authors. Write self-citations in the third person.' },
+    { title: 'Judged on five criteria', text: 'Originality, technical depth, clarity, significance and relevance to the conference scope.' },
+    { title: 'Author list is final', text: 'Authors can’t be reordered, added or removed after submission.' },
+    { title: 'Desk rejection', text: 'Papers that break the formatting, page-limit or anonymisation rules are rejected without review.' },
+    { title: 'Work-in-progress route', text: 'A paper that lacks sufficient depth may be moved to the work-in-progress and poster category. Authors then have one week to submit a shorter version.' },
+  ],
+  format: [
+    'English, up to six printed pages in 10-point font, including figures and tables',
+    'The IEEE conference template, strictly. LaTeX is preferred; the current IEEE Word template is accepted',
+    'No author names on the submission. Names, affiliations and email addresses go in the camera-ready version only',
+    'Submitted through Microsoft CMT, with every author listed in the portal',
+    'Camera-ready papers generated from the template and checked on IEEE PDF eXpress, using the conference ID from the organisers',
+    'The IEEE electronic copyright form, completed by authors of accepted papers when it becomes available',
+  ],
+  publication: 'Accepted and presented papers will be submitted to IEEE for possible inclusion in IEEE Xplore.',
+  presentation: 'Every registered paper must be presented at the conference. Papers that are not presented will not appear in the proceedings.',
+  ethics: [
+    'Maintain professional competence, conduct, ethics and integrity, and keep your knowledge and skills current.',
+    'Follow the conference rules, and avoid actions that could harm the public or the conference’s reputation.',
+    'Treat committee members, speakers, delegates, reviewers and volunteers fairly. Discrimination on any protected basis is a serious violation.',
+    'Act honestly, and don’t pursue personal gain at the conference’s expense.',
+    'Understand publication ethics and follow publishers’ copyright policies.',
+    'Don’t interfere with others’ contractual or legal rights, and avoid conflicts of interest.',
+    'Protect confidential information and respect privacy.',
+    'Use only legal and ethical means throughout the conference.',
+  ],
+};
 
 export type Milestone = { date: string; label: string; title: string; text: string; key?: boolean };
 
