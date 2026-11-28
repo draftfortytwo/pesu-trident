@@ -1,0 +1,46 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { conference, links } from '@/content/site';
+import { daysUntil } from '@/lib/gsap';
+import { Arrow } from '@/components/Icons';
+
+type Phase = 'soon' | 'open' | 'closed';
+
+/** Deadline card for the Submission intro. Worked out in the browser so it never goes stale in the static HTML. */
+export default function SubmitStatus() {
+  const [state, setState] = useState<{ phase: Phase; days: number } | null>(null);
+
+  useEffect(() => {
+    const toOpen = daysUntil(conference.submissionsOpen);
+    const toClose = daysUntil(conference.paperDeadline);
+    if (toOpen > 0) setState({ phase: 'soon', days: toOpen });
+    else if (toClose >= 0) setState({ phase: 'open', days: toClose });
+    else setState({ phase: 'closed', days: 0 });
+  }, []);
+
+  const phase = state?.phase;
+  const label = phase === 'soon' ? 'Submissions open in' : phase === 'open' ? 'Days left to submit' : phase === 'closed' ? 'Submissions' : 'Paper deadline';
+  const big = !state ? '' : phase === 'closed' ? 'Closed' : String(state.days);
+  const unit = !state || phase === 'closed' ? '' : state.days === 1 ? 'day' : 'days';
+
+  return (
+    <aside className="sub-status" data-reveal>
+      <p className="sub-status-label">{label}</p>
+      <p className="sub-status-big" aria-live="polite">
+        <b>{big || ' '}</b>{unit && <span>{unit}</span>}
+      </p>
+      <dl className="sub-status-dates">
+        <div><dt>Submissions open</dt><dd>{conference.submissionsOpenLabel}</dd></div>
+        <div><dt>Paper deadline</dt><dd>{conference.paperDeadlineLabel}</dd></div>
+      </dl>
+      {phase === 'open' && links.cmt ? (
+        <a className="btn btn--solid" href={links.cmt} target="_blank" rel="noopener noreferrer">Submit on Microsoft CMT <Arrow /></a>
+      ) : (
+        <span className="btn btn--solid is-disabled" aria-disabled="true">
+          {phase === 'closed' ? 'Submissions have closed' : phase === 'open' ? 'CMT link coming soon' : `Opens ${conference.submissionsOpenLabel}`}
+        </span>
+      )}
+    </aside>
+  );
+}

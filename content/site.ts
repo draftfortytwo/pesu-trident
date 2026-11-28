@@ -18,6 +18,7 @@ export const conference = {
   venue: 'In person, Bengaluru',
   paperDeadline: '2027-02-15',
   paperDeadlineLabel: '15 February 2027',
+  submissionsOpen: '2026-12-01',
   submissionsOpenLabel: '1 December 2026',
 };
 
@@ -39,7 +40,6 @@ export const nav: NavItem[] = [
 export const comingSoon: Record<string, { title: string; intro: string }> = {
   'about-pes': { title: 'About PES', intro: 'PES University, its research centres C-ISFCR and C-IoT, the campus and how to reach it.' },
   committee: { title: 'Committee', intro: 'The chief patron, patrons, advisors, general and technical chairs, and the chairs of each track.' },
-  submission: { title: 'Submission', intro: 'Step-by-step guidelines: the IEEE template, Microsoft CMT, anonymity, IEEE PDF eXpress, the copyright form and presentation.' },
   registration: { title: 'Registration', intro: 'Fees by category, what registration includes, how to pay and the early-bird deadline.' },
   'key-speakers': { title: 'Key Speakers', intro: 'Keynote speakers from academia, industry and government, with their talks.' },
   schedule: { title: 'Schedule', intro: 'The day-by-day programme for the three days of the conference.' },
@@ -197,6 +197,13 @@ export const submissionSteps = [
 
 export const links = {
   ieeeTemplates: 'https://www.ieee.org/conferences/publishing/templates.html',
+  // paste the Microsoft CMT submission link here when ISFCR shares it; until then the buttons say it's coming
+  cmt: '',
+  pdfExpress: 'https://ieee-pdf-express.org',
+  // the IEEE PDF eXpress conference ID, e.g. '12345X'; empty shows "To be announced"
+  pdfExpressId: '',
+  // the IEEE electronic copyright form link, shared with authors of accepted papers
+  copyrightForm: '',
   instagram: 'http://instagram.com/isfcr.pesu',
   linkedin: 'https://www.linkedin.com/company/c-isfcr/',
 };
@@ -207,4 +214,71 @@ export const speakers: ({ name: string; role: string; photo: string } | null)[] 
 export const contact = {
   email: null as string | null, // e.g. 'trident@pes.edu'
   phone: null as string | null,
+};
+
+/** Submission page: checklist, the four stages and common questions. */
+export const submission = {
+  intro: 'Everything you need to take a paper from draft to the conference: prepare it, submit it on Microsoft CMT, then send the camera-ready version once it’s accepted.',
+  checklist: [
+    { id: 'pages', text: 'Six pages or fewer in 10-point font, including figures and tables' },
+    { id: 'template', text: 'Uses the IEEE conference template, LaTeX or the current Word version' },
+    { id: 'english', text: 'Written in English' },
+    { id: 'names', text: 'No author names, affiliations or email addresses' },
+    { id: 'ack', text: 'Acknowledgements and anything else that identifies the authors removed' },
+    { id: 'cite', text: 'Your own earlier work cited in the third person' },
+    { id: 'track', text: 'The track that best fits the paper picked as its primary subject area' },
+    { id: 'authors', text: 'Every author ready to be listed in CMT, in the final order' },
+  ],
+  stages: [
+    {
+      title: 'Prepare the paper',
+      when: 'Before 15 February 2027',
+      points: [
+        'English, up to six printed pages in 10-point font, figures and tables included',
+        'The IEEE conference template, strictly. LaTeX is preferred; the current IEEE Word template is accepted',
+        'Anonymised for double-blind review: no names, affiliations, email addresses or acknowledgements, and self-citations in the third person',
+        'Choose the track that best fits, so reviewers with the right expertise are assigned',
+      ],
+    },
+    {
+      title: 'Submit on Microsoft CMT',
+      when: '1 December 2026 to 15 February 2027',
+      points: [
+        'Sign in to Microsoft CMT, or create an account',
+        'Find PESU TRIDENT 2027 and start a new submission',
+        'Choose your track as the primary subject area',
+        'Add every author, in order. The author list can’t be changed after submission',
+        'Upload the anonymised PDF and submit',
+      ],
+    },
+    {
+      title: 'Review and decision',
+      when: 'Notification by 15 April 2027',
+      points: [
+        'Every manuscript is screened for plagiarism, then reviewed double-blind',
+        'Papers are judged on originality, technical depth, clarity, significance and relevance to the conference scope',
+        'Papers that break the formatting, page-limit or anonymity rules are rejected without review',
+        'A paper that lacks sufficient depth may be moved to the work-in-progress and poster category, with one week to submit a shorter version',
+      ],
+    },
+    {
+      title: 'Camera-ready and present',
+      when: 'By 5 June 2027',
+      points: [
+        'Prepare the final version in the IEEE template, now with names, affiliations and email addresses',
+        'Check the PDF on IEEE PDF eXpress, using the conference ID from the organisers',
+        'Complete the IEEE electronic copyright form when it becomes available',
+        'Register for the conference',
+        'Present the paper in person at PES University. Papers that are not presented will not appear in the proceedings',
+      ],
+    },
+  ],
+  faq: [
+    { q: 'Can I change the author list after submitting?', a: 'No. Authors can’t be added, removed or reordered after submission, so list everyone in CMT, in the final order, before you submit.' },
+    { q: 'Can my paper be longer than six pages?', a: 'No. Six printed pages, including figures and tables, is the limit. Papers over the limit are rejected without review.' },
+    { q: 'Should my name be on the paper I submit?', a: 'No. Review is double-blind, so leave out names, affiliations, email addresses and acknowledgements, and cite your own work in the third person. Names go in only in the camera-ready version.' },
+    { q: 'Can I use Word instead of LaTeX?', a: 'Yes. LaTeX with the IEEE conference template is preferred, but the current IEEE Word template is accepted.' },
+    { q: 'What if my paper is moved to work-in-progress?', a: 'Reviewers may move a paper that lacks sufficient depth to the work-in-progress and poster category. You then have one week to submit a shorter version.' },
+    { q: 'What happens if a paper isn’t presented?', a: 'Every registered paper must be presented at the conference. Papers that are not presented will not appear in the proceedings.' },
+  ],
 };
