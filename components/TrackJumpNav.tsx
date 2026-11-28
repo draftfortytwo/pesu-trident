@@ -27,8 +27,12 @@ export default function TrackJumpNav() {
   // keep the active pill in view on narrow screens, where the row scrolls sideways
   useEffect(() => {
     if (!active || !bar.current) return;
-    const pill = bar.current.querySelector<HTMLElement>(`[data-id="${active}"]`);
-    pill?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    const nav = bar.current;
+    if (nav.scrollWidth <= nav.clientWidth) return;
+    const pill = nav.querySelector<HTMLElement>(`[data-id="${active}"]`);
+    if (!pill) return;
+    // scroll the pill row sideways only; scrollIntoView would also nudge the page and fight the reader's scroll
+    nav.scrollTo({ left: pill.offsetLeft - (nav.clientWidth - pill.offsetWidth) / 2, behavior: 'smooth' });
   }, [active]);
 
   return (

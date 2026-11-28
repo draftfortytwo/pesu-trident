@@ -48,8 +48,8 @@ export default function ReviewStack({ items, head }: { items: Item[]; head: Reac
         for (let j = 0; j < s; j++) {
           const d = s - j;
           tl.to(cards[j], {
-            y: -d * PEEK,
-            scale: 1 - d * 0.05,
+            y: -Math.min(d, MAX_DEPTH) * PEEK,   // deeper cards stay put and fade, so nothing rises into the clip edge
+            scale: 1 - Math.min(d, MAX_DEPTH) * 0.05,
             '--shade': Math.min(d * 0.07, 0.21),
             autoAlpha: d > MAX_DEPTH ? 0 : 1,
           }, at);

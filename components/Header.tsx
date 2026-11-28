@@ -24,7 +24,9 @@ export default function Header() {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setHidden(y > 420 && y > lastY);
+      if (y <= 420) { setHidden(false); lastY = y; return; }
+      if (Math.abs(y - lastY) < 12) return; // ignore tiny reversals so the header doesn't flicker
+      setHidden(y > lastY);
       lastY = y;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
