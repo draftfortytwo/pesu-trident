@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { cfp, conference, tracks } from '@/content/site';
 import { Arrow, TrackIcon } from '@/components/Icons';
 import PageReveal from '@/components/PageReveal';
+import ReviewStack from '@/components/ReviewStack';
 import TrackJumpNav from '@/components/TrackJumpNav';
 import Cta from '@/components/sections/Cta';
 
@@ -114,21 +115,13 @@ export default function CallForPapers() {
       {/* review process */}
       <section className="band cfp-review" aria-labelledby="review-title">
         <div className="wrap">
-          <div className="sec-head">
-            <div>
+          <ReviewStack
+            items={cfp.review}
+            head={<>
               <p className="eyebrow" data-reveal>Review process</p>
               <h2 id="review-title" className="statement" data-reveal>How papers are <strong>reviewed.</strong></h2>
-            </div>
-          </div>
-          <ol className="review-grid" data-stagger>
-            {cfp.review.map((r, i) => (
-              <li key={r.title} className="review-card">
-                <span className="review-num" aria-hidden="true">{i + 1}</span>
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
-              </li>
-            ))}
-          </ol>
+            </>}
+          />
         </div>
       </section>
 
