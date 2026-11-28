@@ -323,8 +323,8 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .foot-social svg{width:18px;height:18px}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid var(--hair);font-size:13px;color:var(--ink-faint)}
 .to-top{display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-weight:500;text-decoration:none}
-.to-top svg{width:14px;height:14px;transform:rotate(-90deg);transition:transform .35s var(--ease)}
-.to-top:hover svg{transform:rotate(-90deg) translateX(3px)}
+.to-top svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+.to-top:hover svg{transform:translateX(3px)}
 @media (max-width:960px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 @media (max-width:480px){.foot-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
 

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { submissionSteps, links } from '@/content/site';
-import { Arrow, ArrowNE } from '../Icons';
+import { Arrow } from '../Icons';
 import { gsap, useGSAP, MOTION_OK, MOTION_REDUCED } from '@/lib/gsap';
 
 export default function Publish() {
@@ -84,7 +84,7 @@ export default function Publish() {
         </div>
         <div className="publish-actions" data-reveal>
           <Link className="btn btn--solid" href="/submission">Submission guidelines <Arrow /></Link>
-          <a className="text-link" href={links.ieeeTemplates} target="_blank" rel="noopener">IEEE conference templates <ArrowNE /></a>
+          <a className="text-link" href={links.ieeeTemplates} target="_blank" rel="noopener">IEEE conference templates <Arrow /></a>
         </div>
       </div>
     </section>
