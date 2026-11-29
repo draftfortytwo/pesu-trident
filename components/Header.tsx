@@ -11,6 +11,8 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // home page on phones: the header logo stays tucked away while the hero logo is on screen
+  const [tucked, setTucked] = useState(pathname === '/');
   const menuBtn = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -38,6 +40,16 @@ export default function Header() {
     document.documentElement.classList.toggle('hdr-hidden', hidden && !open);
   }, [hidden, open]);
 
+  useEffect(() => {
+    const target = pathname === '/' ? document.querySelector('.hero-title') : null;
+    if (!target) { setTucked(false); return; }
+    const io = new IntersectionObserver(([e]) => setTucked(e.isIntersecting || e.boundingClientRect.top > 0), {
+      rootMargin: '-64px 0px 0px 0px', // counts as gone once it slides under the header
+    });
+    io.observe(target);
+    return () => io.disconnect();
+  }, [pathname]);
+
   // close the menu when the page changes
   useEffect(() => { setOpen(false); }, [pathname]);
 
@@ -62,8 +74,11 @@ export default function Header() {
       <a className="skip" href="#main">Skip to content</a>
       <header className={`site-header${hidden && !open ? ' is-hidden' : ''}`}>
         <div className="wrap bar">
-          <Link className="brand" href="/" aria-label={`${logo.alt}. Home`}>
-            <img className="brand-logo" src={logo.src} alt="" width={logo.w} height={logo.h} />
+          <Link className={`brand${tucked ? ' is-tucked' : ''}`} href="/" aria-label={`${logo.alt}. Home`}>
+            <span className="brand-logo">
+              <img className="brand-emblem" src={logo.emblem} alt="" width={logo.h} height={logo.h} />
+              <img className="brand-word" src={logo.wordmark} alt="" width={logo.wordmarkW} height={logo.h} />
+            </span>
           </Link>
           <nav className="nav" aria-label="Main">
             {inline.map(n => (

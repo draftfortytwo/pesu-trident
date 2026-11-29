@@ -47,7 +47,11 @@ export const comingSoon: Record<string, { title: string; intro: string }> = {
 };
 
 /** The event logo (full lockup: compass, PES University Trident, 2027). */
-export const logo = { src: '/img/trident-logo.svg', alt: 'PES University Trident 2027', w: 797, h: 198 };
+export const logo = {
+  src: '/img/trident-logo.svg', alt: 'PES University Trident 2027', w: 797, h: 198,
+  // the same logo in two pieces, so the header can animate the compass on its own
+  emblem: '/img/trident-emblem.svg', wordmark: '/img/trident-wordmark.svg', wordmarkW: 599,
+};
 
 export const hosts = {
   hostedBy: { name: 'PES University', logo: '/img/pes-logo.svg', w: 334, h: 156 },
