@@ -5,6 +5,9 @@ import { gsap, useGSAP, MOTION_OK } from '@/lib/gsap';
 
 type Item = { title: string; text: string };
 
+// a small, fixed tilt per card so the pile looks hand-placed (degrees)
+const TILT = [-1.1, 0.8, -0.5, 1.2, -0.9, 0.6];
+
 
 /**
  * Review points as a deck: the block pins in the middle of the screen and each
@@ -25,6 +28,7 @@ export default function ReviewStack({ items, head }: { items: Item[]; head: Reac
       el.classList.add('is-stacked');
 
       const grid = el.querySelector<HTMLElement>('.review-grid')!;
+      gsap.set(cards, { rotation: (i: number) => TILT[i % TILT.length], transformOrigin: '50% 50%' });
       gsap.set(bar, { scaleX: 1 / n });
 
       const tl = gsap.timeline({
@@ -45,7 +49,10 @@ export default function ReviewStack({ items, head }: { items: Item[]; head: Reac
         const at = s - 1;
         // each card slides up into the slot just below the previous card's heading row
         // waiting cards sit just below the deck's clipped edge, so they're hidden until their turn
-        tl.fromTo(cards[s], { y: () => grid.clientHeight - cards[s].offsetTop + 24 }, { y: 0, ease: 'power3.out' }, at);
+        const tilt = TILT[s % TILT.length];
+        tl.fromTo(cards[s],
+          { y: () => grid.clientHeight - cards[s].offsetTop + 24, rotation: tilt * 3 },
+          { y: 0, rotation: tilt, ease: 'power3.out' }, at);
         for (let j = 0; j < s; j++) {
           tl.to(cards[j], { '--shade': Math.min((s - j) * 0.025, 0.06) }, at);
         }
