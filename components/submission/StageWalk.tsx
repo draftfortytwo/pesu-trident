@@ -18,7 +18,7 @@ function Check() {
 /**
  * The four submission stages as a guided walkthrough.
  * Desktop: a pinned list of stages on the left with a line that fills as you read; the current stage lights up.
- * Phone: a sticky "Stage n of 4" bar; each stage's number grows in and its ticks draw themselves.
+ * Phone: a sticky "Stage n of 4" bar; each stage's ticks draw themselves.
  */
 export default function StageWalk({ stages }: { stages: Stage[] }) {
   const root = useRef<HTMLDivElement>(null);
@@ -61,16 +61,6 @@ export default function StageWalk({ stages }: { stages: Stage[] }) {
       });
 
       return () => el.classList.remove('is-anim');
-    });
-
-    // phones: the big number grows as its stage scrolls in
-    mm.add(`${MOTION_OK} and (max-width: 960px)`, () => {
-      blocks.forEach(b => {
-        gsap.fromTo(b.querySelector('.walk-num'), { scale: 0.55, autoAlpha: 0.25 }, {
-          scale: 1, autoAlpha: 1, ease: 'none', transformOrigin: '0% 80%',
-          scrollTrigger: { trigger: b, start: 'top 92%', end: 'top 58%', scrub: 0.4 },
-        });
-      });
     });
   }, { scope: root });
 
