@@ -14,7 +14,7 @@ export default function Footer() {
             <p>International Conference on {conference.fullName}.</p>
             <div className="foot-host">
               <span>Hosted by</span>
-              <img src={hosts.hostedBy.logo} alt={hosts.hostedBy.name} width={hosts.hostedBy.w} height={hosts.hostedBy.h} />
+              <b>{hosts.hostedBy.name}</b>
             </div>
           </div>
           <nav className="foot-col" aria-label="Conference">
