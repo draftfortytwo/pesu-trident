@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { nav, conference } from '@/content/site';
+import { nav, logo } from '@/content/site';
 import { Arrow } from './Icons';
 import { gsap } from '@/lib/gsap';
 
@@ -62,8 +62,8 @@ export default function Header() {
       <a className="skip" href="#main">Skip to content</a>
       <header className={`site-header${hidden && !open ? ' is-hidden' : ''}`}>
         <div className="wrap bar">
-          <Link className="brand" href="/" aria-label={`${conference.short} ${conference.year}. Home`}>
-            <span><b>{conference.short}</b></span>
+          <Link className="brand" href="/" aria-label={`${logo.alt}. Home`}>
+            <img className="brand-logo" src={logo.src} alt="" width={logo.w} height={logo.h} />
           </Link>
           <nav className="nav" aria-label="Main">
             {inline.map(n => (
@@ -79,7 +79,9 @@ export default function Header() {
 
       <div ref={overlay} className={`overlay${open ? ' is-open' : ''}`} id="overlay" role="dialog" aria-modal="true" aria-label="Menu">
         <div className="top">
-          <Link className="brand" href="/"><span><b>{conference.short}</b></span></Link>
+          <Link className="brand" href="/" aria-label={`${logo.alt}. Home`} onClick={() => setOpen(false)}>
+            <img className="brand-logo" src={logo.src} alt="" width={logo.w} height={logo.h} />
+          </Link>
           <button ref={closeBtn} className="close" type="button" aria-label="Close menu" onClick={close}>×</button>
         </div>
         <nav aria-label="Main, mobile">

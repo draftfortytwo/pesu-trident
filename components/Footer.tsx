@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { conference, hosts, links, contact } from '@/content/site';
+import { conference, hosts, links, contact, logo } from '@/content/site';
 import { Arrow } from './Icons';
 
 export default function Footer() {
@@ -8,7 +8,9 @@ export default function Footer() {
       <div className="wrap">
         <div className="foot-grid">
           <div className="foot-brand">
-            <Link className="foot-name" href="/">{conference.short}</Link>
+            <Link className="foot-name" href="/" aria-label={`${logo.alt}. Home`}>
+              <img src={logo.src} alt="" width={logo.w} height={logo.h} />
+            </Link>
             <p>International Conference on {conference.fullName}.</p>
             <div className="foot-host">
               <span>Hosted by</span>

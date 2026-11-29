@@ -46,6 +46,9 @@ export const comingSoon: Record<string, { title: string; intro: string }> = {
   contact: { title: 'Contact Us', intro: 'The people to contact, email and phone, and how to find us.' },
 };
 
+/** The event logo (full lockup: compass, PES University Trident, 2027). */
+export const logo = { src: '/img/trident-logo.svg', alt: 'PES University Trident 2027', w: 797, h: 198 };
+
 export const hosts = {
   hostedBy: { name: 'PES University', logo: '/img/pes-logo.svg', w: 334, h: 156 },
   coSponsors: [
