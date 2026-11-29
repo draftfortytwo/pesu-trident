@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useRef } from 'react';
-import { conference, hosts } from '@/content/site';
+import { conference, hosts, logo } from '@/content/site';
 import { Arrow } from '../Icons';
-import { gsap, SplitText, useGSAP, MOTION_OK, MOTION_REDUCED } from '@/lib/gsap';
+import { gsap, useGSAP, MOTION_OK, MOTION_REDUCED } from '@/lib/gsap';
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -21,33 +21,26 @@ export default function Hero() {
 
     mm.add(MOTION_OK, () => {
       const title = el.querySelector('.hero-title')!;
-      const heroIn = Array.from(el.querySelectorAll('.hero-in'));   // PESU, 2027, full name, credits, meta, actions
+      const heroIn = Array.from(el.querySelectorAll('.hero-in'));   // full name, credits, meta, actions
       const building = el.querySelector('.building')!;
       gsap.set(heroIn, { autoAlpha: 0, y: 16 });
       gsap.set(building, { autoAlpha: 0, y: 40 });
-      gsap.set(title, { autoAlpha: 0 });
 
-      let split: SplitText | null = null;
       const timers: ReturnType<typeof setTimeout>[] = [];
-      const fontsReady = Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
-      fontsReady.then(() => {
-        split = SplitText.create(title, { type: 'chars', mask: 'chars' });
-        gsap.set(title, { autoAlpha: 1 });
-        gsap.timeline({ defaults: { ease: 'power3.out' } })
-          .to(building, { autoAlpha: 1, y: 0, duration: 1.4 }, .3)                 // building rises into place
-          .to(heroIn[0], { autoAlpha: 1, y: 0, duration: .8 }, .25)                // PESU
-          .from(split.chars, { yPercent: 110, duration: 1.1, stagger: .06, ease: 'expo.out' }, .35)
-          .to(heroIn[1], { autoAlpha: 1, y: 0, duration: .8 }, 1.0)                // 2027
-          .to(heroIn[2], { autoAlpha: 1, y: 0, duration: .8 }, 1.25)               // full name
-          .add(() => caps.forEach((c, i) => timers.push(setTimeout(() => c.classList.add('lit'), i * 130))), 1.55)
-          .to(heroIn.slice(3), { autoAlpha: 1, y: 0, duration: .8, stagger: .12 }, 1.5);
-      });
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .to(building, { autoAlpha: 1, y: 0, duration: 1.4 }, .3)                                  // building rises into place
+        .fromTo(title, { autoAlpha: 1, clipPath: 'inset(0% 100% 0% 0%)', y: 10 },                 // logo wipes in from the left
+          { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.3, ease: 'expo.out', clearProps: 'clipPath' }, .35)
+        .from(title.querySelector('img'), { scale: 1.04, duration: 1.6, ease: 'power2.out', transformOrigin: '0% 50%' }, .35)
+        .to(heroIn[0], { autoAlpha: 1, y: 0, duration: .8 }, 1.05)                                // full name
+        .add(() => caps.forEach((c, i) => timers.push(setTimeout(() => c.classList.add('lit'), i * 130))), 1.35)
+        .to(heroIn.slice(1), { autoAlpha: 1, y: 0, duration: .8, stagger: .12 }, 1.3);
 
       // the illustration drifts slightly slower than the page
       gsap.to(el.querySelector('.hero-visual'), { yPercent: -5, ease: 'none',
         scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } });
 
-      return () => { timers.forEach(clearTimeout); split?.revert(); };
+      return () => { timers.forEach(clearTimeout); };
     });
   }, { scope: root });
 
@@ -58,8 +51,9 @@ export default function Hero() {
     <section ref={root} className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-text">
-          <h1 id="hero-title"><span className="pesu hero-in">PESU</span><span className="hero-title">TRIDENT</span></h1>
-          <span className="year hero-in">{conference.year}</span>
+          <h1 id="hero-title" className="hero-title">
+            <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} fetchPriority="high" />
+          </h1>
           <p className="fullname acronym hero-in">
             {words.map((w, i) => (
               <span key={i}>
