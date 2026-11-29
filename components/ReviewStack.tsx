@@ -5,12 +5,11 @@ import { gsap, useGSAP, MOTION_OK } from '@/lib/gsap';
 
 type Item = { title: string; text: string };
 
-const PEEK = 16;      // px each card behind shows above the one in front
-const MAX_DEPTH = 3;  // cards deeper than this fade out of the pile
 
 /**
  * Review points as a deck: the block pins in the middle of the screen and each
- * card slides up onto the pile as you scroll. Without motion (or before JS)
+ * card slides up onto the pile as you scroll, leaving the titles of the earlier
+ * cards visible above it. Without motion (or before JS)
  * the cards render as a plain grid.
  */
 export default function ReviewStack({ items, head }: { items: Item[]; head: React.ReactNode }) {
@@ -25,7 +24,7 @@ export default function ReviewStack({ items, head }: { items: Item[]; head: Reac
       const bar = el.querySelector('.review-bar i');
       el.classList.add('is-stacked');
 
-      gsap.set(cards.slice(1), { yPercent: 130 });
+      const grid = el.querySelector<HTMLElement>('.review-grid')!;
       gsap.set(bar, { scaleX: 1 / n });
 
       const tl = gsap.timeline({
@@ -44,15 +43,11 @@ export default function ReviewStack({ items, head }: { items: Item[]; head: Reac
 
       for (let s = 1; s < n; s++) {
         const at = s - 1;
-        tl.to(cards[s], { yPercent: 0, ease: 'power3.out' }, at);
+        // each card slides up into the slot just below the previous card's heading row
+        // waiting cards sit just below the deck's clipped edge, so they're hidden until their turn
+        tl.fromTo(cards[s], { y: () => grid.clientHeight - cards[s].offsetTop + 24 }, { y: 0, ease: 'power3.out' }, at);
         for (let j = 0; j < s; j++) {
-          const d = s - j;
-          tl.to(cards[j], {
-            y: -Math.min(d, MAX_DEPTH) * PEEK,   // deeper cards stay put and fade, so nothing rises into the clip edge
-            scale: 1 - Math.min(d, MAX_DEPTH) * 0.05,
-            '--shade': Math.min(d * 0.07, 0.21),
-            autoAlpha: d > MAX_DEPTH ? 0 : 1,
-          }, at);
+          tl.to(cards[j], { '--shade': Math.min((s - j) * 0.025, 0.06) }, at);
         }
         tl.to(bar, { scaleX: (s + 1) / n }, at);
       }
@@ -76,9 +71,11 @@ export default function ReviewStack({ items, head }: { items: Item[]; head: Reac
       </div>
       <ol className="review-grid">
         {items.map((r, i) => (
-          <li key={r.title} className="review-card">
-            <span className="review-num" aria-hidden="true">{i + 1}</span>
-            <h3>{r.title}</h3>
+          <li key={r.title} className="review-card" style={{ '--i': i } as React.CSSProperties}>
+            <div className="review-head">
+              <span className="review-num" aria-hidden="true">{i + 1}</span>
+              <h3>{r.title}</h3>
+            </div>
             <p>{r.text}</p>
           </li>
         ))}
