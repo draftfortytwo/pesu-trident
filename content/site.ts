@@ -46,6 +46,9 @@ export const comingSoon: Record<string, { title: string; intro: string }> = {
   contact: { title: 'Contact Us', intro: 'The people to contact, email and phone, and how to find us.' },
 };
 
+/** Site-wide switches. homeOnly: links to other pages do nothing (set to false to turn them back on). */
+export const site = { homeOnly: true };
+
 /** The event logo (full lockup: compass, PES University Trident, 2027). */
 export const logo = {
   src: '/img/trident-logo.svg', alt: 'PES University Trident 2027', w: 797, h: 198,
