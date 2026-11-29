@@ -6,6 +6,7 @@ import PageReveal from '@/components/PageReveal';
 import SubmitStatus from '@/components/submission/SubmitStatus';
 import SubmitChecklist from '@/components/submission/SubmitChecklist';
 import CopyId from '@/components/submission/CopyId';
+import StageWalk from '@/components/submission/StageWalk';
 import AddToCalendar from '@/components/submission/AddToCalendar';
 import Cta from '@/components/sections/Cta';
 
@@ -70,20 +71,7 @@ export default function Submission() {
               <h2 id="stages-title" className="statement" data-reveal>Four stages, <strong>one paper.</strong></h2>
             </div>
           </div>
-          <ol className="stage-list">
-            {submission.stages.map((s, i) => (
-              <li key={s.title} className="stage" data-reveal>
-                <div className="stage-head">
-                  <span className="stage-num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{s.title}</h3>
-                  <p className="stage-when">{s.when}</p>
-                </div>
-                <ul className="format-list stage-points">
-                  {s.points.map(pt => <li key={pt}><Check />{pt}</li>)}
-                </ul>
-              </li>
-            ))}
-          </ol>
+          <StageWalk stages={submission.stages} />
         </div>
       </section>
 
