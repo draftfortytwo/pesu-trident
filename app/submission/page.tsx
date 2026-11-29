@@ -136,7 +136,7 @@ export default function Submission() {
               <li key={m.date} className={m.key ? 'is-key' : undefined}>
                 <time dateTime={m.date}>{m.label}</time>
                 <span>{shortTitle[m.title] ?? m.title}</span>
-                <AddToCalendar date={m.date} title={shortTitle[m.title] ?? m.title} details={m.text} />
+                <AddToCalendar align="right" date={m.date} title={shortTitle[m.title] ?? m.title} details={m.text} />
               </li>
             ))}
           </ol>

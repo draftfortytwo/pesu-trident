@@ -551,12 +551,6 @@ img.brand-logo{display:block;width:auto}
 .copy-id button{border:1px solid var(--hair);background:#fff;border-radius:6px;padding:5px 9px;font:500 12.5px/1 var(--sans);color:var(--navy);cursor:pointer}
 
 .sub-dates{background:var(--white)}
-.date-strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--navy)}
-.date-strip li{padding:24px 24px 0 0;border-right:1px solid var(--hair);margin-right:24px}
-.date-strip li:last-child{border-right:0;margin-right:0}
-.date-strip time{display:block;font-size:clamp(20px,1.8vw,25px);font-weight:700;color:var(--navy);letter-spacing:-.01em}
-.date-strip li > span{display:block;margin-top:8px;font-size:15.5px;font-weight:400;color:var(--ink-soft)}
-.date-strip li.is-key time{color:var(--orange-text)}
 
 .sub-faq{background:var(--ivory)}
 .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -581,14 +575,9 @@ img.brand-logo{display:block;width:auto}
   .checklist-msg{align-self:end}
   .checklist-reset{align-self:start}
   .checklist-reset{grid-column:2;justify-self:start}
-  .date-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .date-strip li:nth-child(2){border-right:0;margin-right:0}
-  .date-strip li{padding-bottom:24px}
 }
 @media (max-width:600px){
-  .tool-grid,.date-strip{grid-template-columns:minmax(0,1fr)}
-  .date-strip li{border-right:0;margin-right:0;border-bottom:1px solid var(--hair);padding:18px 0}
-  .date-strip li:last-child{border-bottom:0}
+  .tool-grid{grid-template-columns:minmax(0,1fr)}
   .ring{width:110px}
   .checklist-side{grid-template-columns:110px 1fr}
   .faq p{padding-right:0}
@@ -599,7 +588,6 @@ img.brand-logo{display:block;width:auto}
 
 /* add to calendar */
 .atc{position:relative;display:inline-block}
-.date-strip .atc{margin-top:16px}
 .atc-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 11px;border:1px solid var(--hair);border-radius:999px;background:#fff;font:500 14px/1 var(--sans);color:var(--navy);cursor:pointer;transition:border-color .3s var(--ease),background .3s var(--ease)}
 .atc-btn svg{width:17px;height:17px;color:var(--orange-text)}
 .atc-btn:hover,.atc-btn[aria-expanded="true"]{border-color:rgba(0,45,116,.35);background:#FFF6EC}
@@ -665,3 +653,17 @@ img.brand-logo{display:block;width:auto}
   .site-header .brand.is-tucked{pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){.brand-emblem,.brand-word{transition:opacity .3s linear}}
+
+/* author dates: one row per date, add-to-calendar on the right */
+.date-strip{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
+.date-strip li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) auto;grid-template-areas:"time label atc";align-items:center;gap:8px 24px;padding:22px 0;border-top:1px solid var(--hair)}
+.date-strip li:first-child{border-top:0}
+.date-strip li:last-child{padding-bottom:0}
+.date-strip time{grid-area:time;font-size:clamp(20px,1.8vw,25px);font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.date-strip li > span{grid-area:label;font-size:16.5px;font-weight:400;color:var(--ink-soft)}
+.date-strip li.is-key time{color:var(--orange-text)}
+.date-strip .atc{grid-area:atc;justify-self:end}
+@media (max-width:760px){
+  .date-strip li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"time atc" "label atc";row-gap:4px}
+  .date-strip li > span{font-size:15px}
+}
