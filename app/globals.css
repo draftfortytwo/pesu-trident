@@ -544,7 +544,7 @@ img.brand-logo{display:block;width:auto}
 .date-strip li{padding:24px 24px 0 0;border-right:1px solid var(--hair);margin-right:24px}
 .date-strip li:last-child{border-right:0;margin-right:0}
 .date-strip time{display:block;font-size:clamp(20px,1.8vw,25px);font-weight:700;color:var(--navy);letter-spacing:-.01em}
-.date-strip span{display:block;margin-top:8px;font-size:15.5px;font-weight:400;color:var(--ink-soft)}
+.date-strip li > span{display:block;margin-top:8px;font-size:15.5px;font-weight:400;color:var(--ink-soft)}
 .date-strip li.is-key time{color:var(--orange-text)}
 
 .sub-faq{background:var(--ivory)}
