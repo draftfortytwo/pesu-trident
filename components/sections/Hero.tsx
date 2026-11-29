@@ -66,7 +66,6 @@ export default function Hero() {
             <div className="credit">
               <span className="credit-label">Hosted by</span>
               <img src={hosts.hostedBy.logo} alt={hosts.hostedBy.name} width={hosts.hostedBy.w} height={hosts.hostedBy.h} className="logo-pes" />
-              <span className="credit-name">{hosts.hostedBy.name}</span>
             </div>
             <span className="credit-divider" aria-hidden="true" />
             <div className="credit">
