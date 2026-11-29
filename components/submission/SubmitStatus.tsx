@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { conference, links } from '@/content/site';
 import { daysUntil } from '@/lib/gsap';
 import { Arrow } from '@/components/Icons';
+import AddToCalendar from './AddToCalendar';
 
 type Phase = 'soon' | 'open' | 'closed';
 
@@ -31,8 +32,14 @@ export default function SubmitStatus() {
         <b>{big || ' '}</b>{unit && <span>{unit}</span>}
       </p>
       <dl className="sub-status-dates">
-        <div><dt>Submissions open</dt><dd>{conference.submissionsOpenLabel}</dd></div>
-        <div><dt>Paper deadline</dt><dd>{conference.paperDeadlineLabel}</dd></div>
+        <div>
+          <dt>Submissions open</dt>
+          <dd>{conference.submissionsOpenLabel}<AddToCalendar compact align="right" date={conference.submissionsOpen} title="Submissions open" details="Full-length manuscripts are accepted on Microsoft CMT." /></dd>
+        </div>
+        <div>
+          <dt>Paper deadline</dt>
+          <dd>{conference.paperDeadlineLabel}<AddToCalendar compact align="right" date={conference.paperDeadline} title="Paper deadline" details="Last date to submit a full-length manuscript on Microsoft CMT." /></dd>
+        </div>
       </dl>
       {phase === 'open' && links.cmt ? (
         <a className="btn btn--solid" href={links.cmt} target="_blank" rel="noopener noreferrer">Submit on Microsoft CMT <Arrow /></a>

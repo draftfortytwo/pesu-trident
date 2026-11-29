@@ -476,7 +476,8 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .sub-status-dates{margin:18px 0 24px}
 .sub-status-dates > div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--hair)}
 .sub-status-dates dt{font-size:14px;font-weight:400;color:var(--ink-soft)}
-.sub-status-dates dd{margin:0;font-size:16px;font-weight:700;color:var(--navy);text-align:right}
+.sub-status-dates > div{align-items:center}
+.sub-status-dates dd{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:700;color:var(--navy);text-align:right}
 .sub-status .btn{width:100%;justify-content:center}
 .btn.is-disabled{background:rgba(0,45,116,.07);border-color:transparent;color:var(--ink-soft);cursor:default;font-weight:500}
 
@@ -583,3 +584,17 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 
 /* no divider under the last row of any list: the next section starts there */
 .overlay nav a:last-child,.topic-list li:last-child,.cfp-facts > div:last-child{border-bottom:0}
+
+/* add to calendar */
+.atc{position:relative;display:inline-block}
+.date-strip .atc{margin-top:16px}
+.atc-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 11px;border:1px solid var(--hair);border-radius:999px;background:#fff;font:500 14px/1 var(--sans);color:var(--navy);cursor:pointer;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.atc-btn svg{width:17px;height:17px;color:var(--orange-text)}
+.atc-btn:hover,.atc-btn[aria-expanded="true"]{border-color:rgba(0,45,116,.35);background:#FFF6EC}
+.atc--compact .atc-btn{width:32px;min-height:32px;padding:0;justify-content:center}
+.atc-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.atc-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:0;min-width:220px;display:grid;padding:6px;background:#fff;border:1px solid var(--hair);border-radius:12px;box-shadow:0 18px 40px -20px rgba(0,45,116,.35);animation:atc-in .22s var(--ease)}
+.atc--right .atc-menu{left:auto;right:0}
+.atc-menu a,.atc-menu button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;border-radius:8px;background:none;font:400 15px/1.2 var(--sans);color:var(--ink);text-decoration:none;cursor:pointer}
+.atc-menu a:hover,.atc-menu button:hover,.atc-menu a:focus-visible,.atc-menu button:focus-visible{background:rgba(0,45,116,.05);color:var(--navy);outline:none}
+@keyframes atc-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}

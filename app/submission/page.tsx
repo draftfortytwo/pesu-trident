@@ -6,6 +6,7 @@ import PageReveal from '@/components/PageReveal';
 import SubmitStatus from '@/components/submission/SubmitStatus';
 import SubmitChecklist from '@/components/submission/SubmitChecklist';
 import CopyId from '@/components/submission/CopyId';
+import AddToCalendar from '@/components/submission/AddToCalendar';
 import Cta from '@/components/sections/Cta';
 
 export const metadata: Metadata = {
@@ -147,6 +148,7 @@ export default function Submission() {
               <li key={m.date} className={m.key ? 'is-key' : undefined}>
                 <time dateTime={m.date}>{m.label}</time>
                 <span>{shortTitle[m.title] ?? m.title}</span>
+                <AddToCalendar date={m.date} title={shortTitle[m.title] ?? m.title} details={m.text} />
               </li>
             ))}
           </ol>
