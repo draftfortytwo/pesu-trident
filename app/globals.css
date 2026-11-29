@@ -475,7 +475,6 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .sub-status-big span{font-size:clamp(18px,1.6vw,22px);font-weight:400}
 .sub-status-dates{margin:18px 0 24px}
 .sub-status-dates > div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--hair)}
-.sub-status-dates > div:last-child{border-bottom:1px solid var(--hair)}
 .sub-status-dates dt{font-size:14px;font-weight:400;color:var(--ink-soft)}
 .sub-status-dates dd{margin:0;font-size:16px;font-weight:700;color:var(--navy);text-align:right}
 .sub-status .btn{width:100%;justify-content:center}
@@ -514,7 +513,6 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .sub-stages{background:var(--white)}
 .stage-list{list-style:none;margin:0;padding:0}
 .stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);padding:clamp(32px,4vw,52px) 0;border-top:1px solid var(--hair)}
-.stage:last-child{border-bottom:1px solid var(--hair)}
 .stage-num{display:block;font-size:15px;font-weight:700;color:var(--orange-text);margin-bottom:10px}
 .stage h3{margin:0;font-size:clamp(26px,2.4vw,34px);font-weight:700;color:var(--navy);letter-spacing:-.01em;line-height:1.15}
 .stage-when{display:inline-block;margin:16px 0 0;padding:7px 14px;border-radius:999px;background:#FFE8D1;color:var(--navy);font-size:14px;font-weight:500}
@@ -550,7 +548,6 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 .sub-faq{background:var(--ivory)}
 .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
 .faq{border-top:1px solid var(--hair)}
-.faq:last-child{border-bottom:1px solid var(--hair)}
 .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font-size:clamp(17px,1.4vw,19px);font-weight:500;color:var(--navy)}
 .faq summary::-webkit-details-marker{display:none}
 .faq-icon{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--hair);transition:background .3s var(--ease),transform .4s var(--ease)}
@@ -578,7 +575,11 @@ h1,h2,h3{font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
 @media (max-width:600px){
   .tool-grid,.date-strip{grid-template-columns:minmax(0,1fr)}
   .date-strip li{border-right:0;margin-right:0;border-bottom:1px solid var(--hair);padding:18px 0}
+  .date-strip li:last-child{border-bottom:0}
   .ring{width:110px}
   .checklist-side{grid-template-columns:110px 1fr}
   .faq p{padding-right:0}
 }
+
+/* no divider under the last row of any list: the next section starts there */
+.overlay nav a:last-child,.topic-list li:last-child,.cfp-facts > div:last-child{border-bottom:0}
