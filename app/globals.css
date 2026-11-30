@@ -803,7 +803,7 @@ img.brand-logo{display:block;width:auto}
 .com-hero .sec-intro{max-width:62ch}
 
 .com-band{background:var(--white);scroll-margin-top:var(--header-h)}
-#patrons .sec-head{margin-bottom:28px}
+#patrons .sec-head,#advisors .sec-head,#organising .sec-head{margin-bottom:28px}
 .com-band--alt{background:var(--ivory)}
 .com-sub{margin:clamp(48px,5vw,72px) 0 20px;font-size:clamp(20px,1.7vw,24px);font-weight:700;color:var(--navy)}
 .com-grid{display:grid;gap:clamp(14px,1.4vw,20px)}

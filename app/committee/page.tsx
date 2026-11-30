@@ -49,8 +49,7 @@ export default function Committee() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <p className="eyebrow" data-reveal>Advisors</p>
-              <h2 id="advisors-title" className="statement" data-reveal>Advice from <strong>academia and IEEE.</strong></h2>
+              <h2 id="advisors-title" className="eyebrow" data-reveal>Advisors</h2>
             </div>
           </div>
           <div className="com-grid com-grid--4" data-stagger>
@@ -64,8 +63,7 @@ export default function Committee() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <p className="eyebrow" data-reveal>Organising committee</p>
-              <h2 id="organising-title" className="statement" data-reveal>Running the <strong>conference.</strong></h2>
+              <h2 id="organising-title" className="eyebrow" data-reveal>Organising committee</h2>
             </div>
           </div>
           <div className="com-grid com-grid--4" data-stagger>
