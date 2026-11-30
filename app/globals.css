@@ -812,10 +812,9 @@ img.brand-logo{display:block;width:auto}
 
 .person{display:flex;flex-direction:column;gap:18px;height:100%;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:clamp(20px,2vw,26px);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .person:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(0,45,116,.35)}
-.person-mono{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);font-size:21px;font-weight:700;letter-spacing:.02em;transition:background .4s var(--ease),color .4s var(--ease)}
-.person-mono::after{content:"";position:absolute;right:1px;bottom:3px;width:12px;height:12px;border-radius:50%;background:var(--orange);border:2px solid #fff}
+.person-mono{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(0,45,116,.18);color:var(--navy);font-size:21px;font-weight:700;letter-spacing:.02em;transition:border-color .45s var(--ease),box-shadow .6s var(--ease)}
 .person-mono img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;object-position:50% 20%;border-radius:50%;background:#fff}
-.person:hover .person-mono{background:var(--navy);color:#fff}
+.person:hover .person-mono{border-color:var(--navy);box-shadow:0 0 0 5px rgba(255,131,0,.08),0 10px 28px -6px rgba(255,131,0,.45)}
 .person-label{margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-text)}
 .person h3{margin:0;font-size:clamp(17px,1.35vw,19px);font-weight:700;color:var(--navy);line-height:1.3}
 .person-role{margin:4px 0 0;font-size:15px;font-weight:500;color:#2E3D5C}
@@ -823,7 +822,6 @@ img.brand-logo{display:block;width:auto}
 .person-tag{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--navy);background:#FFE8D1;padding:3px 7px}
 .person--lg{flex-direction:row;align-items:center;gap:clamp(20px,2.6vw,32px);padding:clamp(24px,3vw,36px)}
 .person--lg .person-mono{width:clamp(76px,7vw,96px);height:clamp(76px,7vw,96px);font-size:clamp(26px,2.4vw,32px);border-width:2px}
-.person--lg .person-mono::after{width:16px;height:16px;right:2px;bottom:4px}
 .person--lg h3{font-size:clamp(24px,2.2vw,30px)}
 .person--lg .person-role{font-size:17px}
 
@@ -856,7 +854,6 @@ img.brand-logo{display:block;width:auto}
   .com-grid--5,.com-grid--4{grid-template-columns:minmax(0,1fr)}
   .person{flex-direction:row;align-items:center;gap:16px;padding:16px 18px}
   .person-mono{width:52px;height:52px;font-size:17px}
-  .person-mono::after{width:10px;height:10px;right:0;bottom:2px}
   .person--lg{padding:20px}
   .person--lg .person-mono{width:68px;height:68px;font-size:22px}
   .person--lg h3{font-size:22px}
