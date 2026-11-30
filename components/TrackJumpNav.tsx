@@ -36,12 +36,30 @@ export default function TrackJumpNav() {
     nav.scrollTo({ left: pill.offsetLeft - (nav.clientWidth - pill.offsetWidth) / 2, behavior: 'smooth' });
   }, [active]);
 
+  // land the track's heading just below whatever is pinned at the top once the scroll finishes:
+  // scrolling down hides the header (only the pill bar stays); scrolling up brings the header back
+  const jump = (e: React.MouseEvent, id: string) => {
+    const el = document.getElementById(`track-${id}`);
+    const strip = bar.current?.closest<HTMLElement>('.track-jump-bar');
+    if (!el || !strip) return;
+    e.preventDefault();
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const headerH = header?.offsetHeight ?? 0;
+    const padTop = parseFloat(getComputedStyle(el).paddingTop) || 0;
+    const contentTop = el.getBoundingClientRect().top + window.scrollY + padTop;
+    const goingDown = contentTop > window.scrollY + window.innerHeight * 0.3;
+    const pinned = strip.offsetHeight + (goingDown && window.scrollY + 1 > 420 ? 0 : headerH);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, contentTop - pinned - 28), behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', `#track-${id}`);
+  };
+
   return (
     <div className="track-jump-bar">
       <PillScroller>
       <nav ref={bar} className="track-jump wrap" aria-label="Jump to a track">
         {tracks.map(t => (
-          <a key={t.id} data-id={t.id} href={`#track-${t.id}`} aria-current={active === t.id ? 'true' : undefined}>
+          <a key={t.id} data-id={t.id} href={`#track-${t.id}`} aria-current={active === t.id ? 'true' : undefined} onClick={e => jump(e, t.id)}>
             <span>Track {t.id}</span>{t.name}
           </a>
         ))}
