@@ -9,7 +9,7 @@ TYPE    Roboto only: 300 for display, 400 for reading, 500 for emphasis.
 :root{
   color-scheme: light;
   --white:#FBF9F5;
-  --ivory:#F3EEE4;
+  --ivory:#F7F3EC; /* 30% lighter than the original #F3EEE4 */
   --ink:#0E1F3F;
   --ink-soft:#4A5A78;
   --ink-faint:#8A94A6;
@@ -160,7 +160,7 @@ img.brand-logo{display:block;width:auto}
 .nb{white-space:nowrap}
 .about-text,.facts{position:relative;z-index:0}
 .about-text::before,.facts::before{content:"";position:absolute;z-index:-1;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(243,238,228,.94) 55%,rgba(243,238,228,.75) 75%,rgba(243,238,228,0))}
+  background:radial-gradient(closest-side,rgba(247,243,236,.94) 55%,rgba(247,243,236,.75) 75%,rgba(247,243,236,0))}
 .about-text::before{inset:-70px -90px}
 .facts::before{inset:-50px -60px}
 
