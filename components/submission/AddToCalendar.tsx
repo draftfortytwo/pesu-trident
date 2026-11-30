@@ -21,8 +21,9 @@ const nextDay = (date: string) => { const d = new Date(`${date}T00:00:00Z`); d.s
 function CalendarIcon() {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true">
-      <rect x="3" y="4.5" width="14" height="12.5" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M3 8.5h14M7 2.8v3.2M13 2.8v3.2M10 11v4M8 13h4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <rect className="cal-body" x="3" y="4.5" width="14" height="12.5" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7 2.8v3.2M13 2.8v3.2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path className="cal-marks" d="M3 8.5h14M10 11v4M8 13h4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }

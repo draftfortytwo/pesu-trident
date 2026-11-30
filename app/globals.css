@@ -777,3 +777,10 @@ img.brand-logo{display:block;width:auto}
 .ps-arrow:hover{border-color:rgba(0,45,116,.3)}
 .can-right .ps-arrow--right{animation:ps-nudge 2.4s var(--ease) 1s 2}
 @keyframes ps-nudge{0%,100%{translate:0}50%{translate:3px}}
+
+/* selected state: icons turn solid */
+.chip .track-icon .f,.chip .track-icon .d,.atc-btn svg rect,.atc-btn svg path{transition:fill .3s var(--ease),stroke .3s var(--ease)}
+.chip[aria-pressed="true"] .track-icon .f{fill:#fff}
+.chip[aria-pressed="true"] .track-icon .d{stroke:var(--navy)}
+.atc-btn[aria-expanded="true"] .cal-body{fill:currentColor}
+.atc-btn[aria-expanded="true"] .cal-marks{stroke:#fff}
