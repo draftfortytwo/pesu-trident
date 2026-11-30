@@ -680,7 +680,8 @@ img.brand-logo{display:block;width:auto}
 .sched-venue-address{margin:0;font-size:16px;color:var(--ink-soft);line-height:1.5}
 .sched-venue-actions{display:flex;align-items:center;gap:10px}
 .sched-venue-actions .btn{flex:1;width:auto;white-space:nowrap}
-.sched-venue-actions .atc-btn{min-height:48px;padding:0 16px 0 13px}
+.sched-venue-actions .atc-btn{min-height:48px;padding:0 20px 0 16px;border-radius:0;border-color:var(--navy);font-weight:400;font-size:15px;letter-spacing:.02em}
+.sched-venue-actions .atc-btn:hover,.sched-venue-actions .atc-btn[aria-expanded="true"]{border-color:var(--navy);background:#FFF6EC}
 
 .sched-band{padding-top:0;background:var(--ivory)}
 .sched-bar{position:sticky;top:var(--header-h);z-index:20;background:rgba(251,249,245,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);transition:top .45s var(--ease)}
@@ -759,7 +760,8 @@ img.brand-logo{display:block;width:auto}
   .sched-cards.is-parallel{grid-template-columns:minmax(0,1fr)}
   .sched-slot.is-break{grid-template-columns:auto minmax(0,1fr);align-items:center}
   .sched-venue-actions{flex-direction:column;align-items:stretch}
-  .sched-venue-actions .atc{align-self:center}
+  .sched-venue-actions .atc{align-self:stretch}
+  .sched-venue-actions .atc-btn{width:100%;justify-content:center}
 }
 
 /* sideways pill rows: fade the edge with more pills and show an arrow there */
