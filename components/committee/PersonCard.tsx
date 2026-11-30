@@ -1,4 +1,5 @@
 import type { Person } from '@/content/site';
+import PersonPhoto from './PersonPhoto';
 
 /** Initials for the monogram: first and last word of the name, ignoring titles. */
 function initials(name: string) {
@@ -12,7 +13,7 @@ export default function PersonCard({ p, label, size = 'md' }: { p: Person; label
   return (
     <article className={`person person--${size}`}>
       <div className="person-mono" aria-hidden="true">
-        {p.photo ? <img src={p.photo} alt="" /> : <span>{initials(p.name)}</span>}
+        {p.photo ? <PersonPhoto src={p.photo} initials={initials(p.name)} /> : <span>{initials(p.name)}</span>}
       </div>
       <div className="person-text">
         {label && <p className="person-label">{label}</p>}

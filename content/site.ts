@@ -363,13 +363,13 @@ export const schedule = {
 export type Person = { name: string; role?: string; org: string; tag?: string; photo?: string };
 
 export const committee = {
-  chiefPatron: { name: 'Prof. Jawahar D', role: 'Chancellor', org: 'PES University' } as Person,
+  chiefPatron: { name: 'Prof. Jawahar D', role: 'Chancellor', org: 'PES University', photo: 'https://pes.edu/wp-content/uploads/2025/09/PROF.-JAWAHAR-DORESWAMY-960X960-1-400x400-1.jpg' } as Person,
   patrons: [
-    { name: 'Prof. Ajoy Kumar', role: 'COO', org: 'PES Institutions' },
-    { name: 'Dr. Suryaprasad J', role: 'Vice Chancellor', org: 'PES University' },
-    { name: 'Dr. Sridhar KS', role: 'Registrar', org: 'PES University' },
-    { name: 'Dr. Nagarjuna S', role: 'Pro-VC', org: 'PES University' },
-    { name: 'Dr. Shishir Nagaraja', role: 'Pro-VC', org: 'PES University' },
+    { name: 'Prof. Ajoy Kumar', role: 'COO', org: 'PES Institutions', photo: 'https://pes.edu/wp-content/uploads/2025/09/prof-ajoy-kumar-1.jpg' },
+    { name: 'Dr. Suryaprasad J', role: 'Vice Chancellor', org: 'PES University', photo: 'https://pes.edu/wp-content/uploads/2025/06/dr-j-suryaprasad-400x400-1.jpg' },
+    { name: 'Dr. Sridhar KS', role: 'Registrar', org: 'PES University', photo: 'https://pes.edu/wp-content/uploads/2025/09/Registrar-1-600x600.jpg' },
+    { name: 'Dr. Nagarjuna S', role: 'Pro-VC', org: 'PES University', photo: 'https://0.academia-photos.com/180991913/151882068/141473953/s200_nagarjuna.sadineni.jpg' },
+    { name: 'Dr. Shishir Nagaraja', role: 'Pro-VC', org: 'PES University', photo: 'https://media.licdn.com/dms/image/v2/D4E03AQHo0f2hNiM-gA/profile-displayphoto-shrink_200_200/B4EZWKHF.WHMAc-/0/1741778870578?e=2147483647&v=beta&t=EUjurJrrGiQTHRjFk6PkAlMePW23NQXetje-e0UUmtI' },
   ] as Person[],
   advisors: [
     { name: 'Dr. SS Iyengar', org: 'Florida International University', tag: 'USA' },
