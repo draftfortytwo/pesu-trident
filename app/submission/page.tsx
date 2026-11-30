@@ -33,7 +33,6 @@ export default function Submission() {
       {/* intro */}
       <section className="page-hero sub-hero">
         <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Submission</span></nav>
           <div className="cfp-hero-grid">
             <div>
               <p className="eyebrow" data-reveal>Submission</p>

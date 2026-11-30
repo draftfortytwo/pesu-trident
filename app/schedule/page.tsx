@@ -18,7 +18,6 @@ export default function Schedule() {
     <PageReveal>
       <section className="page-hero sched-hero">
         <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Schedule</span></nav>
           <div className="cfp-hero-grid">
             <div>
               <p className="eyebrow" data-reveal>Schedule</p>

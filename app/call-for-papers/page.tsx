@@ -32,7 +32,6 @@ export default function CallForPapers() {
       {/* intro */}
       <section className="page-hero cfp-hero">
         <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Call for Papers</span></nav>
           <div className="cfp-hero-grid">
             <div>
               <p className="eyebrow" data-reveal>Call for papers</p>

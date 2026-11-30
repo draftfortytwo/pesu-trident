@@ -28,11 +28,6 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
     <PageReveal>
       <section className="page-hero">
         <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span>
-            <Link href="/call-for-papers">Call for Papers</Link><span aria-hidden="true">/</span>
-            <span>Track {t.id}</span>
-          </nav>
           <p className="eyebrow" data-reveal>Track {t.id}</p>
           <h1 className="statement" data-reveal><strong>{t.name}</strong></h1>
         </div>

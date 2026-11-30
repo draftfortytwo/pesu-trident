@@ -364,9 +364,6 @@ img.brand-logo{display:block;width:auto}
 .page-hero{background:var(--white);padding:calc(var(--header-h) + clamp(56px,8vw,112px)) 0 clamp(48px,6vw,80px);border-bottom:1px solid var(--hair)}
 .page-hero .statement{margin-top:4px;max-width:20ch}
 .page-hero .sec-intro{margin-top:22px}
-.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-faint);margin-bottom:22px}
-.crumbs a{color:var(--navy);text-decoration:none}
-.crumbs a:hover{text-decoration:underline}
 .soon-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:clamp(24px,3vw,36px)}
 .soon-panel h2{font-size:clamp(20px,1.8vw,24px);font-weight:700;color:var(--navy);margin:0 0 6px}
 .soon-panel p{margin:0;color:#2E3D5C;font-weight:400}

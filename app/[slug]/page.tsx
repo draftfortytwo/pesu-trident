@@ -29,7 +29,6 @@ export default async function ComingSoonPage({ params }: { params: Promise<Param
     <PageReveal>
       <section className="page-hero">
         <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>{page.title}</span></nav>
           <p className="eyebrow" data-reveal>Coming soon</p>
           <h1 className="statement" data-reveal>{page.title}</h1>
           <p className="sec-intro" data-reveal>{page.intro}</p>
