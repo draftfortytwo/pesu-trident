@@ -202,7 +202,7 @@ img.brand-logo{display:block;width:auto}
 .hint-text{position:relative;padding-bottom:2px}
 .hint-text::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--navy);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
 .hint-arrow{position:relative;width:28px;height:28px;display:grid;place-items:center;color:var(--navy);transition:color .35s var(--ease)}
-.hint-arrow::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--orange);transform:scale(0);transition:transform .45s var(--ease)}
+.hint-arrow::before{content:"";position:absolute;inset:0;border-radius:0;background:var(--orange);transform:scale(0);transition:transform .45s var(--ease)}
 .hint-arrow svg{position:relative;width:15px;height:15px;transition:transform .45s var(--ease)}
 .track:hover .hint-text::after,.track:focus-visible .hint-text::after,.track.is-active .hint-text::after{transform:scaleX(1)}
 .track:hover .hint-arrow,.track:focus-visible .hint-arrow,.track.is-active .hint-arrow{color:#fff}
@@ -563,7 +563,7 @@ img.brand-logo{display:block;width:auto}
 .faq{border-top:1px solid var(--hair)}
 .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font-size:clamp(17px,1.4vw,19px);font-weight:500;color:var(--navy)}
 .faq summary::-webkit-details-marker{display:none}
-.faq-icon{flex:none;position:relative;width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--hair);transition:background .3s var(--ease),transform .4s var(--ease)}
+.faq-icon{flex:none;position:relative;width:28px;height:28px;border-radius:0;background:#fff;border:1px solid var(--hair);transition:background .3s var(--ease),transform .4s var(--ease)}
 .faq-icon::before,.faq-icon::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;background:var(--navy);transform:translate(-50%,-50%)}
 .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
 .faq[open]:not(.is-closing) .faq-icon{background:#FFE8D1}
@@ -598,7 +598,7 @@ img.brand-logo{display:block;width:auto}
 .atc-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 11px;border:1px solid var(--hair);border-radius:0;background:#fff;font:500 14px/1 var(--sans);color:var(--navy);cursor:pointer;transition:border-color .3s var(--ease),background .3s var(--ease)}
 .atc-btn svg{width:17px;height:17px;color:var(--orange-text)}
 .atc-btn:hover,.atc-btn[aria-expanded="true"]{border-color:rgba(0,45,116,.35);background:#FFF6EC}
-.atc--compact .atc-btn{width:32px;min-height:32px;padding:0;justify-content:center;border-radius:8px}
+.atc--compact .atc-btn{width:32px;min-height:32px;padding:0;justify-content:center;border-radius:0}
 .atc-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .atc-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:0;min-width:220px;display:grid;padding:6px;background:#fff;border:1px solid var(--hair);border-radius:0;box-shadow:0 18px 40px -20px rgba(0,45,116,.35);animation:atc-in .22s var(--ease)}
 .atc--right .atc-menu{left:auto;right:0}
@@ -771,7 +771,7 @@ img.brand-logo{display:block;width:auto}
 .pill-scroller::before{left:0;background:linear-gradient(90deg,rgb(var(--ps-bg)) 30%,rgba(var(--ps-bg),0))}
 .pill-scroller::after{right:0;background:linear-gradient(270deg,rgb(var(--ps-bg)) 30%,rgba(var(--ps-bg),0))}
 .pill-scroller.can-left::before,.pill-scroller.can-right::after{opacity:1}
-.ps-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:32px;height:32px;margin-top:-16px;border-radius:8px;border:1px solid var(--hair);background:#fff;color:var(--navy);box-shadow:0 6px 14px -8px rgba(0,45,116,.4);cursor:pointer;opacity:0;pointer-events:none;transform:scale(.85);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.ps-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:32px;height:32px;margin-top:-16px;border-radius:0;border:1px solid var(--hair);background:#fff;color:var(--navy);box-shadow:0 6px 14px -8px rgba(0,45,116,.4);cursor:pointer;opacity:0;pointer-events:none;transform:scale(.85);transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .ps-arrow svg{width:14px;height:14px}
 .ps-arrow--left{left:6px}
 .ps-arrow--left svg{transform:rotate(180deg)}
