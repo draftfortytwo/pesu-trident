@@ -4,7 +4,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { conference } from '@/content/site';
 
 type Props = {
-  date: string;          // YYYY-MM-DD, added as an all-day event
+  date: string;          // YYYY-MM-DD; all-day unless start/end are given
+  endDate?: string;      // last day of a multi-day all-day event
+  start?: string;        // HH:MM, IST
+  end?: string;          // HH:MM, IST
+  location?: string;
   title: string;         // e.g. "Paper deadline"
   details?: string;
   compact?: boolean;     // icon-only trigger
@@ -24,7 +28,7 @@ function CalendarIcon() {
 }
 
 /** "Add to calendar" button with a small menu: Google, Outlook, or an .ics file for Apple and everything else. */
-export default function AddToCalendar({ date, title, details = '', compact, align = 'left' }: Props) {
+export default function AddToCalendar({ date, endDate, start, end: endTime, location = '', title, details = '', compact, align = 'left' }: Props) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const menuId = useId();
@@ -39,23 +43,30 @@ export default function AddToCalendar({ date, title, details = '', compact, alig
   }, [open]);
 
   const name = `${conference.short} ${conference.year}: ${title}`;
-  const end = nextDay(date);
   const compactDate = (d: string) => d.replace(/-/g, '');
+  const timed = Boolean(start && endTime);
+  // IST is UTC+5:30 all year
+  const utc = (d: string, t: string) => new Date(`${d}T${t}:00+05:30`).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const end = nextDay(endDate ?? date);
 
-  const google = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(name)}&dates=${compactDate(date)}/${compactDate(end)}&details=${encodeURIComponent(details)}`;
-  const outlook = `https://outlook.live.com/calendar/0/action/compose?subject=${encodeURIComponent(name)}&startdt=${date}&enddt=${end}&allday=true&body=${encodeURIComponent(details)}`;
+  const gDates = timed ? `${utc(date, start!)}/${utc(date, endTime!)}` : `${compactDate(date)}/${compactDate(end)}`;
+  const google = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(name)}&dates=${gDates}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+  const outlook = timed
+    ? `https://outlook.live.com/calendar/0/action/compose?subject=${encodeURIComponent(name)}&startdt=${encodeURIComponent(`${date}T${start}:00+05:30`)}&enddt=${encodeURIComponent(`${date}T${endTime}:00+05:30`)}&body=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`
+    : `https://outlook.live.com/calendar/0/action/compose?subject=${encodeURIComponent(name)}&startdt=${date}&enddt=${end}&allday=true&body=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
 
   const downloadIcs = () => {
     const esc = (s: string) => s.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
     const ics = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PESU TRIDENT//Dates//EN', 'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
-      `UID:${compactDate(date)}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}@pesu-trident`,
+      `UID:${compactDate(date)}${start ? start.replace(':', '') : ''}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}@pesu-trident`,
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
-      `DTSTART;VALUE=DATE:${compactDate(date)}`,
-      `DTEND;VALUE=DATE:${compactDate(end)}`,
+      timed ? `DTSTART:${utc(date, start!)}` : `DTSTART;VALUE=DATE:${compactDate(date)}`,
+      timed ? `DTEND:${utc(date, endTime!)}` : `DTEND;VALUE=DATE:${compactDate(end)}`,
       `SUMMARY:${esc(name)}`,
       details ? `DESCRIPTION:${esc(details)}` : '',
+      location ? `LOCATION:${esc(location)}` : '',
       'END:VEVENT', 'END:VCALENDAR',
     ].filter(Boolean).join('\r\n');
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));

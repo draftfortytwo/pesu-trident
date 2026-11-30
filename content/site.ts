@@ -42,7 +42,6 @@ export const comingSoon: Record<string, { title: string; intro: string }> = {
   committee: { title: 'Committee', intro: 'The chief patron, patrons, advisors, general and technical chairs, and the chairs of each track.' },
   registration: { title: 'Registration', intro: 'Fees by category, what registration includes, how to pay and the early-bird deadline.' },
   'key-speakers': { title: 'Key Speakers', intro: 'Keynote speakers from academia, industry and government, with their talks.' },
-  schedule: { title: 'Schedule', intro: 'The day-by-day programme for the three days of the conference.' },
   contact: { title: 'Contact Us', intro: 'The people to contact, email and phone, and how to find us.' },
 };
 
@@ -291,4 +290,72 @@ export const submission = {
     { q: 'What if my paper is moved to work-in-progress?', a: 'Reviewers may move a paper that lacks sufficient depth to the work-in-progress and poster category. You then have one week to submit a shorter version.' },
     { q: 'What happens if a paper isn’t presented?', a: 'Every registered paper must be presented at the conference. Papers that are not presented will not appear in the proceedings.' },
   ],
+};
+
+/**
+ * Schedule. SAMPLE PROGRAMME: placeholder sessions until ISFCR publishes the real one.
+ * Times are IST (24-hour). Sessions that share a start time run in parallel.
+ * type: registration | ceremony | keynote | papers | posters | panel | break | social
+ * track: '01'–'04' for paper sessions, so the track filter can find them.
+ */
+export type SessionType = 'registration' | 'ceremony' | 'keynote' | 'papers' | 'posters' | 'panel' | 'break' | 'social';
+export type Session = { start: string; end: string; type: SessionType; title: string; room?: string; track?: string; note?: string };
+
+export const schedule = {
+  provisional: true,
+  provisionalNote: 'This is a provisional programme. Final sessions, timings and rooms will be published after paper notification on 15 April 2027.',
+  firstDay: '2027-07-05',
+  lastDay: '2027-07-07',
+  venue: {
+    name: 'PES University, RR Campus',
+    address: '100 Feet Ring Road, BSK III Stage, Bengaluru 560085',
+    maps: 'https://www.google.com/maps/search/?api=1&query=PES+University+Ring+Road+Campus+Bengaluru',
+  },
+  days: [
+    {
+      date: '2027-07-05', label: 'Day 1', theme: 'Opening and keynotes',
+      sessions: [
+        { start: '08:30', end: '09:30', type: 'registration', title: 'Registration and welcome kits', room: 'Main foyer' },
+        { start: '09:30', end: '10:30', type: 'ceremony', title: 'Inauguration', room: 'Main auditorium' },
+        { start: '10:30', end: '11:30', type: 'keynote', title: 'Keynote 1', room: 'Main auditorium', note: 'Speaker to be announced' },
+        { start: '11:30', end: '11:45', type: 'break', title: 'Tea break' },
+        { start: '11:45', end: '13:15', type: 'papers', title: 'Paper session 1A', track: '01', room: 'Hall A' },
+        { start: '11:45', end: '13:15', type: 'papers', title: 'Paper session 1B', track: '02', room: 'Hall B' },
+        { start: '13:15', end: '14:15', type: 'break', title: 'Lunch' },
+        { start: '14:15', end: '15:45', type: 'papers', title: 'Paper session 1C', track: '03', room: 'Hall A' },
+        { start: '14:15', end: '15:45', type: 'papers', title: 'Paper session 1D', track: '04', room: 'Hall B' },
+        { start: '15:45', end: '16:00', type: 'break', title: 'Tea break' },
+        { start: '16:00', end: '17:00', type: 'panel', title: 'Panel: Building trust into intelligent systems', room: 'Main auditorium' },
+      ],
+    },
+    {
+      date: '2027-07-06', label: 'Day 2', theme: 'Papers and posters',
+      sessions: [
+        { start: '09:00', end: '10:00', type: 'keynote', title: 'Keynote 2', room: 'Main auditorium', note: 'Speaker to be announced' },
+        { start: '10:00', end: '11:30', type: 'papers', title: 'Paper session 2A', track: '01', room: 'Hall A' },
+        { start: '10:00', end: '11:30', type: 'papers', title: 'Paper session 2B', track: '03', room: 'Hall B' },
+        { start: '11:30', end: '11:45', type: 'break', title: 'Tea break' },
+        { start: '11:45', end: '13:15', type: 'papers', title: 'Paper session 2C', track: '02', room: 'Hall A' },
+        { start: '11:45', end: '13:15', type: 'papers', title: 'Paper session 2D', track: '04', room: 'Hall B' },
+        { start: '13:15', end: '14:15', type: 'break', title: 'Lunch' },
+        { start: '14:15', end: '15:45', type: 'posters', title: 'Work-in-progress and poster session', room: 'Exhibition hall' },
+        { start: '15:45', end: '16:00', type: 'break', title: 'Tea break' },
+        { start: '16:00', end: '17:30', type: 'papers', title: 'Paper session 2E', track: '01', room: 'Hall A' },
+        { start: '16:00', end: '17:30', type: 'papers', title: 'Paper session 2F', track: '02', room: 'Hall B' },
+        { start: '19:00', end: '21:00', type: 'social', title: 'Conference dinner', room: 'Venue to be announced' },
+      ],
+    },
+    {
+      date: '2027-07-07', label: 'Day 3', theme: 'Keynote and closing',
+      sessions: [
+        { start: '09:00', end: '10:00', type: 'keynote', title: 'Keynote 3', room: 'Main auditorium', note: 'Speaker to be announced' },
+        { start: '10:00', end: '11:30', type: 'papers', title: 'Paper session 3A', track: '03', room: 'Hall A' },
+        { start: '10:00', end: '11:30', type: 'papers', title: 'Paper session 3B', track: '04', room: 'Hall B' },
+        { start: '11:30', end: '11:45', type: 'break', title: 'Tea break' },
+        { start: '11:45', end: '13:00', type: 'panel', title: 'Industry panel: Resilience at scale', room: 'Main auditorium' },
+        { start: '13:00', end: '14:00', type: 'break', title: 'Lunch' },
+        { start: '14:00', end: '15:00', type: 'ceremony', title: 'Best paper awards and valedictory', room: 'Main auditorium' },
+      ],
+    },
+  ] as { date: string; label: string; theme: string; sessions: Session[] }[],
 };

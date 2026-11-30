@@ -673,3 +673,90 @@ img.brand-logo{display:block;width:auto}
   .date-strip li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"time atc" "label atc";row-gap:4px}
   .date-strip li > span{font-size:15px}
 }
+
+/* ===== Schedule page ===== */
+.sched-provisional{display:inline-block;margin:26px 0 0;padding:12px 16px;border-radius:12px;background:#FFF1E0;border:1px solid #FBD9B4;color:#6B3A08;font-size:15px;line-height:1.5;max-width:56ch}
+.sched-venue-name{margin:6px 0 4px;font-size:clamp(22px,2vw,26px);font-weight:700;color:var(--navy);line-height:1.2}
+.sched-venue-address{margin:0;font-size:16px;color:var(--ink-soft);line-height:1.5}
+.sched-venue-actions{display:flex;align-items:center;gap:10px}
+.sched-venue-actions .btn{flex:1;width:auto;white-space:nowrap}
+.sched-venue-actions .atc-btn{min-height:48px;padding:0 16px 0 13px}
+
+.sched-band{padding-top:0;background:var(--ivory)}
+.sched-bar{position:sticky;top:var(--header-h);z-index:20;background:rgba(251,249,245,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);transition:top .45s var(--ease)}
+.hdr-hidden .sched-bar{top:0}
+.sched-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px}
+.sched-tabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(0,45,116,.05)}
+.sched-tab{display:grid;gap:2px;text-align:left;padding:9px 18px;border:0;border-radius:10px;background:none;cursor:pointer;font-family:var(--sans);transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.sched-tab-label{font-size:15px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.sched-tab-label em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--orange);padding:2px 7px;border-radius:999px}
+.sched-tab-date{font-size:13px;font-weight:400;color:var(--ink-faint)}
+.sched-tab:hover .sched-tab-label{color:var(--navy)}
+.sched-tab[aria-selected="true"]{background:#fff;box-shadow:0 6px 16px -10px rgba(0,45,116,.35)}
+.sched-tab[aria-selected="true"] .sched-tab-label{color:var(--navy)}
+.sched-tab[aria-selected="true"] .sched-tab-date{color:var(--orange-text)}
+.sched-tab:focus-visible,.chip:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.sched-filter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.sched-filter::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--hair);background:#fff;color:var(--navy);font:500 14px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.chip .track-icon,.sched-track .track-icon{margin:0;display:block;stroke-width:2.3;color:currentColor}
+.chip .track-icon{width:17px;height:17px}
+.chip:hover{border-color:rgba(0,45,116,.3)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.sched-day-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:clamp(40px,5vw,64px) 0 clamp(20px,2.4vw,28px)}
+.sched-day-head h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.sched-day-head p{margin:0;font-size:16px;color:var(--ink-soft)}
+.sched-list{list-style:none;margin:0;padding:0;position:relative}
+.sched-slot{position:relative;display:grid;grid-template-columns:140px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:18px 0;border-top:1px solid var(--hair)}
+.sched-slot:first-child{border-top:0}
+.sched-time{display:grid;align-content:start;gap:2px;padding-top:4px}
+.sched-time time{font-size:20px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.sched-time span{font-size:14px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.sched-time span::before{content:"to "}
+.sched-live{justify-self:start;margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--orange-text)}
+.sched-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);animation:sched-pulse 1.6s ease-in-out infinite}
+@keyframes sched-pulse{50%{box-shadow:0 0 0 6px rgba(240,129,35,.18)}}
+.sched-slot.is-break{padding:12px 0}
+.sched-slot.is-break .sched-time time{font-size:16px;color:var(--ink-soft)}
+.sched-slot.is-break .sched-time span{display:none}
+.sched-break{margin:0;align-self:center;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;color:var(--ink-soft)}
+.sched-break::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,rgba(0,45,116,.18) 0 4px,transparent 4px 9px)}
+.sched-slot.is-past{opacity:.5}
+.sched-cards{display:grid;gap:14px}
+.sched-cards.is-parallel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sched-card{position:relative;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:18px 20px 20px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.sched-card:hover{transform:translateY(-2px);box-shadow:0 18px 36px -26px rgba(0,45,116,.35)}
+.sched-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sched-type{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.sched-card h4{margin:0;font-size:clamp(18px,1.5vw,21px);font-weight:700;color:var(--navy);line-height:1.3}
+.sched-track{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14.5px;font-weight:500;color:var(--navy)}
+.sched-track .track-icon{width:19px;height:19px;flex:none}
+.sched-note{margin:6px 0 0;font-size:15px;color:var(--ink-soft)}
+.sched-room{margin:10px 0 0;font-size:14px;color:var(--ink-faint);display:flex;align-items:center;gap:6px}
+.sched-room::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(0,45,116,.25)}
+.sched-card--keynote{background:linear-gradient(135deg,#FFF6EC,#fff 60%);border-color:#FBD9B4}
+.sched-card--keynote .sched-type{color:var(--orange-text)}
+.sched-card--ceremony .sched-type,.sched-card--panel .sched-type{color:var(--navy)}
+.sched-card--social{background:#F5F7FB}
+.sched-slot.is-live .sched-card{border-color:var(--orange);box-shadow:0 0 0 3px rgba(240,129,35,.14)}
+
+@media (max-width:960px){
+  .sched-bar-inner{flex-direction:column;align-items:stretch;gap:12px;padding-block:12px}
+  .sched-tabs{align-self:start}
+}
+@media (max-width:760px){
+  .sched-tabs{align-self:stretch}
+  .sched-tab{flex:1;padding:8px 10px}
+  .sched-tab-label{font-size:14px}
+  .sched-tab-date{font-size:12px}
+  .sched-filter{margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter)}
+  .sched-slot{grid-template-columns:minmax(0,1fr);gap:10px}
+  .sched-time{grid-auto-flow:column;justify-content:start;align-items:baseline;gap:8px;padding-top:0}
+  .sched-time time{font-size:17px}
+  .sched-live{margin:0 0 0 6px}
+  .sched-cards.is-parallel{grid-template-columns:minmax(0,1fr)}
+  .sched-slot.is-break{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .sched-venue-actions{flex-direction:column;align-items:stretch}
+  .sched-venue-actions .atc{align-self:center}
+}
