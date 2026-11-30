@@ -111,7 +111,7 @@ export const tracks: Track[] = [
     ],
   },
   {
-    id: '03', name: 'Intelligent Systems', icon: 'chip', chair: 'Dr. Roopa R', coChair: 'Dr. Swetha P',
+    id: '03', name: 'Intelligent Systems', icon: 'chip', chair: 'Dr. Roopa Ravish', coChair: 'Dr. Swetha P',
     summary: 'Trustworthy AI, AI for security and the security of AI, plus autonomous and edge intelligence.',
     topics: [
       'Trustworthy and responsible AI, explainability and AI governance',

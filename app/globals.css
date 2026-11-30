@@ -371,7 +371,7 @@ img.brand-logo{display:block;width:auto}
 .soon-panel h2{font-size:clamp(20px,1.8vw,24px);font-weight:700;color:var(--navy);margin:0 0 6px}
 .soon-panel p{margin:0;color:#2E3D5C;font-weight:400}
 .track-page-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
-.topic-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.topic-list{list-style:none;margin:0;padding:0}
 .topic-list li{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--hair);font-size:clamp(17px,1.4vw,19px);font-weight:400;color:var(--ink)}
 .topic-list li span{font-size:14px;font-weight:500;color:var(--orange-text);min-width:2ch}
 .track-aside{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:28px}
@@ -787,3 +787,11 @@ img.brand-logo{display:block;width:auto}
 .chip[aria-pressed="true"] .track-icon .d{stroke:var(--navy)}
 .atc-btn[aria-expanded="true"] .cal-body{fill:currentColor}
 .atc-btn[aria-expanded="true"] .cal-marks{stroke:#fff}
+
+/* no divider above the first row of any list */
+.fit-card li:first-child,.format-list li:first-child,.ethics-list li:nth-child(-n+2),
+.sub-status-dates > div:first-child,.faq:first-child,.topic-list li:first-child{border-top:0}
+.fit-card li:first-child,.format-list li:first-child,.ethics-list li:nth-child(-n+2),.topic-list li:first-child{padding-top:0}
+.date-strip{border-top:0}
+.date-strip li:first-child{padding-top:0}
+@media (max-width:960px){.ethics-list li:nth-child(2){border-top:1px solid var(--hair);padding-top:16px}}
