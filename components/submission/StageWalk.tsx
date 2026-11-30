@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from '@/lib/gsap';
 
 type Stage = { title: string; when: string; points: string[] };
@@ -63,6 +63,29 @@ export default function StageWalk({ stages }: { stages: Stage[] }) {
       return () => el.classList.remove('is-anim');
     });
   }, { scope: root });
+
+  // the line runs from the centre of the first dot to the centre of the last, and no further
+  useEffect(() => {
+    const nav = root.current?.querySelector<HTMLElement>('.walk-nav');
+    const line = nav?.querySelector<HTMLElement>('.walk-line');
+    if (!nav || !line) return;
+    const place = () => {
+      const links = [...nav.querySelectorAll<HTMLElement>('a')];
+      if (!links.length) return;
+      const centre = (a: HTMLElement) => {
+        const dot = getComputedStyle(a, '::before');
+        return a.getBoundingClientRect().top - nav.getBoundingClientRect().top + parseFloat(dot.top) + parseFloat(dot.height) / 2;
+      };
+      const top = centre(links[0]);
+      line.style.top = `${top}px`;
+      line.style.bottom = 'auto';
+      line.style.height = `${centre(links[links.length - 1]) - top}px`;
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, []);
 
   const current = Math.max(active, 0);
 

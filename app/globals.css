@@ -609,13 +609,13 @@ img.brand-logo{display:block;width:auto}
 .walk{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(32px,6vw,96px);align-items:start}
 .walk-bar{display:none}
 .walk-nav{position:sticky;top:calc(var(--header-h) + 48px);padding-left:28px}
-.walk-line{position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:rgba(0,45,116,.1)}
+.walk-line{position:absolute;left:0;top:6px;bottom:6px;width:2px;transform:translateX(0);border-radius:2px;background:rgba(0,45,116,.1)}
 .walk-line i{position:absolute;inset:0;border-radius:inherit;background:var(--orange);transform-origin:50% 0}
 .walk-nav ol{list-style:none;margin:0;padding:0}
 .walk-nav a{position:relative;display:grid;gap:4px;padding:18px 0;text-decoration:none}
 .walk-nav li:first-child a{padding-top:0}
 .walk-nav li:last-child a{padding-bottom:0}
-.walk-nav a::before{content:"";position:absolute;left:-33px;top:calc(18px + .35em);width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid rgba(0,45,116,.2);transition:border-color .4s var(--ease),background .4s var(--ease),transform .4s var(--ease)}
+.walk-nav a::before{content:"";position:absolute;box-sizing:border-box;left:-34px;top:calc(18px + .35em);width:14px;height:14px;border-radius:50%;background:var(--white);border:2px solid rgba(0,45,116,.2);transition:border-color .4s var(--ease),background .4s var(--ease),transform .4s var(--ease)}
 .walk-nav li:first-child a::before{top:.35em}
 .walk-nav-num{font-size:14px;font-weight:700;color:var(--ink-faint);transition:color .4s var(--ease)}
 .walk-nav-title{font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.2;color:var(--ink-faint);transition:color .4s var(--ease)}
