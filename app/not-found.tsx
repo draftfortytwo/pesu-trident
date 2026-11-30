@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import { Arrow } from '@/components/Icons';
+import SiteLayout from './(site)/layout';
 
 export default function NotFound() {
+  // not-found lives at the app root, outside (site), so it adds the header and footer itself
   return (
+    <SiteLayout>
     <section className="page-hero" style={{ minHeight: '60vh' }}>
       <div className="wrap">
         <p className="eyebrow">Page not found</p>
@@ -11,5 +14,6 @@ export default function NotFound() {
         <div style={{ marginTop: 32 }}><Link className="btn btn--solid" href="/">Back to home <Arrow /></Link></div>
       </div>
     </section>
+    </SiteLayout>
   );
 }

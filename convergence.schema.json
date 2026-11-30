@@ -1,0 +1,656 @@
+{
+  "convergence": 1,
+  "site": "pesu-trident",
+  "contentDir": "content",
+  "pagesDir": "content/pages",
+  "globalsDir": "content/globals",
+  "uploadsDir": "public/img/uploads",
+  "preview": {
+    "path": "/preview/{page}/{block}"
+  },
+  "fixedPages": [
+    "committee"
+  ],
+  "blocks": {
+    "page-hero": {
+      "label": "Page hero",
+      "description": "The opening strip of an inner page: a small label, a large statement and an intro paragraph. Use once, at the top.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "eyebrow": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "x-kind": "text",
+            "title": "Label",
+            "description": "Short, above the statement, e.g. \"Committee\""
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "x-kind": "richText",
+            "format": "markdown-inline",
+            "title": "Statement",
+            "description": "Large headline. Wrap the key words in **bold** to emphasise them."
+          },
+          "intro": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "x-kind": "longText",
+            "title": "Intro"
+          }
+        },
+        "required": [
+          "eyebrow",
+          "statement"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "people-grid": {
+      "label": "People grid",
+      "description": "A band of person cards (photo or initials, name, role, organisation), optionally split into sub-groups with their own headings. For committees, speakers, contacts.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "x-kind": "text",
+            "title": "Heading",
+            "description": "Small label at the top of the band, e.g. \"Advisors\""
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "white",
+              "ivory"
+            ],
+            "x-kind": "select",
+            "title": "Background",
+            "description": "Alternate white and ivory between neighbouring bands"
+          },
+          "groups": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "x-kind": "text",
+                  "title": "Sub-heading",
+                  "description": "Leave out for the first group if the band heading says enough"
+                },
+                "people": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "x-kind": "text",
+                        "title": "Name",
+                        "description": "With title, e.g. \"Dr. Sapna VM\""
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "x-kind": "text",
+                        "title": "Card label",
+                        "description": "Small line above the name, e.g. \"Chief Patron\""
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "x-kind": "text",
+                        "title": "Role",
+                        "description": "e.g. \"Vice Chancellor\""
+                      },
+                      "org": {
+                        "type": "string",
+                        "minLength": 1,
+                        "x-kind": "text",
+                        "title": "Organisation"
+                      },
+                      "tag": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 12,
+                        "x-kind": "text",
+                        "title": "Tag",
+                        "description": "Short badge after the organisation, e.g. \"IEEE\" or \"USA\""
+                      },
+                      "photo": {
+                        "type": "object",
+                        "properties": {
+                          "src": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "alt": {
+                            "type": "string"
+                          },
+                          "width": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "height": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "src",
+                          "alt"
+                        ],
+                        "x-kind": "image",
+                        "x-aspect": "1:1",
+                        "x-max-width": 480,
+                        "title": "Photo",
+                        "description": "Square headshot. Without one, the card shows their initials."
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "org"
+                    ],
+                    "x-kind": "group",
+                    "title": "Person"
+                  },
+                  "x-kind": "list",
+                  "x-item-label": "name",
+                  "title": "People"
+                }
+              },
+              "required": [
+                "people"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "title",
+            "title": "Groups"
+          }
+        },
+        "required": [
+          "background",
+          "groups"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "track-chairs": {
+      "label": "Track chairs",
+      "description": "Each track with its chair and co-chair, linking to the track page. Names come from the Tracks content, so edit them there.",
+      "uses": [
+        "tracks"
+      ],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "eyebrow": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "x-kind": "text",
+            "title": "Label"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "x-kind": "richText",
+            "format": "markdown-inline",
+            "title": "Statement"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "white",
+              "ivory"
+            ],
+            "x-kind": "select",
+            "title": "Background"
+          }
+        },
+        "required": [
+          "eyebrow",
+          "statement",
+          "background"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "cta": {
+      "label": "Submit call-to-action",
+      "description": "The orange \"submit your paper\" panel with the deadline countdown. Its text follows the conference dates, so it has nothing to edit. Usually the last block on a page.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "x-kind": "group"
+      }
+    }
+  },
+  "globals": {
+    "tracks": {
+      "label": "Tracks",
+      "description": "The four research tracks. Used on the home page, the Call for Papers, the track pages, the schedule filter and the committee.",
+      "file": "content/globals/tracks.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2,
+              "x-kind": "text",
+              "title": "Number",
+              "description": "Two digits, also the page address: 01 is /tracks/01. Don’t change once published."
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "x-kind": "text",
+              "title": "Name"
+            },
+            "icon": {
+              "type": "string",
+              "enum": [
+                "shield",
+                "grid",
+                "chip",
+                "globe"
+              ],
+              "x-kind": "select",
+              "title": "Icon"
+            },
+            "chair": {
+              "type": "string",
+              "minLength": 1,
+              "x-kind": "text",
+              "title": "Chair"
+            },
+            "coChair": {
+              "type": "string",
+              "minLength": 1,
+              "x-kind": "text",
+              "title": "Co-Chair"
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "x-kind": "longText",
+              "title": "Summary"
+            },
+            "topics": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "x-kind": "text"
+              },
+              "x-kind": "list",
+              "title": "Topics"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "icon",
+            "chair",
+            "coChair",
+            "summary",
+            "topics"
+          ],
+          "x-kind": "group"
+        },
+        "x-kind": "list",
+        "x-item-label": "name",
+        "title": "Tracks"
+      }
+    }
+  },
+  "page": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "title": "Page title",
+        "x-kind": "text"
+      },
+      "description": {
+        "title": "Search description",
+        "x-kind": "longText",
+        "type": "string",
+        "minLength": 1
+      },
+      "blocks": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "page-hero"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "eyebrow": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "x-kind": "text",
+                      "title": "Label",
+                      "description": "Short, above the statement, e.g. \"Committee\""
+                    },
+                    "statement": {
+                      "type": "string",
+                      "minLength": 1,
+                      "x-kind": "richText",
+                      "format": "markdown-inline",
+                      "title": "Statement",
+                      "description": "Large headline. Wrap the key words in **bold** to emphasise them."
+                    },
+                    "intro": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 400,
+                      "x-kind": "longText",
+                      "title": "Intro"
+                    }
+                  },
+                  "required": [
+                    "eyebrow",
+                    "statement"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Page hero",
+              "description": "The opening strip of an inner page: a small label, a large statement and an intro paragraph. Use once, at the top."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "people-grid"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "x-kind": "text",
+                      "title": "Heading",
+                      "description": "Small label at the top of the band, e.g. \"Advisors\""
+                    },
+                    "background": {
+                      "type": "string",
+                      "enum": [
+                        "white",
+                        "ivory"
+                      ],
+                      "x-kind": "select",
+                      "title": "Background",
+                      "description": "Alternate white and ivory between neighbouring bands"
+                    },
+                    "groups": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "x-kind": "text",
+                            "title": "Sub-heading",
+                            "description": "Leave out for the first group if the band heading says enough"
+                          },
+                          "people": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "x-kind": "text",
+                                  "title": "Name",
+                                  "description": "With title, e.g. \"Dr. Sapna VM\""
+                                },
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "x-kind": "text",
+                                  "title": "Card label",
+                                  "description": "Small line above the name, e.g. \"Chief Patron\""
+                                },
+                                "role": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "x-kind": "text",
+                                  "title": "Role",
+                                  "description": "e.g. \"Vice Chancellor\""
+                                },
+                                "org": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "x-kind": "text",
+                                  "title": "Organisation"
+                                },
+                                "tag": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 12,
+                                  "x-kind": "text",
+                                  "title": "Tag",
+                                  "description": "Short badge after the organisation, e.g. \"IEEE\" or \"USA\""
+                                },
+                                "photo": {
+                                  "type": "object",
+                                  "properties": {
+                                    "src": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "alt": {
+                                      "type": "string"
+                                    },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "src",
+                                    "alt"
+                                  ],
+                                  "x-kind": "image",
+                                  "x-aspect": "1:1",
+                                  "x-max-width": 480,
+                                  "title": "Photo",
+                                  "description": "Square headshot. Without one, the card shows their initials."
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "org"
+                              ],
+                              "x-kind": "group",
+                              "title": "Person"
+                            },
+                            "x-kind": "list",
+                            "x-item-label": "name",
+                            "title": "People"
+                          }
+                        },
+                        "required": [
+                          "people"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "title",
+                      "title": "Groups"
+                    }
+                  },
+                  "required": [
+                    "background",
+                    "groups"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "People grid",
+              "description": "A band of person cards (photo or initials, name, role, organisation), optionally split into sub-groups with their own headings. For committees, speakers, contacts."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "track-chairs"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "eyebrow": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "x-kind": "text",
+                      "title": "Label"
+                    },
+                    "statement": {
+                      "type": "string",
+                      "minLength": 1,
+                      "x-kind": "richText",
+                      "format": "markdown-inline",
+                      "title": "Statement"
+                    },
+                    "background": {
+                      "type": "string",
+                      "enum": [
+                        "white",
+                        "ivory"
+                      ],
+                      "x-kind": "select",
+                      "title": "Background"
+                    }
+                  },
+                  "required": [
+                    "eyebrow",
+                    "statement",
+                    "background"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Track chairs",
+              "description": "Each track with its chair and co-chair, linking to the track page. Names come from the Tracks content, so edit them there."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "cta"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {},
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Submit call-to-action",
+              "description": "The orange \"submit your paper\" panel with the deadline countdown. Its text follows the conference dates, so it has nothing to edit. Usually the last block on a page."
+            }
+          ]
+        },
+        "title": "Blocks",
+        "x-kind": "blocks"
+      }
+    },
+    "required": [
+      "title",
+      "blocks"
+    ]
+  }
+}

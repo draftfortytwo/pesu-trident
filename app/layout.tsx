@@ -5,9 +5,6 @@ import '@fontsource/roboto/400-italic.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import HomeOnly from '@/components/HomeOnly';
 import { conference } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -28,12 +25,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
       </head>
-      <body>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <HomeOnly />
-      </body>
+      {/* the site chrome (header, footer) is in app/(site)/layout.tsx, so the editor's preview route renders without it */}
+      <body>{children}</body>
     </html>
   );
 }

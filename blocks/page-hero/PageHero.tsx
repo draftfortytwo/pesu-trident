@@ -1,0 +1,20 @@
+import type { BlockComponentProps } from '@draft42/convergence-kit/react';
+import type { z } from 'zod';
+import type block from './schema';
+import RichText from '@/components/RichText';
+
+export default function PageHero({ id, props }: BlockComponentProps<z.infer<typeof block.props>>) {
+  return (
+    <section className="page-hero com-hero" id={id}>
+      <div className="wrap">
+        <div className="com-hero-text">
+          <div>
+            <p className="eyebrow" data-reveal>{props.eyebrow}</p>
+            <h1 className="statement" data-reveal><RichText text={props.statement} /></h1>
+            {props.intro && <p className="sec-intro" data-reveal>{props.intro}</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

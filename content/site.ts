@@ -7,6 +7,8 @@
  * visitor's device, so nothing needs updating as deadlines pass.
  */
 
+import tracksJson from './globals/tracks.json';
+
 export const conference = {
   short: 'PESU TRIDENT',
   year: '2027',
@@ -82,59 +84,8 @@ export type Track = {
   topics: string[];
 };
 
-export const tracks: Track[] = [
-  {
-    id: '01', name: 'Trustworthy Systems', icon: 'shield', chair: 'Dr. Shruti Jadon', coChair: 'Dr. Sapna VM',
-    summary: 'Security, cryptography, blockchain, privacy and digital trust across networks, software, cloud and mobile.',
-    topics: [
-      'Network and communication security, including zero trust, IDS/IPS and DDoS',
-      'Cryptography, including post-quantum and lightweight cryptography',
-      'Blockchain, distributed ledger technology and decentralised identity',
-      'Software, cloud and mobile security, DevSecOps and supply-chain security',
-      'Deepfake and media forensics',
-      'Digital, network and cloud forensics, and evidence integrity',
-      'Malware analysis',
-      'Biometrics and digital identity',
-      'Privacy',
-    ],
-  },
-  {
-    id: '02', name: 'Resilient Infrastructure', icon: 'grid', chair: 'Dr. Adithya B', coChair: 'Dr. Ashok Kumar Patil',
-    summary: 'Cyber-physical and critical-infrastructure security, digital forensics, incident response, and dependable, fault-tolerant systems.',
-    topics: [
-      'Cyber-physical systems and OT security',
-      'ICS, SCADA, smart grid and AMI security',
-      'Industry 4.0 and 5.0, and critical-infrastructure protection',
-      'Digital twins',
-      'Dependable, fault-tolerant and self-healing systems',
-    ],
-  },
-  {
-    id: '03', name: 'Intelligent Systems', icon: 'chip', chair: 'Dr. Roopa Ravish', coChair: 'Dr. Swetha P',
-    summary: 'Trustworthy AI, AI for security and the security of AI, plus autonomous and edge intelligence.',
-    topics: [
-      'Trustworthy and responsible AI, explainability and AI governance',
-      'Robust and adversarial machine learning',
-      'AI and ML for security: intrusion, malware, phishing, anomaly and fraud detection',
-      'Zero-day attacks, incident response, threat intelligence, and SOC and SIEM analytics',
-      'Security of AI: poisoning, model extraction, generative-AI misuse, LLM-agent safety and guardrails',
-      'Autonomous vehicles, robotics and UAVs',
-    ],
-  },
-  {
-    id: '04', name: 'Digital Ecosystems and Networks', icon: 'globe', chair: 'Dr. Nagasundari S', coChair: 'Dr. Radhika',
-    summary: 'IoT, edge, 5G/6G, non-terrestrial networks, and sustainable, humanitarian and societal digital infrastructure.',
-    topics: [
-      'IoT and IIoT architectures, platforms and security',
-      'Edge and fog computing, and TinyML',
-      '5G, 6G, non-terrestrial and satellite-integrated networks',
-      'Network communication and network hardware/software attacks, ethical and malicious',
-      'Green and energy-efficient networking',
-      'Digital public infrastructure and humanitarian technology',
-      'Smart agriculture, water, waste, climate and disaster resilience',
-    ],
-  },
-];
+/** Tracks now live in content/globals/tracks.json (edited through convergence, validated by `npm run content:check`). */
+export const tracks = tracksJson as Track[];
 
 /** Call for Papers page */
 export const cfp = {
@@ -359,37 +310,5 @@ export const schedule = {
   ] as { date: string; label: string; theme: string; sessions: Session[] }[],
 };
 
-/** Committee. Monograms stand in for photos; add photo: '/img/people/...' to a person to show one later. */
+/** Committee: the page's content is in content/pages/committee.json. */
 export type Person = { name: string; role?: string; org: string; tag?: string; photo?: string };
-
-export const committee = {
-  chiefPatron: { name: 'Prof. Jawahar D', role: 'Chancellor', org: 'PES University', photo: 'https://pes.edu/wp-content/uploads/2025/09/PROF.-JAWAHAR-DORESWAMY-960X960-1-400x400-1.jpg' } as Person,
-  patrons: [
-    { name: 'Prof. Ajoy Kumar', role: 'COO', org: 'PES Institutions', photo: 'https://pes.edu/wp-content/uploads/2025/09/prof-ajoy-kumar-1.jpg' },
-    { name: 'Dr. Suryaprasad J', role: 'Vice Chancellor', org: 'PES University', photo: 'https://pes.edu/wp-content/uploads/2025/06/dr-j-suryaprasad-400x400-1.jpg' },
-    { name: 'Dr. Sridhar KS', role: 'Registrar', org: 'PES University', photo: 'https://pes.edu/wp-content/uploads/2025/09/Registrar-1-600x600.jpg' },
-    { name: 'Dr. Nagarjuna S', role: 'Pro-VC', org: 'PES University', photo: 'https://0.academia-photos.com/180991913/151882068/141473953/s200_nagarjuna.sadineni.jpg' },
-    { name: 'Dr. Shishir Nagaraja', role: 'Pro-VC', org: 'PES University', photo: 'https://media.licdn.com/dms/image/v2/D4E03AQHo0f2hNiM-gA/profile-displayphoto-shrink_200_200/B4EZWKHF.WHMAc-/0/1741778870578?e=2147483647&v=beta&t=EUjurJrrGiQTHRjFk6PkAlMePW23NQXetje-e0UUmtI' },
-  ] as Person[],
-  advisors: [
-    { name: 'Dr. SS Iyengar', org: 'Florida International University', tag: 'USA' },
-    { name: 'Dr. Vir Phoha', org: 'Syracuse University', tag: 'USA' },
-    { name: 'Dr. Nippun Kumaar', org: 'IEEE RAS', tag: 'IEEE' },
-    { name: 'Dr. Shikha Tripathi', org: 'PES University', tag: 'IEEE' },
-  ] as Person[],
-  generalChair: { name: 'Prof. Prasad Honnavalli', role: 'Organising', org: 'PES University' } as Person,
-  technical: [
-    { name: 'Dr. Adithya B', org: 'PES University' },
-    { name: 'Dr. Ashok Kumar Patil', org: 'PES University' },
-    { name: 'Dr. Shruti Jadon', org: 'PES University' },
-    { name: 'Dr. Mehala N', org: 'Vidyashilp University', tag: 'IEEE' },
-    { name: 'Dr. Sapna VM', org: 'PES University' },
-    { name: 'Dr. Swetha P', org: 'PES University' },
-    { name: 'Dr. Radhika', org: 'PES University' },
-    { name: 'Vishal Rathod', org: 'CDAC', tag: 'IEEE' },
-  ] as Person[],
-  roles: [
-    { name: 'Dr. Nagasundari S', role: 'Publications', org: 'PES University' },
-    { name: 'Dr. Roopa Ravish', role: 'Finance', org: 'PES University' },
-  ] as Person[],
-};

@@ -1,0 +1,215 @@
+{
+  "title": "Committee",
+  "description": "The patrons, advisors, organising committee and track chairs of PESU TRIDENT 2027.",
+  "blocks": [
+    {
+      "id": "intro",
+      "type": "page-hero",
+      "props": {
+        "eyebrow": "Committee",
+        "statement": "The people behind **TRIDENT.**",
+        "intro": "PESU TRIDENT 2027 is organised by PES University's Center for Information Security, Forensics and Cyber Resilience and its Center for Internet of Things, guided by the university's leadership and advisors from academia and IEEE."
+      }
+    },
+    {
+      "id": "patrons",
+      "type": "people-grid",
+      "props": {
+        "heading": "Patrons",
+        "background": "white",
+        "groups": [
+          {
+            "people": [
+              {
+                "name": "Prof. Jawahar D",
+                "label": "Chief Patron",
+                "role": "Chancellor",
+                "org": "PES University",
+                "photo": {
+                  "src": "https://pes.edu/wp-content/uploads/2025/09/PROF.-JAWAHAR-DORESWAMY-960X960-1-400x400-1.jpg",
+                  "alt": "Prof. Jawahar D"
+                }
+              },
+              {
+                "name": "Prof. Ajoy Kumar",
+                "label": "Patron",
+                "role": "COO",
+                "org": "PES Institutions",
+                "photo": {
+                  "src": "https://pes.edu/wp-content/uploads/2025/09/prof-ajoy-kumar-1.jpg",
+                  "alt": "Prof. Ajoy Kumar"
+                }
+              },
+              {
+                "name": "Dr. Suryaprasad J",
+                "label": "Patron",
+                "role": "Vice Chancellor",
+                "org": "PES University",
+                "photo": {
+                  "src": "https://pes.edu/wp-content/uploads/2025/06/dr-j-suryaprasad-400x400-1.jpg",
+                  "alt": "Dr. Suryaprasad J"
+                }
+              },
+              {
+                "name": "Dr. Sridhar KS",
+                "label": "Patron",
+                "role": "Registrar",
+                "org": "PES University",
+                "photo": {
+                  "src": "https://pes.edu/wp-content/uploads/2025/09/Registrar-1-600x600.jpg",
+                  "alt": "Dr. Sridhar KS"
+                }
+              },
+              {
+                "name": "Dr. Nagarjuna S",
+                "label": "Patron",
+                "role": "Pro-VC",
+                "org": "PES University",
+                "photo": {
+                  "src": "https://0.academia-photos.com/180991913/151882068/141473953/s200_nagarjuna.sadineni.jpg",
+                  "alt": "Dr. Nagarjuna S"
+                }
+              },
+              {
+                "name": "Dr. Shishir Nagaraja",
+                "label": "Patron",
+                "role": "Pro-VC",
+                "org": "PES University",
+                "photo": {
+                  "src": "https://media.licdn.com/dms/image/v2/D4E03AQHo0f2hNiM-gA/profile-displayphoto-shrink_200_200/B4EZWKHF.WHMAc-/0/1741778870578?e=2147483647&v=beta&t=EUjurJrrGiQTHRjFk6PkAlMePW23NQXetje-e0UUmtI",
+                  "alt": "Dr. Shishir Nagaraja"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "advisors",
+      "type": "people-grid",
+      "props": {
+        "heading": "Advisors",
+        "background": "ivory",
+        "groups": [
+          {
+            "people": [
+              {
+                "name": "Dr. SS Iyengar",
+                "label": "Advisor",
+                "org": "Florida International University",
+                "tag": "USA"
+              },
+              {
+                "name": "Dr. Vir Phoha",
+                "label": "Advisor",
+                "org": "Syracuse University",
+                "tag": "USA"
+              },
+              {
+                "name": "Dr. Nippun Kumaar",
+                "label": "Advisor",
+                "org": "IEEE RAS",
+                "tag": "IEEE"
+              },
+              {
+                "name": "Dr. Shikha Tripathi",
+                "label": "Advisor",
+                "org": "PES University",
+                "tag": "IEEE"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "organising",
+      "type": "people-grid",
+      "props": {
+        "heading": "Organising committee",
+        "background": "white",
+        "groups": [
+          {
+            "people": [
+              {
+                "name": "Prof. Prasad Honnavalli",
+                "label": "General Chair",
+                "role": "Organising",
+                "org": "PES University"
+              }
+            ]
+          },
+          {
+            "title": "Technical Chair and Co-Chairs",
+            "people": [
+              {
+                "name": "Dr. Adithya B",
+                "org": "PES University"
+              },
+              {
+                "name": "Dr. Ashok Kumar Patil",
+                "org": "PES University"
+              },
+              {
+                "name": "Dr. Shruti Jadon",
+                "org": "PES University"
+              },
+              {
+                "name": "Dr. Mehala N",
+                "org": "Vidyashilp University",
+                "tag": "IEEE"
+              },
+              {
+                "name": "Dr. Sapna VM",
+                "org": "PES University"
+              },
+              {
+                "name": "Dr. Swetha P",
+                "org": "PES University"
+              },
+              {
+                "name": "Dr. Radhika",
+                "org": "PES University"
+              },
+              {
+                "name": "Vishal Rathod",
+                "org": "CDAC",
+                "tag": "IEEE"
+              }
+            ]
+          },
+          {
+            "title": "Publications and finance",
+            "people": [
+              {
+                "name": "Dr. Nagasundari S",
+                "role": "Publications",
+                "org": "PES University"
+              },
+              {
+                "name": "Dr. Roopa Ravish",
+                "role": "Finance",
+                "org": "PES University"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "track-chairs",
+      "type": "track-chairs",
+      "props": {
+        "eyebrow": "Track chairs",
+        "statement": "Chairs for **each track.**",
+        "background": "ivory"
+      }
+    },
+    {
+      "id": "submit",
+      "type": "cta",
+      "props": {}
+    }
+  ]
+}

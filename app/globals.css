@@ -860,3 +860,6 @@ img.brand-logo{display:block;width:auto}
   .com-track{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id go" "name go" "people people";gap:10px 16px}
   .com-track-people{margin-top:6px}
 }
+
+/* convergence preview: one block on its own, with no fixed header above it */
+[data-convergence-preview]{--header-h:0px}

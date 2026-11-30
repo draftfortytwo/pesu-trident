@@ -1,0 +1,12 @@
+import { defineBlock, f } from '@draft42/convergence-kit';
+
+export default defineBlock({
+  type: 'page-hero',
+  label: 'Page hero',
+  description: 'The opening strip of an inner page: a small label, a large statement and an intro paragraph. Use once, at the top.',
+  props: f.group({
+    eyebrow: f.text({ label: 'Label', help: 'Short, above the statement, e.g. "Committee"', max: 40 }),
+    statement: f.richText({ label: 'Statement', help: 'Large headline. Wrap the key words in **bold** to emphasise them.' }),
+    intro: f.longText({ label: 'Intro', max: 400 }).optional(),
+  }),
+});

@@ -4,24 +4,46 @@ import { notFound } from 'next/navigation';
 import { comingSoon } from '@/content/site';
 import { Arrow } from '@/components/Icons';
 import PageReveal from '@/components/PageReveal';
+import { RenderBlocks } from '@draft42/convergence-kit/react';
+import { content } from '@/lib/content';
+import renderers from '@/blocks/renderers';
 
 type Params = { slug: string };
 
 export const dynamicParams = false;
 
+/** Pages made of blocks (content/pages/*.json), then the planned pages that aren't built yet. */
 export function generateStaticParams(): Params[] {
-  return Object.keys(comingSoon).map(slug => ({ slug }));
+  const built = content.pageSlugs();
+  return [...built, ...Object.keys(comingSoon).filter(s => !built.includes(s))].map(slug => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
+  if (content.pageSlugs().includes(slug)) {
+    const page = content.page(slug);
+    return { title: page.title, description: page.description };
+  }
   const page = comingSoon[slug];
   return page ? { title: page.title } : {};
 }
 
-/** Placeholder for pages that are planned but not built yet. */
-export default async function ComingSoonPage({ params }: { params: Promise<Params> }) {
+export default async function SlugPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
+  if (content.pageSlugs().includes(slug)) {
+    const page = content.page(slug);
+    const globals = Object.fromEntries(page.blocks.flatMap(b => Object.entries(content.globalsFor(b.type))));
+    return (
+      <PageReveal>
+        <RenderBlocks blocks={page.blocks} renderers={renderers} globals={globals} />
+      </PageReveal>
+    );
+  }
+  return <ComingSoon slug={slug} />;
+}
+
+/** Placeholder for pages that are planned but not built yet. */
+function ComingSoon({ slug }: { slug: string }) {
   const page = comingSoon[slug];
   if (!page) notFound();
 

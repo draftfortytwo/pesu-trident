@@ -1,0 +1,69 @@
+[
+  {
+    "id": "01",
+    "name": "Trustworthy Systems",
+    "icon": "shield",
+    "chair": "Dr. Shruti Jadon",
+    "coChair": "Dr. Sapna VM",
+    "summary": "Security, cryptography, blockchain, privacy and digital trust across networks, software, cloud and mobile.",
+    "topics": [
+      "Network and communication security, including zero trust, IDS/IPS and DDoS",
+      "Cryptography, including post-quantum and lightweight cryptography",
+      "Blockchain, distributed ledger technology and decentralised identity",
+      "Software, cloud and mobile security, DevSecOps and supply-chain security",
+      "Deepfake and media forensics",
+      "Digital, network and cloud forensics, and evidence integrity",
+      "Malware analysis",
+      "Biometrics and digital identity",
+      "Privacy"
+    ]
+  },
+  {
+    "id": "02",
+    "name": "Resilient Infrastructure",
+    "icon": "grid",
+    "chair": "Dr. Adithya B",
+    "coChair": "Dr. Ashok Kumar Patil",
+    "summary": "Cyber-physical and critical-infrastructure security, digital forensics, incident response, and dependable, fault-tolerant systems.",
+    "topics": [
+      "Cyber-physical systems and OT security",
+      "ICS, SCADA, smart grid and AMI security",
+      "Industry 4.0 and 5.0, and critical-infrastructure protection",
+      "Digital twins",
+      "Dependable, fault-tolerant and self-healing systems"
+    ]
+  },
+  {
+    "id": "03",
+    "name": "Intelligent Systems",
+    "icon": "chip",
+    "chair": "Dr. Roopa Ravish",
+    "coChair": "Dr. Swetha P",
+    "summary": "Trustworthy AI, AI for security and the security of AI, plus autonomous and edge intelligence.",
+    "topics": [
+      "Trustworthy and responsible AI, explainability and AI governance",
+      "Robust and adversarial machine learning",
+      "AI and ML for security: intrusion, malware, phishing, anomaly and fraud detection",
+      "Zero-day attacks, incident response, threat intelligence, and SOC and SIEM analytics",
+      "Security of AI: poisoning, model extraction, generative-AI misuse, LLM-agent safety and guardrails",
+      "Autonomous vehicles, robotics and UAVs"
+    ]
+  },
+  {
+    "id": "04",
+    "name": "Digital Ecosystems and Networks",
+    "icon": "globe",
+    "chair": "Dr. Nagasundari S",
+    "coChair": "Dr. Radhika",
+    "summary": "IoT, edge, 5G/6G, non-terrestrial networks, and sustainable, humanitarian and societal digital infrastructure.",
+    "topics": [
+      "IoT and IIoT architectures, platforms and security",
+      "Edge and fog computing, and TinyML",
+      "5G, 6G, non-terrestrial and satellite-integrated networks",
+      "Network communication and network hardware/software attacks, ethical and malicious",
+      "Green and energy-efficient networking",
+      "Digital public infrastructure and humanitarian technology",
+      "Smart agriculture, water, waste, climate and disaster resilience"
+    ]
+  }
+]
