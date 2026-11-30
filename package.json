@@ -12,7 +12,7 @@
     "prebuild": "convergence check"
   },
   "dependencies": {
-    "@draft42/convergence-kit": "file:../convergence-kit",
+    "@draft42/convergence-kit": "github:draftfortytwo/convergence#kit",
     "@fontsource/roboto": "^5.1.0",
     "@gsap/react": "^2.1.2",
     "gsap": "3.13.0",
