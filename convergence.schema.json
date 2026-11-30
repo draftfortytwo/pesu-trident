@@ -11,6 +11,12 @@
   "fixedPages": [
     "committee"
   ],
+  "reservedSlugs": [
+    "call-for-papers",
+    "schedule",
+    "submission",
+    "tracks"
+  ],
   "blocks": {
     "page-hero": {
       "label": "Page hero",

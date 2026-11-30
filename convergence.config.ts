@@ -31,6 +31,8 @@ const site = defineSite({
   globals,
   uploadsDir: 'public/img/uploads',
   fixedPages: ['committee'],
+  // pages with their own routes in app/(site): the editor can't create pages at these addresses
+  reservedSlugs: ['call-for-papers', 'schedule', 'submission', 'tracks'],
 });
 
 export type Globals = GlobalsOf<typeof globals>;
