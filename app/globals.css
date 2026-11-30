@@ -812,9 +812,9 @@ img.brand-logo{display:block;width:auto}
 
 .person{display:flex;flex-direction:column;gap:18px;height:100%;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:clamp(20px,2vw,26px);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .person:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(0,45,116,.35)}
-.person-mono{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(0,45,116,.18);color:var(--navy);font-size:21px;font-weight:700;letter-spacing:.02em;transition:border-color .45s var(--ease),box-shadow .6s var(--ease)}
+.person-mono{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(0,45,116,.18);color:var(--navy);font-size:21px;font-weight:700;letter-spacing:.02em;transition:border-color .45s var(--ease)}
 .person-mono img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;object-position:50% 20%;border-radius:50%;background:#fff}
-.person:hover .person-mono{border-color:var(--navy);box-shadow:0 0 0 5px rgba(255,131,0,.08),0 10px 28px -6px rgba(255,131,0,.45)}
+.person:hover .person-mono{border-color:var(--navy)}
 .person-label{margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-text)}
 .person h3{margin:0;font-size:clamp(17px,1.35vw,19px);font-weight:700;color:var(--navy);line-height:1.3}
 .person-role{margin:4px 0 0;font-size:15px;font-weight:500;color:#2E3D5C}
