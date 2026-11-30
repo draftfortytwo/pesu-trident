@@ -34,12 +34,11 @@ export default function Committee() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <p className="eyebrow" data-reveal>Patrons</p>
-              <h2 id="patrons-title" className="statement" data-reveal>Guided by the <strong>university&apos;s leadership.</strong></h2>
+              <h2 id="patrons-title" className="eyebrow" data-reveal>Patrons</h2>
             </div>
           </div>
-          <div data-reveal><PersonCard p={c.chiefPatron} label="Chief Patron" size="lg" /></div>
-          <div className="com-grid com-grid--5" data-stagger>
+          <div className="com-grid com-grid--4" data-stagger>
+            <PersonCard p={c.chiefPatron} label="Chief Patron" />
             {c.patrons.map(p => <PersonCard key={p.name} p={p} label="Patron" />)}
           </div>
         </div>
@@ -69,7 +68,9 @@ export default function Committee() {
               <h2 id="organising-title" className="statement" data-reveal>Running the <strong>conference.</strong></h2>
             </div>
           </div>
-          <div data-reveal><PersonCard p={c.generalChair} label="General Chair" size="lg" /></div>
+          <div className="com-grid com-grid--4" data-stagger>
+            <PersonCard p={c.generalChair} label="General Chair" />
+          </div>
 
           <h3 className="com-sub" data-reveal>Technical Chair and Co-Chairs</h3>
           <div className="com-grid com-grid--4" data-stagger>
