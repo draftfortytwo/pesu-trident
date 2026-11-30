@@ -6,6 +6,7 @@ import PageReveal from '@/components/PageReveal';
 import SubmitStatus from '@/components/submission/SubmitStatus';
 import SubmitChecklist from '@/components/submission/SubmitChecklist';
 import CopyId from '@/components/submission/CopyId';
+import FaqItem from '@/components/submission/FaqItem';
 import StageWalk from '@/components/submission/StageWalk';
 import AddToCalendar from '@/components/submission/AddToCalendar';
 import Cta from '@/components/sections/Cta';
@@ -152,10 +153,7 @@ export default function Submission() {
           </div>
           <div className="faq-list" data-stagger>
             {submission.faq.map(f => (
-              <details key={f.q} className="faq">
-                <summary>{f.q}<span className="faq-icon" aria-hidden="true" /></summary>
-                <p>{f.a}</p>
-              </details>
+              <FaqItem key={f.q} q={f.q} a={f.a} />
             ))}
           </div>
         </div>
