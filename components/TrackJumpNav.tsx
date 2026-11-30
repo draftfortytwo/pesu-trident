@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import PillScroller from './PillScroller';
 import { tracks } from '@/content/site';
 import { ScrollTrigger } from '@/lib/gsap';
 
@@ -37,6 +38,7 @@ export default function TrackJumpNav() {
 
   return (
     <div className="track-jump-bar">
+      <PillScroller>
       <nav ref={bar} className="track-jump wrap" aria-label="Jump to a track">
         {tracks.map(t => (
           <a key={t.id} data-id={t.id} href={`#track-${t.id}`} aria-current={active === t.id ? 'true' : undefined}>
@@ -44,6 +46,7 @@ export default function TrackJumpNav() {
           </a>
         ))}
       </nav>
+      </PillScroller>
     </div>
   );
 }

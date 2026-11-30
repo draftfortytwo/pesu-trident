@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { schedule, tracks, type Session } from '@/content/site';
 import { TrackIcon } from '@/components/Icons';
+import PillScroller from '@/components/PillScroller';
 import AddToCalendar from '@/components/submission/AddToCalendar';
 
 const TYPE_LABEL: Record<Session['type'], string> = {
@@ -80,6 +81,7 @@ export default function ScheduleBoard() {
               </button>
             ))}
           </div>
+          <PillScroller className="sched-filter-wrap">
           <div className="sched-filter" role="group" aria-label="Filter paper sessions by track">
             <button type="button" className="chip" aria-pressed={track === null} onClick={() => setTrack(null)}>All tracks</button>
             {tracks.map(t => (
@@ -88,6 +90,7 @@ export default function ScheduleBoard() {
               </button>
             ))}
           </div>
+          </PillScroller>
         </div>
       </div>
 
