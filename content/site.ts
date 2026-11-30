@@ -39,7 +39,6 @@ export const nav: NavItem[] = [
 /** Pages not built yet: they render a "coming soon" page in the site's style. */
 export const comingSoon: Record<string, { title: string; intro: string }> = {
   'about-pes': { title: 'About PES', intro: 'PES University, its research centres C-ISFCR and C-IoT, the campus and how to reach it.' },
-  committee: { title: 'Committee', intro: 'The chief patron, patrons, advisors, general and technical chairs, and the chairs of each track.' },
   registration: { title: 'Registration', intro: 'Fees by category, what registration includes, how to pay and the early-bird deadline.' },
   'key-speakers': { title: 'Key Speakers', intro: 'Keynote speakers from academia, industry and government, with their talks.' },
   contact: { title: 'Contact Us', intro: 'The people to contact, email and phone, and how to find us.' },
@@ -100,7 +99,7 @@ export const tracks: Track[] = [
     ],
   },
   {
-    id: '02', name: 'Resilient Infrastructure', icon: 'grid', chair: 'Dr. Adithya B', coChair: 'Dr. Ashok KP',
+    id: '02', name: 'Resilient Infrastructure', icon: 'grid', chair: 'Dr. Adithya B', coChair: 'Dr. Ashok Kumar Patil',
     summary: 'Cyber-physical and critical-infrastructure security, digital forensics, incident response, and dependable, fault-tolerant systems.',
     topics: [
       'Cyber-physical systems and OT security',
@@ -358,4 +357,39 @@ export const schedule = {
       ],
     },
   ] as { date: string; label: string; theme: string; sessions: Session[] }[],
+};
+
+/** Committee. Monograms stand in for photos; add photo: '/img/people/...' to a person to show one later. */
+export type Person = { name: string; role?: string; org: string; tag?: string; photo?: string };
+
+export const committee = {
+  chiefPatron: { name: 'Prof. Jawahar D', role: 'Chancellor', org: 'PES University' } as Person,
+  patrons: [
+    { name: 'Prof. Ajoy Kumar', role: 'COO', org: 'PES Institutions' },
+    { name: 'Dr. Suryaprasad J', role: 'Vice Chancellor', org: 'PES University' },
+    { name: 'Dr. Sridhar KS', role: 'Registrar', org: 'PES University' },
+    { name: 'Dr. Nagarjuna S', role: 'Pro-VC', org: 'PES University' },
+    { name: 'Dr. Shishir Nagaraja', role: 'Pro-VC', org: 'PES University' },
+  ] as Person[],
+  advisors: [
+    { name: 'Dr. SS Iyengar', org: 'Florida International University', tag: 'USA' },
+    { name: 'Dr. Vir Phoha', org: 'Syracuse University', tag: 'USA' },
+    { name: 'Dr. Nippun Kumaar', org: 'IEEE RAS', tag: 'IEEE' },
+    { name: 'Dr. Shikha Tripathi', org: 'PES University', tag: 'IEEE' },
+  ] as Person[],
+  generalChair: { name: 'Prof. Prasad Honnavalli', role: 'Organising', org: 'PES University' } as Person,
+  technical: [
+    { name: 'Dr. Adithya B', org: 'PES University' },
+    { name: 'Dr. Ashok Kumar Patil', org: 'PES University' },
+    { name: 'Dr. Shruti Jadon', org: 'PES University' },
+    { name: 'Dr. Mehala N', org: 'Vidyashilp University', tag: 'IEEE' },
+    { name: 'Dr. Sapna VM', org: 'PES University' },
+    { name: 'Dr. Swetha P', org: 'PES University' },
+    { name: 'Dr. Radhika', org: 'PES University' },
+    { name: 'Vishal Rathod', org: 'CDAC', tag: 'IEEE' },
+  ] as Person[],
+  roles: [
+    { name: 'Dr. Nagasundari S', role: 'Publications', org: 'PES University' },
+    { name: 'Dr. Roopa Ravish', role: 'Finance', org: 'PES University' },
+  ] as Person[],
 };
