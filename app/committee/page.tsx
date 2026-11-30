@@ -13,18 +13,11 @@ export const metadata: Metadata = {
 
 export default function Committee() {
   const c = committee;
-  const index = [
-    { href: '#patrons', label: 'Patrons', n: 1 + c.patrons.length },
-    { href: '#advisors', label: 'Advisors', n: c.advisors.length },
-    { href: '#organising', label: 'Organising committee', n: 1 + c.technical.length + c.roles.length },
-    { href: '#track-chairs', label: 'Track chairs', n: tracks.length * 2 },
-  ];
-
   return (
     <PageReveal>
       <section className="page-hero com-hero">
         <div className="wrap">
-          <div className="cfp-hero-grid">
+          <div className="com-hero-text">
             <div>
               <p className="eyebrow" data-reveal>Committee</p>
               <h1 className="statement" data-reveal>The people behind <strong>TRIDENT.</strong></h1>
@@ -32,21 +25,6 @@ export default function Committee() {
                 {conference.short} {conference.year} is organised by PES University&apos;s Center for Information Security, Forensics and Cyber Resilience and its Center for Internet of Things, guided by the university&apos;s leadership and advisors from academia and IEEE.
               </p>
             </div>
-            <aside className="sub-status com-index" data-reveal>
-              <p className="sub-status-label">On this page</p>
-              <ol>
-                {index.map((g, i) => (
-                  <li key={g.href}>
-                    <a href={g.href}>
-                      <span className="com-index-num">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="com-index-label">{g.label}</span>
-                      <span className="com-index-count">{g.n}</span>
-                      <Arrow />
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </aside>
           </div>
         </div>
       </section>
