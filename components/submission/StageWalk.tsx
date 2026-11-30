@@ -20,7 +20,7 @@ function Check() {
  * Desktop: a pinned list of stages on the left with a line that fills as you read; the current stage lights up.
  * Phone: a sticky "Stage n of 4" bar; each stage's ticks draw themselves.
  */
-export default function StageWalk({ stages }: { stages: Stage[] }) {
+export default function StageWalk({ stages, head }: { stages: Stage[]; head?: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(-1);
   const n = stages.length;
@@ -91,13 +91,9 @@ export default function StageWalk({ stages }: { stages: Stage[] }) {
 
   return (
     <div className="walk" ref={root}>
-      {/* phone: sticky progress bar */}
-      <div className="walk-bar" aria-hidden="true">
-        <span className="walk-bar-label">Stage <b>{current + 1}</b> of {n}<em>{stages[current].title}</em></span>
-        <span className="walk-bar-fill"><i /></span>
-      </div>
-
-      {/* desktop: pinned list of stages */}
+      {/* desktop: the section heading and the list of stages stay pinned together */}
+      <div className="walk-side">
+      {head && <div className="walk-title">{head}</div>}
       <nav className="walk-nav" aria-label="Submission stages">
         <span className="walk-line" aria-hidden="true"><i /></span>
         <ol>
@@ -112,6 +108,14 @@ export default function StageWalk({ stages }: { stages: Stage[] }) {
           ))}
         </ol>
       </nav>
+      </div>
+
+      {/* phone: sticky progress bar */}
+      <div className="walk-bar" aria-hidden="true">
+        <span className="walk-bar-label">Stage <b>{current + 1}</b> of {n}<em>{stages[current].title}</em></span>
+        <span className="walk-bar-fill"><i /></span>
+      </div>
+
 
       <ol className="walk-stages">
         {stages.map((s, i) => (

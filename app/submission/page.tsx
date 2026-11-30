@@ -66,13 +66,13 @@ export default function Submission() {
       {/* the four stages */}
       <section className="band sub-stages" aria-labelledby="stages-title">
         <div className="wrap">
-          <div className="sec-head">
-            <div>
+          <StageWalk
+            stages={submission.stages}
+            head={<>
               <p className="eyebrow" data-reveal>Step by step</p>
               <h2 id="stages-title" className="statement" data-reveal>Four stages, <strong>one paper.</strong></h2>
-            </div>
-          </div>
-          <StageWalk stages={submission.stages} />
+            </>}
+          />
         </div>
       </section>
 
