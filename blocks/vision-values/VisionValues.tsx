@@ -2,6 +2,7 @@ import type { BlockComponentProps } from '@draft42/convergence-kit/react';
 import type { z } from 'zod';
 import type block from './schema';
 import RichText from '@/components/RichText';
+import ValuesPanels from '@/components/blocks/ValuesPanels';
 
 export default function VisionValues({ id, props }: BlockComponentProps<z.infer<typeof block.props>>) {
   const titleId = `${id}-title`;
@@ -17,17 +18,7 @@ export default function VisionValues({ id, props }: BlockComponentProps<z.infer<
         </div>
         <div className="vv-values">
           {props.valuesTitle && <h3 className="vv-values-title" data-reveal>{props.valuesTitle}</h3>}
-          <ul className="vv-list" data-stagger>
-            {props.values.map(v => (
-              <li key={v.word}>
-                <span className="vv-letter" aria-hidden="true">{v.word.charAt(0)}</span>
-                <span className="vv-word">
-                  <b>{v.word}</b>
-                  {v.text && <span>{v.text}</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div data-reveal><ValuesPanels values={props.values} /></div>
           {props.note && <p className="vv-note" data-reveal><RichText text={props.note} /></p>}
         </div>
       </div>

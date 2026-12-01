@@ -20,7 +20,9 @@ export default function FeatureCards({ id, props }: BlockComponentProps<z.infer<
         <div className={`fc-grid fc-grid--${Math.min(props.cards.length, 4)}`} data-stagger>
           {props.cards.map(c => (
             <article key={c.code} className="fc-card">
-              <p className="fc-code">{c.code}</p>
+              {c.logo
+                ? <img className="fc-logo" src={c.logo.src} alt={c.logo.alt} width={c.logo.width} height={c.logo.height} loading="lazy" />
+                : <p className="fc-code">{c.code}</p>}
               <h3>{c.title}</h3>
               <p className="fc-text">{c.text}</p>
               {c.link && (

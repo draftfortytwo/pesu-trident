@@ -8,7 +8,8 @@
       "props": {
         "eyebrow": "About PES",
         "statement": "Five decades of **learning and research.**",
-        "intro": "PES University, located in Bangalore, India, is one of the country's leading teaching and research universities. The University is committed to providing “navigation for the real world” that inspires students to find their true north.\n\nOur students graduate with the ability to adapt to an intellectually and technologically changing environment. Over the years, we have accomplished this with the participative efforts of the management, staff, students and parents."
+        "intro": "PES University, located in Bangalore, India, is one of the country's leading teaching and research universities. The University is committed to providing “navigation for the real world” that inspires students to find their true north.\n\nOur students graduate with the ability to adapt to an intellectually and technologically changing environment. Over the years, we have accomplished this with the participative efforts of the management, staff, students and parents.",
+        "pattern": true
       }
     },
     {
@@ -51,7 +52,6 @@
             "word": "Service"
           }
         ],
-        "note": "Together, their initials spell **PES**.",
         "visionText": "PES University aims to be a globally recognized institution of higher learning. The vision emphasizes the development of professionals equipped with the skills and knowledge to meet the challenges of the evolving global landscape."
       }
     },
@@ -75,10 +75,9 @@
       }
     },
     {
-      "id": "hosts",
+      "id": "centres",
       "type": "feature-cards",
       "props": {
-        "heading": "The hosts",
         "statement": "Two research centres, **one conference.**",
         "background": "white",
         "cards": [
@@ -87,12 +86,24 @@
             "title": "Center for Information Security, Forensics and Cyber Resilience",
             "text": "PES University's centre for research and training in information security, digital forensics and cyber resilience, and an organiser of TRIDENT.",
             "link": "https://www.isfcr.pes.edu",
-            "linkLabel": "Visit C-ISFCR"
+            "linkLabel": "Visit C-ISFCR",
+            "logo": {
+              "src": "/img/uploads/c-isfcr-logo.webp",
+              "alt": "PESU ISFCR logo",
+              "width": 328,
+              "height": 480
+            }
           },
           {
             "code": "C-IoT",
             "title": "Center for Internet of Things",
-            "text": "PES University's centre for research on the Internet of Things and connected, cyber-physical systems, and an organiser of TRIDENT."
+            "text": "PES University's centre for research on the Internet of Things and connected, cyber-physical systems, and an organiser of TRIDENT.",
+            "logo": {
+              "src": "/img/uploads/c-iot-logo.webp",
+              "alt": "PESU IoT logo",
+              "width": 480,
+              "height": 437
+            }
           }
         ]
       }

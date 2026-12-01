@@ -44,6 +44,12 @@
             "title": "Statement",
             "description": "Large headline. Wrap the key words in **bold** to emphasise them."
           },
+          "pattern": {
+            "type": "boolean",
+            "x-kind": "toggle",
+            "title": "Star pattern",
+            "description": "Show the animated PES-star lattice behind the hero"
+          },
           "intro": {
             "type": "string",
             "minLength": 1,
@@ -529,7 +535,37 @@
                   "maxLength": 16,
                   "x-kind": "text",
                   "title": "Code",
-                  "description": "Short name shown large, e.g. \"C-ISFCR\""
+                  "description": "Short name, e.g. \"C-ISFCR\". Shown large when there is no logo"
+                },
+                "logo": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "alt": {
+                      "type": "string"
+                    },
+                    "width": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "height": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "alt"
+                  ],
+                  "x-kind": "image",
+                  "x-max-width": 480,
+                  "title": "Logo",
+                  "description": "Optional. Replaces the code at the top of the card"
                 },
                 "title": {
                   "type": "string",
@@ -889,6 +925,12 @@
                       "format": "markdown-inline",
                       "title": "Statement",
                       "description": "Large headline. Wrap the key words in **bold** to emphasise them."
+                    },
+                    "pattern": {
+                      "type": "boolean",
+                      "x-kind": "toggle",
+                      "title": "Star pattern",
+                      "description": "Show the animated PES-star lattice behind the hero"
                     },
                     "intro": {
                       "type": "string",
@@ -1451,7 +1493,37 @@
                             "maxLength": 16,
                             "x-kind": "text",
                             "title": "Code",
-                            "description": "Short name shown large, e.g. \"C-ISFCR\""
+                            "description": "Short name, e.g. \"C-ISFCR\". Shown large when there is no logo"
+                          },
+                          "logo": {
+                            "type": "object",
+                            "properties": {
+                              "src": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "alt": {
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "height": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "src",
+                              "alt"
+                            ],
+                            "x-kind": "image",
+                            "x-max-width": 480,
+                            "title": "Logo",
+                            "description": "Optional. Replaces the code at the top of the card"
                           },
                           "title": {
                             "type": "string",

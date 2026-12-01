@@ -2,10 +2,12 @@ import type { BlockComponentProps } from '@draft42/convergence-kit/react';
 import type { z } from 'zod';
 import type block from './schema';
 import RichText from '@/components/RichText';
+import HeroLattice from '@/components/blocks/HeroLattice';
 
 export default function PageHero({ id, props }: BlockComponentProps<z.infer<typeof block.props>>) {
   return (
-    <section className="page-hero com-hero" id={id}>
+    <section className={`page-hero com-hero${props.pattern ? ' has-lattice' : ''}`} id={id}>
+      {props.pattern && <HeroLattice />}
       <div className="wrap">
         <div className="com-hero-text">
           <div>

@@ -9,7 +9,8 @@ export default defineBlock({
     statement: f.richText({ label: 'Statement', help: 'Optional larger line under the heading. Wrap key words in **bold**.' }).optional(),
     background: f.select(['white', 'ivory'], { label: 'Background', help: 'Alternate white and ivory between neighbouring bands' }),
     cards: f.list(f.group({
-      code: f.text({ label: 'Code', help: 'Short name shown large, e.g. "C-ISFCR"', max: 16 }),
+      code: f.text({ label: 'Code', help: 'Short name, e.g. "C-ISFCR". Shown large when there is no logo', max: 16 }),
+      logo: f.image({ label: 'Logo', help: 'Optional. Replaces the code at the top of the card', maxWidth: 480 }).optional(),
       title: f.text({ label: 'Title', help: 'Full name, e.g. "Center for Internet of Things"' }),
       text: f.longText({ label: 'Description', max: 320 }),
       link: f.url({ label: 'Link', help: 'Optional, e.g. the centre’s website', allowEmpty: true }).optional(),
