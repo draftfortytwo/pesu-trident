@@ -7,7 +7,7 @@ export default defineBlock({
   props: f.group({
     heading: f.text({ label: 'Heading', help: 'Small label at the top of the band, e.g. "Vision and values"', max: 60 }),
     background: f.select(['white', 'ivory'], { label: 'Background', help: 'Alternate white and ivory between neighbouring bands' }),
-    quote: f.longText({ label: 'Vision statement', max: 280 }),
+    quote: f.longText({ label: 'Vision statement', help: 'Optional short statement shown as a large quote', max: 280 }).optional(),
     visionText: f.longText({ label: 'Vision paragraph', help: 'Optional longer explanation under the quote', max: 500 }).optional(),
     portrait: f.group({
       image: f.image({ label: 'Photo', aspect: '3:2', maxWidth: 900 }),

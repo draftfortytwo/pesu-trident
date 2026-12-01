@@ -1,6 +1,6 @@
 {
   "title": "About PES",
-  "description": "PES University, host of PESU TRIDENT 2027: its history since 1973, its vision and values, the two research centres organising the conference, and the Ring Road campus in Bengaluru.",
+  "description": "PES University, host of PESU TRIDENT 2027: its history since 1973, its vision, values and mission, and the two research centres organising the conference.",
   "blocks": [
     {
       "id": "intro",
@@ -39,7 +39,6 @@
       "props": {
         "heading": "Vision",
         "background": "white",
-        "quote": "To create professionally superior and ethically strong global workforce.",
         "visionText": "PES University aims to be a globally recognized institution of higher learning. The vision emphasizes the development of professionals equipped with the skills and knowledge to meet the challenges of the evolving global landscape.",
         "portrait": {
           "image": {
@@ -69,7 +68,13 @@
           {
             "word": "Service"
           }
-        ]
+        ],
+        "backgroundImage": {
+          "src": "/img/uploads/pes-building-sketch.webp",
+          "alt": "",
+          "width": 1672,
+          "height": 941
+        }
       }
     },
     {
@@ -120,46 +125,11 @@
               "alt": "PESU IoT logo",
               "width": 480,
               "height": 437
-            }
+            },
+            "link": "https://iot.pes.edu",
+            "linkLabel": "Visit C-IoT"
           }
         ]
-      }
-    },
-    {
-      "id": "campus",
-      "type": "media-split",
-      "props": {
-        "heading": "The campus",
-        "statement": "Where TRIDENT **takes place.**",
-        "text": "The conference is held in person at PES University's Ring Road campus in south Bengaluru.",
-        "details": [
-          {
-            "label": "Address",
-            "value": "100 Feet Ring Road, BSK III Stage, Bengaluru 560085"
-          },
-          {
-            "label": "Phone",
-            "value": "+91 80 2672 1983"
-          }
-        ],
-        "buttons": [
-          {
-            "label": "Get directions",
-            "href": "https://www.google.com/maps/search/?api=1&query=PES+University+Ring+Road+Campus+Bengaluru"
-          },
-          {
-            "label": "Visit pes.edu",
-            "href": "https://pes.edu"
-          }
-        ],
-        "image": {
-          "src": "/img/pes-building.webp",
-          "alt": "Illustration of the PES University building",
-          "width": 1243,
-          "height": 560
-        },
-        "imageSide": "right",
-        "background": "white"
       }
     },
     {

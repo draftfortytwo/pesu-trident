@@ -7,6 +7,7 @@ export default defineBlock({
   props: f.group({
     heading: f.text({ label: 'Label', help: 'Small label at the top of the band, e.g. "Values"', max: 60 }),
     background: f.select(['white', 'ivory'], { label: 'Background', help: 'Alternate white and ivory between neighbouring bands' }),
+    backgroundImage: f.image({ label: 'Background illustration', help: 'Optional. Shown faintly on the right, behind the values. A light drawing on a plain light background works best', maxWidth: 2400 }).optional(),
     values: f.list(f.group({
       word: f.text({ label: 'Value', help: 'One word works best, e.g. "Perseverance"', max: 24 }),
       text: f.longText({ label: 'Description', max: 160 }).optional(),

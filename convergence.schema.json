@@ -344,7 +344,8 @@
             "minLength": 1,
             "maxLength": 280,
             "x-kind": "longText",
-            "title": "Vision statement"
+            "title": "Vision statement",
+            "description": "Optional short statement shown as a large quote"
           },
           "visionText": {
             "type": "string",
@@ -461,8 +462,7 @@
         },
         "required": [
           "heading",
-          "background",
-          "quote"
+          "background"
         ],
         "x-kind": "group"
       }
@@ -493,6 +493,36 @@
             "x-kind": "select",
             "title": "Background",
             "description": "Alternate white and ivory between neighbouring bands"
+          },
+          "backgroundImage": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "minLength": 1
+              },
+              "alt": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "src",
+              "alt"
+            ],
+            "x-kind": "image",
+            "x-max-width": 2400,
+            "title": "Background illustration",
+            "description": "Optional. Shown faintly on the right, behind the values. A light drawing on a plain light background works best"
           },
           "values": {
             "minItems": 2,
@@ -1399,7 +1429,8 @@
                       "minLength": 1,
                       "maxLength": 280,
                       "x-kind": "longText",
-                      "title": "Vision statement"
+                      "title": "Vision statement",
+                      "description": "Optional short statement shown as a large quote"
                     },
                     "visionText": {
                       "type": "string",
@@ -1516,8 +1547,7 @@
                   },
                   "required": [
                     "heading",
-                    "background",
-                    "quote"
+                    "background"
                   ],
                   "x-kind": "group"
                 }
@@ -1561,6 +1591,36 @@
                       "x-kind": "select",
                       "title": "Background",
                       "description": "Alternate white and ivory between neighbouring bands"
+                    },
+                    "backgroundImage": {
+                      "type": "object",
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "alt": {
+                          "type": "string"
+                        },
+                        "width": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "src",
+                        "alt"
+                      ],
+                      "x-kind": "image",
+                      "x-max-width": 2400,
+                      "title": "Background illustration",
+                      "description": "Optional. Shown faintly on the right, behind the values. A light drawing on a plain light background works best"
                     },
                     "values": {
                       "minItems": 2,
