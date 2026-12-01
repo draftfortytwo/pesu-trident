@@ -354,6 +354,62 @@
             "title": "Vision paragraph",
             "description": "Optional longer explanation under the quote"
           },
+          "portrait": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "alt": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "height": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "src",
+                  "alt"
+                ],
+                "x-kind": "image",
+                "x-aspect": "3:2",
+                "x-max-width": 900,
+                "title": "Photo"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "x-kind": "text",
+                "title": "Name",
+                "description": "e.g. \"Late Dr. M. R. Doreswamy\""
+              },
+              "caption": {
+                "type": "string",
+                "minLength": 1,
+                "x-kind": "text",
+                "title": "Caption",
+                "description": "Role or relation, e.g. \"Founder Chairman, People’s Education Society (PES Group)\""
+              }
+            },
+            "required": [
+              "image",
+              "name"
+            ],
+            "x-kind": "group",
+            "title": "Portrait",
+            "description": "Optional photo shown beside the vision, with a name and caption"
+          },
           "valuesTitle": {
             "type": "string",
             "minLength": 1,
@@ -1285,6 +1341,62 @@
                       "x-kind": "longText",
                       "title": "Vision paragraph",
                       "description": "Optional longer explanation under the quote"
+                    },
+                    "portrait": {
+                      "type": "object",
+                      "properties": {
+                        "image": {
+                          "type": "object",
+                          "properties": {
+                            "src": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "alt": {
+                              "type": "string"
+                            },
+                            "width": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "height": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "src",
+                            "alt"
+                          ],
+                          "x-kind": "image",
+                          "x-aspect": "3:2",
+                          "x-max-width": 900,
+                          "title": "Photo"
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "x-kind": "text",
+                          "title": "Name",
+                          "description": "e.g. \"Late Dr. M. R. Doreswamy\""
+                        },
+                        "caption": {
+                          "type": "string",
+                          "minLength": 1,
+                          "x-kind": "text",
+                          "title": "Caption",
+                          "description": "Role or relation, e.g. \"Founder Chairman, People’s Education Society (PES Group)\""
+                        }
+                      },
+                      "required": [
+                        "image",
+                        "name"
+                      ],
+                      "x-kind": "group",
+                      "title": "Portrait",
+                      "description": "Optional photo shown beside the vision, with a name and caption"
                     },
                     "valuesTitle": {
                       "type": "string",

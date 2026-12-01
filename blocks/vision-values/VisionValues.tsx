@@ -9,12 +9,23 @@ export default function VisionValues({ id, props }: BlockComponentProps<z.infer<
   return (
     <section className={`band blk-band blk-band--${props.background}`} id={id} aria-labelledby={titleId}>
       <div className="wrap vv">
+        <div className={`vv-top${props.portrait ? ' has-portrait' : ''}`}>
         <div className="vv-vision">
           <h2 id={titleId} className="eyebrow" data-reveal>{props.heading}</h2>
           <blockquote className="vv-quote" data-reveal>
             <p>{props.quote}</p>
           </blockquote>
           {props.visionText && <p className="sec-intro vv-text" data-reveal>{props.visionText}</p>}
+        </div>
+          {props.portrait && (
+            <figure className="vv-portrait" data-reveal>
+              <img src={props.portrait.image.src} alt={props.portrait.image.alt} width={props.portrait.image.width} height={props.portrait.image.height} loading="lazy" />
+              <figcaption>
+                <b>{props.portrait.name}</b>
+                {props.portrait.caption && <span>{props.portrait.caption}</span>}
+              </figcaption>
+            </figure>
+          )}
         </div>
         <div className="vv-values">
           {props.valuesTitle && <h3 className="vv-values-title" data-reveal>{props.valuesTitle}</h3>}
