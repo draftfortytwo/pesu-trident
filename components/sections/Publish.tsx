@@ -84,7 +84,7 @@ export default function Publish() {
         </div>
         <div className="publish-actions" data-reveal>
           <Link className="btn btn--solid" href="/submission">Submission guidelines <Arrow /></Link>
-          <a className="text-link" href={links.ieeeTemplates} target="_blank" rel="noopener">IEEE conference templates <Arrow /></a>
+          <a className="btn btn--ghost" href={links.ieeeTemplates} target="_blank" rel="noopener">IEEE conference templates <Arrow /></a>
         </div>
       </div>
     </section>

@@ -198,16 +198,12 @@ img.brand-logo{display:block;width:auto}
 .track-chairs{margin:auto 0 0;display:grid;gap:10px;font-size:15px}
 .track-chairs dt{font-size:12px;font-weight:500;color:var(--ink-faint);margin-bottom:2px}
 .track-chairs dd{margin:0;font-weight:500;color:var(--ink)}
-.track-hint{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--hair);font-size:14px;font-weight:500;color:var(--navy)}
-.hint-text{position:relative;padding-bottom:2px}
-.hint-text::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--navy);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
-.hint-arrow{position:relative;width:28px;height:28px;display:grid;place-items:center;color:var(--navy);transition:color .35s var(--ease)}
-.hint-arrow::before{content:"";position:absolute;inset:0;border-radius:0;background:var(--orange);transform:scale(0);transition:transform .45s var(--ease)}
-.hint-arrow svg{position:relative;width:15px;height:15px;transition:transform .45s var(--ease)}
-.track:hover .hint-text::after,.track:focus-visible .hint-text::after,.track.is-active .hint-text::after{transform:scaleX(1)}
-.track:hover .hint-arrow,.track:focus-visible .hint-arrow,.track.is-active .hint-arrow{color:#fff}
-.track:hover .hint-arrow::before,.track:focus-visible .hint-arrow::before,.track.is-active .hint-arrow::before{transform:scale(1)}
-.track:hover .hint-arrow svg,.track:focus-visible .hint-arrow svg,.track.is-active .hint-arrow svg{transform:rotate(-45deg)}
+.track-hint{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;margin-top:22px;min-height:44px;padding:0 20px;background:var(--navy);color:#fff;font-size:14.5px;font-weight:500;letter-spacing:.02em;transition:background .35s var(--ease)}
+.hint-text{position:relative}
+.hint-arrow{display:grid;place-items:center;color:#fff}
+.hint-arrow svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.track:hover .track-hint,.track:focus-visible .track-hint,.track.is-active .track-hint{background:#0A3E91}
+.track:hover .hint-arrow svg,.track:focus-visible .hint-arrow svg,.track.is-active .hint-arrow svg{transform:translateX(4px)}
 /* icons fill solid on hover */
 .track-icon .f,.track-icon .d{transition:fill .4s var(--ease),stroke .4s var(--ease)}
 .track:hover .track-icon .f,.track:focus-visible .track-icon .f,.track.is-active .track-icon .f{fill:var(--navy)}
