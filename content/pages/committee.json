@@ -152,7 +152,11 @@
                 "name": "Prof. Prasad Honnavalli",
                 "label": "General Chair",
                 "role": "Organising",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzDfu7dCi8i_Hy3lIwPd7PnzWd8sxDbJsqW_bZ_Gnxmk0_3CMHDfeLnp3d&s=10",
+                  "alt": "Prof. Prasad Honnavalli"
+                }
               }
             ]
           },
@@ -161,37 +165,69 @@
             "people": [
               {
                 "name": "Dr. Adithya B",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://staff.pes.edu/media/staff/Uploads/20260611111317632170.jpg",
+                  "alt": "Dr. Adithya B"
+                }
               },
               {
                 "name": "Dr. Ashok Kumar Patil",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://staff.pes.edu/media/staff/Uploads/20250630134551354667_Dr.Ashok-1606_1.jpg",
+                  "alt": "Dr. Ashok Kumar Patil"
+                }
               },
               {
                 "name": "Dr. Shruti Jadon",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://staff.pes.edu/media/staff/Uploads/20210524110525000472.jpg",
+                  "alt": "Dr. Shruti Jadon"
+                }
               },
               {
                 "name": "Dr. Mehala N",
                 "org": "Vidyashilp University",
-                "tag": "IEEE"
+                "tag": "IEEE",
+                "photo": {
+                  "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT76bAC8zD7fXj0suGBg200FUf2FkZHAgEmkXmPzoxIRoP8-IQA8nqJ-elb&s=10",
+                  "alt": "Dr. Mehala N"
+                }
               },
               {
                 "name": "Dr. Sapna VM",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://staff.pes.edu/media/staff/Uploads/20250811172451780654_Dr._Sapna_V_M_.jpg",
+                  "alt": "Dr. Sapna VM"
+                }
               },
               {
                 "name": "Dr. Swetha P",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://staff.pes.edu/media/staff/Uploads/20240415092125275394_SWETHA.jpg",
+                  "alt": "Dr. Swetha P"
+                }
               },
               {
                 "name": "Dr. Radhika",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://media.licdn.com/dms/image/v2/C4E03AQH3oT_uJfUAUQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1516653353988?e=2147483647&v=beta&t=oLoJBMN2Jp_4mZmTdKoc_gViqQ6eZVs0X47jpuZc6aE",
+                  "alt": "Dr. Radhika"
+                }
               },
               {
                 "name": "Vishal Rathod",
                 "org": "CDAC",
-                "tag": "IEEE"
+                "tag": "IEEE",
+                "photo": {
+                  "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxuqtBwZ-c35PXK4YBJRPCm-M2UPCqqgx-zrRANzeLXGg2VGnmhYqiS0A&s=10",
+                  "alt": "Vishal Rathod"
+                }
               }
             ]
           },
@@ -201,12 +237,20 @@
               {
                 "name": "Dr. Nagasundari S",
                 "role": "Publications",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnd0LFSLodBlDCJTMCmZ1RGJEpuzOgRepFSkPZkdC2AI1QxIC4jdVMHv0H&s=10",
+                  "alt": "Dr. Nagasundari S"
+                }
               },
               {
                 "name": "Dr. Roopa Ravish",
                 "role": "Finance",
-                "org": "PES University"
+                "org": "PES University",
+                "photo": {
+                  "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7RrV_FTmOeRE-UkgTDZZFoUl38ZadBP_8wWAufANDqaG3dJVXQM4mKXhG&s=10",
+                  "alt": "Dr. Roopa Ravish"
+                }
               }
             ]
           }
