@@ -987,3 +987,4 @@ img.brand-logo{display:block;width:auto}
   .blk-art{height:78%;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent 34%,#000 62%),linear-gradient(to top,transparent 0,#000 14%);mask-image:linear-gradient(to right,transparent 0,transparent 34%,#000 62%),linear-gradient(to top,transparent 0,#000 14%)}
   .has-art .vt{max-width:min(100%,560px)}
 }
+.about-btn{margin-top:8px;align-self:flex-start}
