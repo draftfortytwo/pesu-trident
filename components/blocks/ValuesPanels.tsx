@@ -7,8 +7,8 @@ type Value = { word: string; text?: string };
 
 /**
  * Values as their initials, set large and bold (P E S), each with its word below.
- * As the section scrolls through, each initial and its word warms in turn from a faint
- * tint to full orange. With reduced motion they simply show in full orange.
+ * As the section scrolls through, each initial deepens in turn from a faint tint to full navy
+ * and its word to full orange. With reduced motion they simply show in full colour.
  */
 export default function ValuesPanels({ values }: { values: Value[] }) {
   const root = useRef<HTMLDivElement>(null);

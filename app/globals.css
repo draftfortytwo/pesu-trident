@@ -1040,8 +1040,8 @@ img.brand-logo{display:block;width:auto}
 .faq[open]:not(.is-closing) summary:hover .faq-icon::before,.faq[open]:not(.is-closing) summary:hover .faq-icon::after,
 .faq[open]:not(.is-closing) summary:focus-visible .faq-icon::before,.faq[open]:not(.is-closing) summary:focus-visible .faq-icon::after{background:var(--navy)}
 
-/* values: each initial and word warms from a faint tint to full orange as the section scrolls (--t: 0 to 1) */
+/* values: as the section scrolls, each initial deepens to full navy and its word warms to full orange (--t: 0 to 1) */
 .vt-item{cursor:default}
-.vt-letter{color:color-mix(in srgb,var(--orange) calc(14% + 86% * var(--t,1)),var(--ivory));transition:none}
-.vt-word{color:color-mix(in srgb,var(--orange-text) calc(20% + 80% * var(--t,1)),var(--ivory))}
+.vt-letter{color:color-mix(in srgb,var(--navy) calc(12% + 88% * var(--t,1)),var(--ivory));transition:none}
+.vt-word{color:color-mix(in srgb,var(--orange) calc(20% + 80% * var(--t,1)),var(--ivory))}
 .vt-text{opacity:calc(.3 + .7 * var(--t,1))}
