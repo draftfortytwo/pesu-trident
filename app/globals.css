@@ -1035,3 +1035,7 @@ img.brand-logo{display:block;width:auto}
 .faq summary:hover .faq-icon,.faq summary:focus-visible .faq-icon{background:var(--navy);border-color:var(--navy)}
 .faq summary:hover .faq-icon::before,.faq summary:hover .faq-icon::after,
 .faq summary:focus-visible .faq-icon::before,.faq summary:focus-visible .faq-icon::after{background:#fff}
+/* open question: hover keeps the orange box and navy minus, and only the outline turns navy */
+.faq[open]:not(.is-closing) summary:hover .faq-icon,.faq[open]:not(.is-closing) summary:focus-visible .faq-icon{background:#FFE8D1;border-color:var(--navy)}
+.faq[open]:not(.is-closing) summary:hover .faq-icon::before,.faq[open]:not(.is-closing) summary:hover .faq-icon::after,
+.faq[open]:not(.is-closing) summary:focus-visible .faq-icon::before,.faq[open]:not(.is-closing) summary:focus-visible .faq-icon::after{background:var(--navy)}
