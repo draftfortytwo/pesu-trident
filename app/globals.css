@@ -371,9 +371,10 @@ img.brand-logo{display:block;width:auto}
 .track-aside .track-icon{margin-bottom:18px}
 .track-aside .track-chairs{margin:0 0 24px}
 .track-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(40px,5vw,64px)}
-.track-nav a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:0;border:1px solid var(--hair);color:var(--navy);text-decoration:none;font-size:14px;font-weight:500;transition:background .3s var(--ease),border-color .3s var(--ease)}
-.track-nav a:hover{background:#FFE8D1;border-color:#FFD2A6}
-.track-nav a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
+.track-nav a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:0;border:1px solid var(--navy);color:var(--navy);text-decoration:none;font:400 15px/1 var(--sans);letter-spacing:.02em;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.track-nav a:hover{background:rgba(0,45,116,.05)}
+.track-nav a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:500}
+.track-nav a[aria-current=page]:hover{background:#0A3E91}
 @media (max-width:900px){.track-page-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- call for papers ---------- */
