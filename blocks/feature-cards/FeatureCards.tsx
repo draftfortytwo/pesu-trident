@@ -27,7 +27,7 @@ export default function FeatureCards({ id, props }: BlockComponentProps<z.infer<
               <h3>{c.title}</h3>
               <p className="fc-text">{c.text}</p>
               {c.link && (
-                <a className="tool-link fc-link" href={c.link} {...(c.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                <a className="btn btn--solid fc-link" href={c.link} {...(c.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                   {c.linkLabel || 'Learn more'} <Arrow />
                 </a>
               )}
