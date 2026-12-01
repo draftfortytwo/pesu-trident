@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { conference, schedule } from '@/content/site';
 import { Arrow } from '@/components/Icons';
 import PageReveal from '@/components/PageReveal';
+import HeroLattice from '@/components/blocks/HeroLattice';
 import ScheduleBoard from '@/components/schedule/ScheduleBoard';
 import AddToCalendar from '@/components/submission/AddToCalendar';
 import Cta from '@/components/sections/Cta';
@@ -16,7 +17,8 @@ export default function Schedule() {
   const { venue } = schedule;
   return (
     <PageReveal>
-      <section className="page-hero sched-hero">
+      <section className="page-hero sched-hero has-lattice">
+        <HeroLattice />
         <div className="wrap">
           <div className="cfp-hero-grid">
             <div>

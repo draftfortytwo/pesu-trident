@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { cfp, conference, tracks } from '@/content/site';
 import { Arrow, TrackIcon } from '@/components/Icons';
 import PageReveal from '@/components/PageReveal';
+import HeroLattice from '@/components/blocks/HeroLattice';
 import ReviewStack from '@/components/ReviewStack';
 import TrackJumpNav from '@/components/TrackJumpNav';
 import Cta from '@/components/sections/Cta';
@@ -30,7 +31,8 @@ export default function CallForPapers() {
   return (
     <PageReveal>
       {/* intro */}
-      <section className="page-hero cfp-hero">
+      <section className="page-hero cfp-hero has-lattice">
+        <HeroLattice />
         <div className="wrap">
           <div className="cfp-hero-grid">
             <div>

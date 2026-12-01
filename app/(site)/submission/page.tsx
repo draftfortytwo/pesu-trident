@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { conference, links, milestones, submission } from '@/content/site';
 import { Arrow } from '@/components/Icons';
 import PageReveal from '@/components/PageReveal';
+import HeroLattice from '@/components/blocks/HeroLattice';
 import SubmitStatus from '@/components/submission/SubmitStatus';
 import SubmitChecklist from '@/components/submission/SubmitChecklist';
 import CopyId from '@/components/submission/CopyId';
@@ -31,7 +32,8 @@ export default function Submission() {
   return (
     <PageReveal>
       {/* intro */}
-      <section className="page-hero sub-hero">
+      <section className="page-hero sub-hero has-lattice">
+        <HeroLattice />
         <div className="wrap">
           <div className="cfp-hero-grid">
             <div>

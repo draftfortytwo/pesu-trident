@@ -8,6 +8,7 @@
       "props": {
         "eyebrow": "Committee",
         "statement": "The people behind **TRIDENT.**",
+        "pattern": true,
         "intro": "PESU TRIDENT 2027 is organised by PES University's Center for Information Security, Forensics and Cyber Resilience and its Center for Internet of Things, guided by the university's leadership and advisors from academia and IEEE."
       }
     },
