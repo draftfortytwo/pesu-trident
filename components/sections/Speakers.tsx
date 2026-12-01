@@ -50,7 +50,7 @@ export default function Speakers() {
           ))}
         </div>
         <div className="speakers-foot" data-reveal>
-          <Link className="text-link" href="/key-speakers">Key speakers <Arrow /></Link>
+          <Link className="btn btn--ghost" href="/key-speakers">Key speakers <Arrow /></Link>
         </div>
       </div>
     </section>

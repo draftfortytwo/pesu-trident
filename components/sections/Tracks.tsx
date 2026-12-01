@@ -53,7 +53,7 @@ export default function Tracks() {
           {tracks.map(t => <TrackCard key={t.id} t={t} />)}
         </div>
         <div className="tracks-foot" data-reveal>
-          <Link className="text-link" href="/call-for-papers">Read the full call for papers <Arrow /></Link>
+          <Link className="btn btn--ghost" href="/call-for-papers">Read the full call for papers <Arrow /></Link>
         </div>
       </div>
     </section>
