@@ -20,7 +20,7 @@ export default function ValuesPanels({ values }: { values: Value[] }) {
     const paint = (p: number) => {
       // items warm one after another; each takes its own slice of the scroll with a little overlap
       items.forEach((it, i) => {
-        const t = gsap.utils.clamp(0, 1, p * (n + 0.6) - i * 1.0);
+        const t = gsap.utils.clamp(0, 1, p * (n + 0.25) - i);  // the last one completes just before the end of the range
         it.style.setProperty('--t', t.toFixed(3));
       });
     };
@@ -28,7 +28,7 @@ export default function ValuesPanels({ values }: { values: Value[] }) {
       .add(MOTION_OK, () => {
         paint(0);
         const st = ScrollTrigger.create({
-          trigger: el, start: 'top 85%', end: 'bottom 35%', scrub: 0.4,
+          trigger: el, start: 'top 92%', end: 'top 42%', scrub: 0.3,
           onUpdate: self => paint(self.progress),
         });
         return () => st.kill();
