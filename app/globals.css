@@ -988,3 +988,6 @@ img.brand-logo{display:block;width:auto}
   .has-art .vt{max-width:min(100%,560px)}
 }
 .about-btn{margin-top:8px;align-self:flex-start}
+
+/* lattice pattern: 10% lighter everywhere (home About, call-to-action panel, About PES hero) */
+.about-lattice,.cta-lattice{opacity:.9}
