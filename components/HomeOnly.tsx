@@ -4,17 +4,21 @@ import { useEffect } from 'react';
 import { site } from '@/content/site';
 
 /**
- * While site.homeOnly is true, links to other pages on this site quietly do nothing.
- * Nothing changes visually; links within the home page and links to other sites still work.
+ * Quietly switches off links without changing how they look:
+ * - site.homeOnly: every link to another page on this site does nothing
+ * - site.disabledPages: links to those pages do nothing
+ * Links within the current page and links to other sites still work.
  */
 export default function HomeOnly() {
   useEffect(() => {
-    if (!site.homeOnly) return;
+    const off = new Set(site.disabledPages.map(slug => `/${slug}`));
+    if (!site.homeOnly && !off.size) return;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a) return;
       const url = new URL(a.href, location.href);
-      if (url.origin === location.origin && url.pathname !== '/') {
+      const path = url.pathname.replace(/\/$/, '') || '/';
+      if (url.origin === location.origin && ((site.homeOnly && path !== '/') || off.has(path))) {
         e.preventDefault();
         e.stopPropagation(); // stops Next's link handler too
       }

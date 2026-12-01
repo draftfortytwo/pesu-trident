@@ -45,8 +45,12 @@ export const comingSoon: Record<string, { title: string; intro: string }> = {
   contact: { title: 'Contact Us', intro: 'The people to contact, email and phone, and how to find us.' },
 };
 
-/** Site-wide switches. homeOnly: links to other pages do nothing (set to false to turn them back on). */
-export const site = { homeOnly: false };
+/**
+ * Site-wide switches.
+ * homeOnly: every link to another page does nothing (for home-page-only demos).
+ * disabledPages: links to these pages do nothing, though they look normal. Remove a slug to switch its links back on.
+ */
+export const site = { homeOnly: false, disabledPages: ['key-speakers', 'contact'] as string[] };
 
 /** The event logo (full lockup: compass, PES University Trident, 2027). */
 export const logo = {
