@@ -365,7 +365,7 @@ img.brand-logo{display:block;width:auto}
 .soon-panel p{margin:0;color:#2E3D5C;font-weight:400}
 .track-page-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .topic-list{list-style:none;margin:0;padding:0}
-.topic-list li{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--hair);font-size:clamp(17px,1.4vw,19px);font-weight:400;color:var(--ink)}
+.topic-list li{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair);font-size:clamp(17px,1.4vw,19px);font-weight:400;color:var(--ink)}
 .topic-list li span{font-size:14px;font-weight:500;color:var(--orange-text);min-width:2ch}
 .track-aside{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:28px}
 .track-aside .track-icon{margin-bottom:18px}
@@ -469,7 +469,7 @@ img.brand-logo{display:block;width:auto}
 
 .cfp-ethics{background:var(--ivory)}
 .ethics-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,64px)}
-.ethics-list li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--hair);font-size:16.5px;font-weight:400;line-height:1.55;color:var(--ink)}
+.ethics-list li{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--hair);font-size:16.5px;font-weight:400;line-height:1.55;color:var(--ink)}
 .ethics-list li span{font-size:14px;font-weight:500;color:var(--orange-text);min-width:2ch}
 
 @media (max-width:960px){
@@ -1039,3 +1039,9 @@ img.brand-logo{display:block;width:auto}
 .faq[open]:not(.is-closing) summary:hover .faq-icon,.faq[open]:not(.is-closing) summary:focus-visible .faq-icon{background:#FFE8D1;border-color:var(--navy)}
 .faq[open]:not(.is-closing) summary:hover .faq-icon::before,.faq[open]:not(.is-closing) summary:hover .faq-icon::after,
 .faq[open]:not(.is-closing) summary:focus-visible .faq-icon::before,.faq[open]:not(.is-closing) summary:focus-visible .faq-icon::after{background:var(--navy)}
+
+/* values: each initial and word warms from a faint tint to full orange as the section scrolls (--t: 0 to 1) */
+.vt-item{cursor:default}
+.vt-letter{color:color-mix(in srgb,var(--orange) calc(14% + 86% * var(--t,1)),var(--ivory));transition:none}
+.vt-word{color:color-mix(in srgb,var(--orange-text) calc(20% + 80% * var(--t,1)),var(--ivory))}
+.vt-text{opacity:calc(.3 + .7 * var(--t,1))}

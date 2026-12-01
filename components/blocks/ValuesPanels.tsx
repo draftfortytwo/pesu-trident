@@ -1,52 +1,50 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
+import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from '@/lib/gsap';
 
 type Value = { word: string; text?: string };
 
 /**
  * Values as their initials, set large and bold (P E S), each with its word below.
- * Every 5 seconds the highlight moves on: that initial turns orange and its word
- * writes itself in while the previous one fades back. Hover or tap to bring one forward.
+ * As the section scrolls through, each initial and its word warms in turn from a faint
+ * tint to full orange. With reduced motion they simply show in full orange.
  */
 export default function ValuesPanels({ values }: { values: Value[] }) {
-  const [active, setActive] = useState(0);
-  const paused = useRef(false);
   const root = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let timer: ReturnType<typeof setInterval> | null = null;
-    const io = new IntersectionObserver(([e]) => {
-      if (timer) { clearInterval(timer); timer = null; }
-      if (e.isIntersecting) timer = setInterval(() => { if (!paused.current) setActive(a => (a + 1) % values.length); }, 5000);
-    }, { threshold: 0.3 });
-    if (root.current) io.observe(root.current);
-    return () => { io.disconnect(); if (timer) clearInterval(timer); };
-  }, [values.length]);
+  useGSAP(() => {
+    const el = root.current!;
+    const items = gsap.utils.toArray<HTMLElement>('.vt-item', el);
+    const n = items.length;
+    const paint = (p: number) => {
+      // items warm one after another; each takes its own slice of the scroll with a little overlap
+      items.forEach((it, i) => {
+        const t = gsap.utils.clamp(0, 1, p * (n + 0.6) - i * 1.0);
+        it.style.setProperty('--t', t.toFixed(3));
+      });
+    };
+    gsap.matchMedia()
+      .add(MOTION_OK, () => {
+        paint(0);
+        const st = ScrollTrigger.create({
+          trigger: el, start: 'top 85%', end: 'bottom 35%', scrub: 0.4,
+          onUpdate: self => paint(self.progress),
+        });
+        return () => st.kill();
+      })
+      .add('(prefers-reduced-motion: reduce)', () => paint(1));
+  }, { scope: root });
 
   return (
-    <div className="vt" ref={root} role="tablist" aria-label="Values"
-      onMouseLeave={() => { paused.current = false; }}>
-      {values.map((v, i) => {
-        const on = active === i;
-        return (
-          <button
-            key={v.word} type="button" role="tab" aria-selected={on}
-            className={`vt-item${on ? ' is-on' : ''}`}
-            onMouseEnter={() => { paused.current = true; setActive(i); }}
-            onFocus={() => setActive(i)} onClick={() => setActive(i)}
-          >
-            <span className="vt-letter" data-round={/[CGOQS]/i.test(v.word.charAt(0)) || undefined} aria-hidden="true">{v.word.charAt(0)}</span>
-            <span className="vt-word" aria-label={v.word}>
-              {[...v.word].map((ch, k) => (
-                <span key={k} className="vt-ch" aria-hidden="true" style={{ '--k': k } as React.CSSProperties}>{ch}</span>
-              ))}
-            </span>
-            {v.text && <span className="vt-text">{v.text}</span>}
-          </button>
-        );
-      })}
+    <div className="vt" ref={root}>
+      {values.map(v => (
+        <div key={v.word} className="vt-item" style={{ '--t': 1 } as React.CSSProperties}>
+          <span className="vt-letter" data-round={/[CGOQS]/i.test(v.word.charAt(0)) || undefined} aria-hidden="true">{v.word.charAt(0)}</span>
+          <span className="vt-word">{v.word}</span>
+          {v.text && <span className="vt-text">{v.text}</span>}
+        </div>
+      ))}
     </div>
   );
 }
