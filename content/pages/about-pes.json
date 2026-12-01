@@ -59,6 +59,7 @@
       "props": {
         "heading": "Values",
         "background": "ivory",
+        "compass": true,
         "values": [
           {
             "word": "Perseverance"

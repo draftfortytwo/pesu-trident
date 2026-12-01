@@ -524,6 +524,12 @@
             "title": "Background illustration",
             "description": "Optional. Shown faintly on the right, behind the values. A light drawing on a plain light background works best"
           },
+          "compass": {
+            "type": "boolean",
+            "x-kind": "toggle",
+            "title": "Rotating compass",
+            "description": "A very faint PES compass behind the values that turns gently with scroll"
+          },
           "values": {
             "minItems": 2,
             "maxItems": 4,
@@ -1651,6 +1657,12 @@
                       "x-max-width": 2400,
                       "title": "Background illustration",
                       "description": "Optional. Shown faintly on the right, behind the values. A light drawing on a plain light background works best"
+                    },
+                    "compass": {
+                      "type": "boolean",
+                      "x-kind": "toggle",
+                      "title": "Rotating compass",
+                      "description": "A very faint PES compass behind the values that turns gently with scroll"
                     },
                     "values": {
                       "minItems": 2,

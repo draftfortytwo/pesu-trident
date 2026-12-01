@@ -1045,3 +1045,10 @@ img.brand-logo{display:block;width:auto}
 .vt-letter{color:color-mix(in srgb,var(--navy) calc(12% + 88% * var(--t,1)),var(--ivory));transition:none}
 .vt-word{color:color-mix(in srgb,var(--orange) calc(20% + 80% * var(--t,1)),var(--ivory))}
 .vt-text{opacity:calc(.3 + .7 * var(--t,1))}
+
+/* values: faint PES compass behind the letters, turning with scroll */
+.blk-band.has-compass{position:relative;overflow:hidden}
+.blk-compass{position:absolute;z-index:0;top:50%;left:max(var(--gutter),calc(50% - 560px));width:clamp(320px,36vw,560px);aspect-ratio:1;transform:translate(8%,-50%);pointer-events:none}
+.blk-compass img{display:block;width:100%;height:100%;opacity:.06;filter:grayscale(1) contrast(1.4)}
+.has-compass > .wrap{position:relative;z-index:1}
+@media (max-width:760px){.blk-compass{top:clamp(150px,40vw,190px);left:50%;width:min(84vw,360px);transform:translate(-50%,-50%)}}
