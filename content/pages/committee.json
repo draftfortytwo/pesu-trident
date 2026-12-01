@@ -98,25 +98,41 @@
                 "name": "Dr. SS Iyengar",
                 "label": "Advisor",
                 "org": "Florida International University",
-                "tag": "USA"
+                "tag": "USA",
+                "photo": {
+                  "src": "https://www.cis.fiu.edu/wp-content/uploads/2016/07/S-S-Iyengar.jpg",
+                  "alt": "Dr. SS Iyengar"
+                }
               },
               {
                 "name": "Dr. Vir Phoha",
                 "label": "Advisor",
                 "org": "Syracuse University",
-                "tag": "USA"
+                "tag": "USA",
+                "photo": {
+                  "src": "https://webcontent.sites.dev.syr.edu/rolodex/images/ecs/images/21557b7a-453c-4bbc-b1ed-a97f036fa3aa/4957dc67-25d9-4df8-96ed-5ff316098efd.jpg",
+                  "alt": "Dr. Vir Phoha"
+                }
               },
               {
                 "name": "Dr. Nippun Kumaar",
                 "label": "Advisor",
                 "org": "IEEE RAS",
-                "tag": "IEEE"
+                "tag": "IEEE",
+                "photo": {
+                  "src": "https://mail.dsu.edu.in/images/Engineering/AIML-dept/Faculty/AA_Nippunkumar.jpeg",
+                  "alt": "Dr. Nippun Kumaar"
+                }
               },
               {
                 "name": "Dr. Shikha Tripathi",
                 "label": "Advisor",
                 "org": "PES University",
-                "tag": "IEEE"
+                "tag": "IEEE",
+                "photo": {
+                  "src": "https://www.ayotta.com/pesu_dev/wp-content/uploads/2024/01/1Dr.-Shikha-Tripathi.jpg",
+                  "alt": "Dr. Shikha Tripathi"
+                }
               }
             ]
           }
