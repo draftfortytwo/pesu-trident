@@ -7,6 +7,6 @@ export default defineBlock({
   props: f.group({
     eyebrow: f.text({ label: 'Label', help: 'Short, above the statement, e.g. "Committee"', max: 40 }),
     statement: f.richText({ label: 'Statement', help: 'Large headline. Wrap the key words in **bold** to emphasise them.' }),
-    intro: f.longText({ label: 'Intro', max: 400 }).optional(),
+    intro: f.longText({ label: 'Intro', help: 'One or two short paragraphs. Leave a blank line between paragraphs.', max: 800 }).optional(),
   }),
 });

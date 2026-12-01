@@ -8,6 +8,7 @@ export default defineBlock({
     heading: f.text({ label: 'Heading', help: 'Small label at the top of the band, e.g. "Vision and values"', max: 60 }),
     background: f.select(['white', 'ivory'], { label: 'Background', help: 'Alternate white and ivory between neighbouring bands' }),
     quote: f.longText({ label: 'Vision statement', max: 280 }),
+    visionText: f.longText({ label: 'Vision paragraph', help: 'Optional longer explanation under the quote', max: 500 }).optional(),
     valuesTitle: f.text({ label: 'Values title', help: 'e.g. "Our values"', max: 60 }).optional(),
     values: f.list(f.group({
       word: f.text({ label: 'Value', help: 'One word works best, e.g. "Perseverance"', max: 24 }),

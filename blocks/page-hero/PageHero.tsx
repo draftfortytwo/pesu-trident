@@ -11,7 +11,7 @@ export default function PageHero({ id, props }: BlockComponentProps<z.infer<type
           <div>
             <p className="eyebrow" data-reveal>{props.eyebrow}</p>
             <h1 className="statement" data-reveal><RichText text={props.statement} /></h1>
-            {props.intro && <p className="sec-intro" data-reveal>{props.intro}</p>}
+            {props.intro?.split(/\n\s*\n/).map((para, i) => <p key={i} className="sec-intro" data-reveal>{para}</p>)}
           </div>
         </div>
       </div>

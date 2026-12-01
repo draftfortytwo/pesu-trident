@@ -8,7 +8,7 @@
       "props": {
         "eyebrow": "About PES",
         "statement": "Five decades of **learning and research.**",
-        "intro": "PES University began in 1973 as the People's Education Society, founded to help students in need. Today it is among the country's leading teaching and research universities, and the host of PESU TRIDENT 2027."
+        "intro": "PES University, located in Bangalore, India, is one of the country's leading teaching and research universities. The University is committed to providing “navigation for the real world” that inspires students to find their true north.\n\nOur students graduate with the ability to adapt to an intellectually and technologically changing environment. Over the years, we have accomplished this with the participative efforts of the management, staff, students and parents."
       }
     },
     {
@@ -17,9 +17,18 @@
       "props": {
         "background": "ivory",
         "items": [
-          { "value": "1973", "label": "Founded as the People's Education Society" },
-          { "value": "25,000+", "label": "Students" },
-          { "value": "6", "label": "Campuses" }
+          {
+            "value": "1973",
+            "label": "Founded as the People's Education Society"
+          },
+          {
+            "value": "25,000+",
+            "label": "Students"
+          },
+          {
+            "value": "6",
+            "label": "Campuses"
+          }
         ]
       }
     },
@@ -32,11 +41,37 @@
         "quote": "To create professionally superior and ethically strong global workforce.",
         "valuesTitle": "Our values",
         "values": [
-          { "word": "Perseverance" },
-          { "word": "Excellence" },
-          { "word": "Service" }
+          {
+            "word": "Perseverance"
+          },
+          {
+            "word": "Excellence"
+          },
+          {
+            "word": "Service"
+          }
         ],
-        "note": "Together, their initials spell **PES**."
+        "note": "Together, their initials spell **PES**.",
+        "visionText": "PES University aims to be a globally recognized institution of higher learning. The vision emphasizes the development of professionals equipped with the skills and knowledge to meet the challenges of the evolving global landscape."
+      }
+    },
+    {
+      "id": "mission",
+      "type": "numbered-list",
+      "props": {
+        "heading": "Mission",
+        "background": "ivory",
+        "items": [
+          {
+            "text": "Provide students with a strong foundation in both theoretical and practical aspects of their chosen fields."
+          },
+          {
+            "text": "Foster innovation and research through advanced infrastructure and collaborations with industry and other educational institutions."
+          },
+          {
+            "text": "Offer a comprehensive educational experience that develops students' intellectual, professional, and personal capabilities."
+          }
+        ]
       }
     },
     {
@@ -45,7 +80,7 @@
       "props": {
         "heading": "The hosts",
         "statement": "Two research centres, **one conference.**",
-        "background": "ivory",
+        "background": "white",
         "cards": [
           {
             "code": "C-ISFCR",
@@ -70,16 +105,33 @@
         "statement": "Where TRIDENT **takes place.**",
         "text": "The conference is held in person at PES University's Ring Road campus in south Bengaluru.",
         "details": [
-          { "label": "Address", "value": "100 Feet Ring Road, BSK III Stage, Bengaluru 560085" },
-          { "label": "Phone", "value": "+91 80 2672 1983" }
+          {
+            "label": "Address",
+            "value": "100 Feet Ring Road, BSK III Stage, Bengaluru 560085"
+          },
+          {
+            "label": "Phone",
+            "value": "+91 80 2672 1983"
+          }
         ],
         "buttons": [
-          { "label": "Get directions", "href": "https://www.google.com/maps/search/?api=1&query=PES+University+Ring+Road+Campus+Bengaluru" },
-          { "label": "Visit pes.edu", "href": "https://pes.edu" }
+          {
+            "label": "Get directions",
+            "href": "https://www.google.com/maps/search/?api=1&query=PES+University+Ring+Road+Campus+Bengaluru"
+          },
+          {
+            "label": "Visit pes.edu",
+            "href": "https://pes.edu"
+          }
         ],
-        "image": { "src": "/img/pes-building.webp", "alt": "Illustration of the PES University building", "width": 1243, "height": 560 },
+        "image": {
+          "src": "/img/pes-building.webp",
+          "alt": "Illustration of the PES University building",
+          "width": 1243,
+          "height": 560
+        },
         "imageSide": "right",
-        "background": "white"
+        "background": "ivory"
       }
     },
     {

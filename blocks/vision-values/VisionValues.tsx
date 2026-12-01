@@ -13,6 +13,7 @@ export default function VisionValues({ id, props }: BlockComponentProps<z.infer<
           <blockquote className="vv-quote" data-reveal>
             <p>{props.quote}</p>
           </blockquote>
+          {props.visionText && <p className="sec-intro vv-text" data-reveal>{props.visionText}</p>}
         </div>
         <div className="vv-values">
           {props.valuesTitle && <h3 className="vv-values-title" data-reveal>{props.valuesTitle}</h3>}
