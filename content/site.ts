@@ -16,7 +16,7 @@ export const conference = {
     'Trustworthy, Resilient, Intelligent Digital Ecosystems and Networked Technologies',
   // the seven capitals that spell TRIDENT, lit in orange in the hero
   acronymWords: ['Trustworthy,', 'Resilient,', 'Intelligent', 'Digital', 'Ecosystems', 'and', 'Networked', 'Technologies'],
-  dates: '5–7 July 2027', // to be confirmed with ISFCR (the old page also says 5–6 July)
+  dates: '5-7 July 2027', // to be confirmed with ISFCR (the old page also says 5-6 July)
   venue: 'In person, Bengaluru',
   paperDeadline: '2027-02-15',
   paperDeadlineLabel: '15 February 2027',
@@ -93,7 +93,7 @@ export const tracks = tracksJson as Track[];
 /** Call for Papers page */
 export const cfp = {
   scope: [
-    'TRIDENT builds on the strengths of PES University’s Center for Information Security, Forensics and Cyber Resilience and its Center for Internet of Things. It showcases the convergence of cybersecurity, cyber-physical systems, AI, IT–IoT–OT, digital forensics and resilient digital infrastructure, along with the sustainability of these technologies.',
+    'TRIDENT builds on the strengths of PES University’s Center for Information Security, Forensics and Cyber Resilience and its Center for Internet of Things. It showcases the convergence of cybersecurity, cyber-physical systems, AI, IT-IoT-OT, digital forensics and resilient digital infrastructure, along with the sustainability of these technologies.',
     'The conference seeks original, unpublished, technically rigorous research in one of four tracks.',
   ],
   welcome: [
@@ -147,7 +147,7 @@ export const milestones: Milestone[] = [
   { date: '2027-05-10', label: '10 May 2027', title: 'Early-bird registration closes', text: 'Register by this date for the early-bird fee.' },
   // registration close date to be confirmed with ISFCR (the old page says 5 June 2026)
   { date: '2027-06-05', label: '5 June 2027', title: 'Camera-ready and copyright', text: 'Final manuscript checked with IEEE PDF eXpress, plus the IEEE copyright form. Registration also closes.' },
-  { date: '2027-07-05', label: '5–7 July 2027', title: 'The conference', text: 'Three days in person at PES University, Bengaluru.', key: true },
+  { date: '2027-07-05', label: '5-7 July 2027', title: 'The conference', text: 'Three days in person at PES University, Bengaluru.', key: true },
 ];
 
 export const submissionSteps = [
@@ -249,7 +249,7 @@ export const submission = {
  * Schedule. SAMPLE PROGRAMME: placeholder sessions until ISFCR publishes the real one.
  * Times are IST (24-hour). Sessions that share a start time run in parallel.
  * type: registration | ceremony | keynote | papers | posters | panel | break | social
- * track: '01'–'04' for paper sessions, so the track filter can find them.
+ * track: '01'-'04' for paper sessions, so the track filter can find them.
  */
 export type SessionType = 'registration' | 'ceremony' | 'keynote' | 'papers' | 'posters' | 'panel' | 'break' | 'social';
 export type Session = { start: string; end: string; type: SessionType; title: string; room?: string; track?: string; note?: string };

@@ -34,7 +34,7 @@ export default function About() {
             <h2 id="about-title" className="statement" data-reveal>{about.statement[0]}<strong>{about.statement[1]}</strong></h2>
           </div>
           <div className="about-text">
-            <p data-reveal>TRIDENT brings together researchers and practitioners working where cybersecurity, <span className="nb">cyber-physical</span> systems, artificial intelligence and <span className="nb">IT–IoT–OT</span> convergence meet.</p>
+            <p data-reveal>TRIDENT brings together researchers and practitioners working where cybersecurity, <span className="nb">cyber-physical</span> systems, artificial intelligence and <span className="nb">IT-IoT-OT</span> convergence meet.</p>
             <p data-reveal>Hosted by PES University&apos;s Center for Information Security, Forensics and Cyber Resilience (C-ISFCR) and its Center for Internet of Things (C-IoT), the conference also covers digital forensics, resilient digital infrastructure and the sustainability of these technologies.</p>
             <Link className="btn btn--solid about-btn" href="/call-for-papers" data-reveal>Read the call for papers <Arrow /></Link>
           </div>
