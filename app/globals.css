@@ -1003,3 +1003,12 @@ img.brand-logo{display:block;width:auto}
 .vt-letter[data-round]{margin-left:-.028em}
 .vt-word{margin-left:-.06em}
 @media (max-width:640px){.fc-photo{width:70%;height:52%}}
+
+/* committee: tag pill (USA, IEEE) in the top-right corner, inset by the card's own padding */
+.person{position:relative;--pad:clamp(20px,2vw,26px)}
+.person-tag{position:absolute;top:var(--pad);right:var(--pad);padding:5px 11px;border-radius:999px;background:#FFE8D1;color:var(--navy);font-size:11.5px;font-weight:700;letter-spacing:.06em;line-height:1.2}
+@media (max-width:640px){
+  .person{--pad:16px}
+  .person-tag{right:18px}
+  .person.has-tag .person-text{padding-right:56px}
+}
