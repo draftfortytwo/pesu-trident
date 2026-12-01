@@ -11,6 +11,7 @@ export default defineBlock({
     cards: f.list(f.group({
       code: f.text({ label: 'Code', help: 'Short name, e.g. "C-ISFCR". Shown large when there is no logo', max: 16 }),
       logo: f.image({ label: 'Logo', help: 'Optional. Replaces the code at the top of the card', maxWidth: 480 }).optional(),
+      photo: f.image({ label: 'Corner photo', help: 'Optional. Sits in the top-right corner and fades towards the middle of the card', maxWidth: 1400 }).optional(),
       title: f.text({ label: 'Title', help: 'Full name, e.g. "Center for Internet of Things"' }),
       text: f.longText({ label: 'Description', max: 320 }),
       link: f.url({ label: 'Link', help: 'Optional, e.g. the centre’s website', allowEmpty: true }).optional(),

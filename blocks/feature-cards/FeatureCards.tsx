@@ -19,7 +19,8 @@ export default function FeatureCards({ id, props }: BlockComponentProps<z.infer<
         )}
         <div className={`fc-grid fc-grid--${Math.min(props.cards.length, 4)}`} data-stagger>
           {props.cards.map(c => (
-            <article key={c.code} className="fc-card">
+            <article key={c.code} className={`fc-card${c.photo ? ' has-photo' : ''}`}>
+              {c.photo && <img className="fc-photo" src={c.photo.src} alt={c.photo.alt} width={c.photo.width} height={c.photo.height} loading="lazy" />}
               {c.logo
                 ? <img className="fc-logo" src={c.logo.src} alt={c.logo.alt} width={c.logo.width} height={c.logo.height} loading="lazy" />
                 : <p className="fc-code">{c.code}</p>}

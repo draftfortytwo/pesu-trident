@@ -720,6 +720,36 @@
                   "title": "Logo",
                   "description": "Optional. Replaces the code at the top of the card"
                 },
+                "photo": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "alt": {
+                      "type": "string"
+                    },
+                    "width": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "height": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "alt"
+                  ],
+                  "x-kind": "image",
+                  "x-max-width": 1400,
+                  "title": "Corner photo",
+                  "description": "Optional. Sits in the top-right corner and fades towards the middle of the card"
+                },
                 "title": {
                   "type": "string",
                   "minLength": 1,
@@ -1843,6 +1873,36 @@
                             "x-max-width": 480,
                             "title": "Logo",
                             "description": "Optional. Replaces the code at the top of the card"
+                          },
+                          "photo": {
+                            "type": "object",
+                            "properties": {
+                              "src": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "alt": {
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "height": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "src",
+                              "alt"
+                            ],
+                            "x-kind": "image",
+                            "x-max-width": 1400,
+                            "title": "Corner photo",
+                            "description": "Optional. Sits in the top-right corner and fades towards the middle of the card"
                           },
                           "title": {
                             "type": "string",

@@ -37,7 +37,7 @@ export default function ValuesPanels({ values }: { values: Value[] }) {
             onMouseEnter={() => { paused.current = true; setActive(i); }}
             onFocus={() => setActive(i)} onClick={() => setActive(i)}
           >
-            <span className="vt-letter" aria-hidden="true">{v.word.charAt(0)}</span>
+            <span className="vt-letter" data-round={/[CGOQS]/i.test(v.word.charAt(0)) || undefined} aria-hidden="true">{v.word.charAt(0)}</span>
             <span className="vt-word" aria-label={v.word}>
               {[...v.word].map((ch, k) => (
                 <span key={k} className="vt-ch" aria-hidden="true" style={{ '--k': k } as React.CSSProperties}>{ch}</span>

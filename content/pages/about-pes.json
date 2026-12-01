@@ -115,6 +115,12 @@
               "alt": "PESU ISFCR logo",
               "width": 328,
               "height": 480
+            },
+            "photo": {
+              "src": "/img/uploads/c-isfcr-lab.webp",
+              "alt": "Researchers at workstations in the C-ISFCR lab",
+              "width": 1200,
+              "height": 545
             }
           },
           {
@@ -126,6 +132,12 @@
               "alt": "PESU IoT logo",
               "width": 480,
               "height": 437
+            },
+            "photo": {
+              "src": "/img/uploads/c-iot-lab.webp",
+              "alt": "Students working with drones and robots in the C-IoT lab",
+              "width": 1200,
+              "height": 559
             },
             "link": "https://iot.pes.edu",
             "linkLabel": "Visit C-IoT"
