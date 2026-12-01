@@ -877,7 +877,7 @@ img.brand-logo{display:block;width:auto}
 
 .vv{display:grid;gap:clamp(40px,5vw,64px)}
 .vv-quote{margin:clamp(24px,3vw,36px) 0 0;padding:0;position:relative}
-.vv-quote::before{content:"\201C";position:absolute;left:-.08em;top:-.42em;font-size:clamp(120px,12vw,180px);font-weight:700;line-height:1;color:#FFE8D1;z-index:0}
+.vv-quote::before{display:none;content:"\201C";position:absolute;left:-.08em;top:-.42em;font-size:clamp(120px,12vw,180px);font-weight:700;line-height:1;color:#FFE8D1;z-index:0}
 .vv-quote p{position:relative;margin:0;font-size:clamp(28px,3.1vw,44px);font-weight:300;line-height:1.22;letter-spacing:-.01em;color:var(--navy)}
 .vv-values-title{margin:6px 0 18px;font-size:15px;font-weight:500;color:var(--ink-soft)}
 .vv-list{list-style:none;margin:0;padding:0}
@@ -930,7 +930,7 @@ img.brand-logo{display:block;width:auto}
 .nl-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nl-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .nl-item{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:clamp(24px,2.6vw,34px)}
-.nl-num{display:block;font-size:clamp(34px,3.2vw,46px);font-weight:700;line-height:1;letter-spacing:-.02em;color:#FFC48A;margin-bottom:18px;font-variant-numeric:tabular-nums}
+.nl-num{display:block;font-size:clamp(34px,3.2vw,46px);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--orange);margin-bottom:18px;font-variant-numeric:tabular-nums}
 .nl-item h3{margin:0 0 8px;font-size:clamp(18px,1.5vw,21px);font-weight:700;color:var(--navy)}
 .nl-item p{margin:0;font-size:clamp(16px,1.25vw,18px);line-height:1.55;color:#2E3D5C}
 @media (max-width:960px){.nl-grid--3{grid-template-columns:minmax(0,1fr)}}
