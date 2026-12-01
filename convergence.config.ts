@@ -8,6 +8,10 @@ import pageHero from './blocks/page-hero/schema';
 import peopleGrid from './blocks/people-grid/schema';
 import trackChairs from './blocks/track-chairs/schema';
 import cta from './blocks/cta/schema';
+import statStrip from './blocks/stat-strip/schema';
+import visionValues from './blocks/vision-values/schema';
+import featureCards from './blocks/feature-cards/schema';
+import mediaSplit from './blocks/media-split/schema';
 
 const globals = {
   tracks: defineGlobal({
@@ -27,10 +31,10 @@ const globals = {
 
 const site = defineSite({
   name: 'pesu-trident',
-  blocks: [pageHero, peopleGrid, trackChairs, cta],
+  blocks: [pageHero, peopleGrid, trackChairs, statStrip, visionValues, featureCards, mediaSplit, cta],
   globals,
   uploadsDir: 'public/img/uploads',
-  fixedPages: ['committee'],
+  fixedPages: ['committee', 'about-pes'],
   // pages with their own routes in app/(site): the editor can't create pages at these addresses
   reservedSlugs: ['call-for-papers', 'schedule', 'submission', 'tracks'],
 });

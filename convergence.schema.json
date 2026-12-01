@@ -9,7 +9,8 @@
     "path": "/preview/{page}/{block}"
   },
   "fixedPages": [
-    "committee"
+    "committee",
+    "about-pes"
   ],
   "reservedSlugs": [
     "call-for-papers",
@@ -238,6 +239,420 @@
         "required": [
           "eyebrow",
           "statement",
+          "background"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "stat-strip": {
+      "label": "Stat strip",
+      "description": "A row of two to four big figures with short labels, e.g. \"1973 / Founded\" or \"25,000+ / Students\". For key facts at a glance.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "background": {
+            "type": "string",
+            "enum": [
+              "white",
+              "ivory"
+            ],
+            "x-kind": "select",
+            "title": "Background",
+            "description": "Alternate white and ivory between neighbouring bands"
+          },
+          "items": {
+            "minItems": 2,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12,
+                  "x-kind": "text",
+                  "title": "Figure",
+                  "description": "Short: a number or a word, e.g. \"25,000+\""
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60,
+                  "x-kind": "text",
+                  "title": "Label",
+                  "description": "What the figure means, e.g. \"Students\""
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "value",
+            "title": "Figures"
+          }
+        },
+        "required": [
+          "background",
+          "items"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "vision-values": {
+      "label": "Vision and values",
+      "description": "A vision or mission statement shown as a large quote, beside a short list of values. Each value is shown with its first letter set large.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "x-kind": "text",
+            "title": "Heading",
+            "description": "Small label at the top of the band, e.g. \"Vision and values\""
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "white",
+              "ivory"
+            ],
+            "x-kind": "select",
+            "title": "Background",
+            "description": "Alternate white and ivory between neighbouring bands"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280,
+            "x-kind": "longText",
+            "title": "Vision statement"
+          },
+          "valuesTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "x-kind": "text",
+            "title": "Values title",
+            "description": "e.g. \"Our values\""
+          },
+          "values": {
+            "minItems": 1,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "word": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24,
+                  "x-kind": "text",
+                  "title": "Value",
+                  "description": "One word works best, e.g. \"Perseverance\""
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "x-kind": "longText",
+                  "title": "Description"
+                }
+              },
+              "required": [
+                "word"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "word",
+            "title": "Values"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "x-kind": "richText",
+            "format": "markdown-inline",
+            "title": "Note under the values",
+            "description": "Optional short line, e.g. what the initials spell"
+          }
+        },
+        "required": [
+          "heading",
+          "background",
+          "quote",
+          "values"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "feature-cards": {
+      "label": "Feature cards",
+      "description": "A band of two to four cards, each with a short code or label, a title, a paragraph and an optional link. For organisations, centres, programmes or highlights.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "x-kind": "text",
+            "title": "Heading",
+            "description": "Small label at the top of the band"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "x-kind": "richText",
+            "format": "markdown-inline",
+            "title": "Statement",
+            "description": "Optional larger line under the heading. Wrap key words in **bold**."
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "white",
+              "ivory"
+            ],
+            "x-kind": "select",
+            "title": "Background",
+            "description": "Alternate white and ivory between neighbouring bands"
+          },
+          "cards": {
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "x-kind": "text",
+                  "title": "Code",
+                  "description": "Short name shown large, e.g. \"C-ISFCR\""
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "x-kind": "text",
+                  "title": "Title",
+                  "description": "Full name, e.g. \"Center for Internet of Things\""
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320,
+                  "x-kind": "longText",
+                  "title": "Description"
+                },
+                "link": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": ""
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)"
+                    }
+                  ],
+                  "x-kind": "url",
+                  "title": "Link",
+                  "description": "Optional, e.g. the centre’s website"
+                },
+                "linkLabel": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "x-kind": "text",
+                  "title": "Link text",
+                  "description": "e.g. \"Visit the centre\""
+                }
+              },
+              "required": [
+                "code",
+                "title",
+                "text"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "code",
+            "title": "Cards"
+          }
+        },
+        "required": [
+          "background",
+          "cards"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "media-split": {
+      "label": "Text and image",
+      "description": "Text on one side and a large image on the other, with optional label/value details (address, phone) and up to two buttons. For a campus, venue or feature.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "x-kind": "text",
+            "title": "Heading",
+            "description": "Small label at the top, e.g. \"The campus\""
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "x-kind": "richText",
+            "format": "markdown-inline",
+            "title": "Statement",
+            "description": "Large line. Wrap key words in **bold**."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "x-kind": "longText",
+            "title": "Paragraph"
+          },
+          "details": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 30,
+                  "x-kind": "text",
+                  "title": "Label",
+                  "description": "e.g. \"Address\""
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "x-kind": "text",
+                  "title": "Value"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "label",
+            "title": "Details"
+          },
+          "buttons": {
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32,
+                  "x-kind": "text",
+                  "title": "Button text"
+                },
+                "href": {
+                  "type": "string",
+                  "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                  "x-kind": "url",
+                  "title": "Link"
+                }
+              },
+              "required": [
+                "label",
+                "href"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "label",
+            "title": "Buttons"
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "minLength": 1
+              },
+              "alt": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "src",
+              "alt"
+            ],
+            "x-kind": "image",
+            "x-aspect": "4:3",
+            "x-max-width": 1600,
+            "title": "Image",
+            "description": "Landscape works best"
+          },
+          "imageSide": {
+            "type": "string",
+            "enum": [
+              "right",
+              "left"
+            ],
+            "x-kind": "select",
+            "title": "Image side"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "white",
+              "ivory"
+            ],
+            "x-kind": "select",
+            "title": "Background",
+            "description": "Alternate white and ivory between neighbouring bands"
+          }
+        },
+        "required": [
+          "heading",
+          "statement",
+          "image",
+          "imageSide",
           "background"
         ],
         "x-kind": "group"
@@ -622,6 +1037,472 @@
               ],
               "title": "Track chairs",
               "description": "Each track with its chair and co-chair, linking to the track page. Names come from the Tracks content, so edit them there."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "stat-strip"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "enum": [
+                        "white",
+                        "ivory"
+                      ],
+                      "x-kind": "select",
+                      "title": "Background",
+                      "description": "Alternate white and ivory between neighbouring bands"
+                    },
+                    "items": {
+                      "minItems": 2,
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 12,
+                            "x-kind": "text",
+                            "title": "Figure",
+                            "description": "Short: a number or a word, e.g. \"25,000+\""
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 60,
+                            "x-kind": "text",
+                            "title": "Label",
+                            "description": "What the figure means, e.g. \"Students\""
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "label"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "value",
+                      "title": "Figures"
+                    }
+                  },
+                  "required": [
+                    "background",
+                    "items"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Stat strip",
+              "description": "A row of two to four big figures with short labels, e.g. \"1973 / Founded\" or \"25,000+ / Students\". For key facts at a glance."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "vision-values"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "x-kind": "text",
+                      "title": "Heading",
+                      "description": "Small label at the top of the band, e.g. \"Vision and values\""
+                    },
+                    "background": {
+                      "type": "string",
+                      "enum": [
+                        "white",
+                        "ivory"
+                      ],
+                      "x-kind": "select",
+                      "title": "Background",
+                      "description": "Alternate white and ivory between neighbouring bands"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 280,
+                      "x-kind": "longText",
+                      "title": "Vision statement"
+                    },
+                    "valuesTitle": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "x-kind": "text",
+                      "title": "Values title",
+                      "description": "e.g. \"Our values\""
+                    },
+                    "values": {
+                      "minItems": 1,
+                      "maxItems": 6,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "word": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 24,
+                            "x-kind": "text",
+                            "title": "Value",
+                            "description": "One word works best, e.g. \"Perseverance\""
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160,
+                            "x-kind": "longText",
+                            "title": "Description"
+                          }
+                        },
+                        "required": [
+                          "word"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "word",
+                      "title": "Values"
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1,
+                      "x-kind": "richText",
+                      "format": "markdown-inline",
+                      "title": "Note under the values",
+                      "description": "Optional short line, e.g. what the initials spell"
+                    }
+                  },
+                  "required": [
+                    "heading",
+                    "background",
+                    "quote",
+                    "values"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Vision and values",
+              "description": "A vision or mission statement shown as a large quote, beside a short list of values. Each value is shown with its first letter set large."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "feature-cards"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "x-kind": "text",
+                      "title": "Heading",
+                      "description": "Small label at the top of the band"
+                    },
+                    "statement": {
+                      "type": "string",
+                      "minLength": 1,
+                      "x-kind": "richText",
+                      "format": "markdown-inline",
+                      "title": "Statement",
+                      "description": "Optional larger line under the heading. Wrap key words in **bold**."
+                    },
+                    "background": {
+                      "type": "string",
+                      "enum": [
+                        "white",
+                        "ivory"
+                      ],
+                      "x-kind": "select",
+                      "title": "Background",
+                      "description": "Alternate white and ivory between neighbouring bands"
+                    },
+                    "cards": {
+                      "minItems": 1,
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16,
+                            "x-kind": "text",
+                            "title": "Code",
+                            "description": "Short name shown large, e.g. \"C-ISFCR\""
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "x-kind": "text",
+                            "title": "Title",
+                            "description": "Full name, e.g. \"Center for Internet of Things\""
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 320,
+                            "x-kind": "longText",
+                            "title": "Description"
+                          },
+                          "link": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": ""
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)"
+                              }
+                            ],
+                            "x-kind": "url",
+                            "title": "Link",
+                            "description": "Optional, e.g. the centre’s website"
+                          },
+                          "linkLabel": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40,
+                            "x-kind": "text",
+                            "title": "Link text",
+                            "description": "e.g. \"Visit the centre\""
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "title",
+                          "text"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "code",
+                      "title": "Cards"
+                    }
+                  },
+                  "required": [
+                    "background",
+                    "cards"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Feature cards",
+              "description": "A band of two to four cards, each with a short code or label, a title, a paragraph and an optional link. For organisations, centres, programmes or highlights."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "media-split"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "x-kind": "text",
+                      "title": "Heading",
+                      "description": "Small label at the top, e.g. \"The campus\""
+                    },
+                    "statement": {
+                      "type": "string",
+                      "minLength": 1,
+                      "x-kind": "richText",
+                      "format": "markdown-inline",
+                      "title": "Statement",
+                      "description": "Large line. Wrap key words in **bold**."
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500,
+                      "x-kind": "longText",
+                      "title": "Paragraph"
+                    },
+                    "details": {
+                      "maxItems": 5,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 30,
+                            "x-kind": "text",
+                            "title": "Label",
+                            "description": "e.g. \"Address\""
+                          },
+                          "value": {
+                            "type": "string",
+                            "minLength": 1,
+                            "x-kind": "text",
+                            "title": "Value"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "value"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "label",
+                      "title": "Details"
+                    },
+                    "buttons": {
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 32,
+                            "x-kind": "text",
+                            "title": "Button text"
+                          },
+                          "href": {
+                            "type": "string",
+                            "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                            "x-kind": "url",
+                            "title": "Link"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "href"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "label",
+                      "title": "Buttons"
+                    },
+                    "image": {
+                      "type": "object",
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "alt": {
+                          "type": "string"
+                        },
+                        "width": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "src",
+                        "alt"
+                      ],
+                      "x-kind": "image",
+                      "x-aspect": "4:3",
+                      "x-max-width": 1600,
+                      "title": "Image",
+                      "description": "Landscape works best"
+                    },
+                    "imageSide": {
+                      "type": "string",
+                      "enum": [
+                        "right",
+                        "left"
+                      ],
+                      "x-kind": "select",
+                      "title": "Image side"
+                    },
+                    "background": {
+                      "type": "string",
+                      "enum": [
+                        "white",
+                        "ivory"
+                      ],
+                      "x-kind": "select",
+                      "title": "Background",
+                      "description": "Alternate white and ivory between neighbouring bands"
+                    }
+                  },
+                  "required": [
+                    "heading",
+                    "statement",
+                    "image",
+                    "imageSide",
+                    "background"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Text and image",
+              "description": "Text on one side and a large image on the other, with optional label/value details (address, phone) and up to two buttons. For a campus, venue or feature."
             },
             {
               "type": "object",

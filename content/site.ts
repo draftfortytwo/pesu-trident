@@ -40,7 +40,6 @@ export const nav: NavItem[] = [
 
 /** Pages not built yet: they render a "coming soon" page in the site's style. */
 export const comingSoon: Record<string, { title: string; intro: string }> = {
-  'about-pes': { title: 'About PES', intro: 'PES University, its research centres C-ISFCR and C-IoT, the campus and how to reach it.' },
   registration: { title: 'Registration', intro: 'Fees by category, what registration includes, how to pay and the early-bird deadline.' },
   'key-speakers': { title: 'Key Speakers', intro: 'Keynote speakers from academia, industry and government, with their talks.' },
   contact: { title: 'Contact Us', intro: 'The people to contact, email and phone, and how to find us.' },
