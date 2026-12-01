@@ -313,8 +313,8 @@
       }
     },
     "vision-values": {
-      "label": "Vision and values",
-      "description": "A vision or mission statement shown as a large quote, beside a short list of values. Each value is shown with its first letter set large.",
+      "label": "Vision",
+      "description": "A vision statement shown as a large quote, with an optional paragraph and portrait. (Older pages may also list values here; for values use the Values block.) Each value is shown as its initial, set large and bold, with the word below; the highlight moves from one to the next every few seconds.",
       "uses": [],
       "reusable": true,
       "props": {
@@ -415,8 +415,8 @@
             "minLength": 1,
             "maxLength": 60,
             "x-kind": "text",
-            "title": "Values title",
-            "description": "e.g. \"Our values\""
+            "title": "Values label",
+            "description": "Small label above the values, e.g. \"Values\""
           },
           "values": {
             "minItems": 1,
@@ -462,7 +462,74 @@
         "required": [
           "heading",
           "background",
-          "quote",
+          "quote"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "values": {
+      "label": "Values",
+      "description": "A band of two to four values shown as their initials, set large and bold, with each word below. The highlight moves from one to the next every 5 seconds, e.g. P E S for Perseverance, Excellence, Service.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "x-kind": "text",
+            "title": "Label",
+            "description": "Small label at the top of the band, e.g. \"Values\""
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "white",
+              "ivory"
+            ],
+            "x-kind": "select",
+            "title": "Background",
+            "description": "Alternate white and ivory between neighbouring bands"
+          },
+          "values": {
+            "minItems": 2,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "word": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24,
+                  "x-kind": "text",
+                  "title": "Value",
+                  "description": "One word works best, e.g. \"Perseverance\""
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "x-kind": "longText",
+                  "title": "Description"
+                }
+              },
+              "required": [
+                "word"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "word",
+            "title": "Values"
+          }
+        },
+        "required": [
+          "heading",
+          "background",
           "values"
         ],
         "x-kind": "group"
@@ -1403,8 +1470,8 @@
                       "minLength": 1,
                       "maxLength": 60,
                       "x-kind": "text",
-                      "title": "Values title",
-                      "description": "e.g. \"Our values\""
+                      "title": "Values label",
+                      "description": "Small label above the values, e.g. \"Values\""
                     },
                     "values": {
                       "minItems": 1,
@@ -1450,7 +1517,87 @@
                   "required": [
                     "heading",
                     "background",
-                    "quote",
+                    "quote"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Vision",
+              "description": "A vision statement shown as a large quote, with an optional paragraph and portrait. (Older pages may also list values here; for values use the Values block.) Each value is shown as its initial, set large and bold, with the word below; the highlight moves from one to the next every few seconds."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "values"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "x-kind": "text",
+                      "title": "Label",
+                      "description": "Small label at the top of the band, e.g. \"Values\""
+                    },
+                    "background": {
+                      "type": "string",
+                      "enum": [
+                        "white",
+                        "ivory"
+                      ],
+                      "x-kind": "select",
+                      "title": "Background",
+                      "description": "Alternate white and ivory between neighbouring bands"
+                    },
+                    "values": {
+                      "minItems": 2,
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "word": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 24,
+                            "x-kind": "text",
+                            "title": "Value",
+                            "description": "One word works best, e.g. \"Perseverance\""
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160,
+                            "x-kind": "longText",
+                            "title": "Description"
+                          }
+                        },
+                        "required": [
+                          "word"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "word",
+                      "title": "Values"
+                    }
+                  },
+                  "required": [
+                    "heading",
+                    "background",
                     "values"
                   ],
                   "x-kind": "group"
@@ -1461,8 +1608,8 @@
                 "type",
                 "props"
               ],
-              "title": "Vision and values",
-              "description": "A vision or mission statement shown as a large quote, beside a short list of values. Each value is shown with its first letter set large."
+              "title": "Values",
+              "description": "A band of two to four values shown as their initials, set large and bold, with each word below. The highlight moves from one to the next every 5 seconds, e.g. P E S for Perseverance, Excellence, Service."
             },
             {
               "type": "object",

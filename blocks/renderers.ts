@@ -9,6 +9,7 @@ import VisionValues from './vision-values/VisionValues';
 import FeatureCards from './feature-cards/FeatureCards';
 import MediaSplit from './media-split/MediaSplit';
 import NumberedList from './numbered-list/NumberedList';
+import Values from './values/Values';
 
 /** Block type → the component that draws it. Every block in convergence.config.ts needs one. */
 export default defineRenderers(site, {
@@ -20,5 +21,6 @@ export default defineRenderers(site, {
   'feature-cards': FeatureCards,
   'media-split': MediaSplit,
   'numbered-list': NumberedList,
+  values: Values,
   cta: CtaBlock,
 });

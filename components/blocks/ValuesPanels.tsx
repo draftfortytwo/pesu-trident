@@ -5,12 +5,13 @@ import { useEffect, useRef, useState } from 'react';
 type Value = { word: string; text?: string };
 
 /**
- * Values as tall panels showing only their initials (P · E · S). The open panel widens,
- * turns navy and writes out the rest of its word. Cycles gently until someone interacts.
+ * Values as their initials, set large and bold (P E S), each with its word below.
+ * Every 5 seconds the highlight moves on: that initial turns orange and its word
+ * writes itself in while the previous one fades back. Hover or tap to bring one forward.
  */
 export default function ValuesPanels({ values }: { values: Value[] }) {
   const [active, setActive] = useState(0);
-  const touched = useRef(false);
+  const paused = useRef(false);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,37 +19,31 @@ export default function ValuesPanels({ values }: { values: Value[] }) {
     let timer: ReturnType<typeof setInterval> | null = null;
     const io = new IntersectionObserver(([e]) => {
       if (timer) { clearInterval(timer); timer = null; }
-      if (e.isIntersecting && !touched.current) {
-        timer = setInterval(() => { if (!touched.current) setActive(a => (a + 1) % values.length); }, 3600);
-      }
-    }, { threshold: 0.4 });
+      if (e.isIntersecting) timer = setInterval(() => { if (!paused.current) setActive(a => (a + 1) % values.length); }, 5000);
+    }, { threshold: 0.3 });
     if (root.current) io.observe(root.current);
     return () => { io.disconnect(); if (timer) clearInterval(timer); };
   }, [values.length]);
 
-  const open = (i: number) => { touched.current = true; setActive(i); };
-
   return (
-    <div className="vp" ref={root} role="tablist" aria-label="Values">
+    <div className="vt" ref={root} role="tablist" aria-label="Values"
+      onMouseLeave={() => { paused.current = false; }}>
       {values.map((v, i) => {
         const on = active === i;
-        const rest = v.word.slice(1);
         return (
           <button
             key={v.word} type="button" role="tab" aria-selected={on}
-            className={`vp-panel${on ? ' is-on' : ''}`}
-            onMouseEnter={() => open(i)} onFocus={() => open(i)} onClick={() => open(i)}
+            className={`vt-item${on ? ' is-on' : ''}`}
+            onMouseEnter={() => { paused.current = true; setActive(i); }}
+            onFocus={() => setActive(i)} onClick={() => setActive(i)}
           >
-            <span className="vp-initial" aria-hidden="true">{v.word.charAt(0)}</span>
-            <span className="vp-body">
-              <span className="vp-word" aria-label={v.word}>
-                <span className="vp-first" aria-hidden="true">{v.word.charAt(0)}</span>
-                {[...rest].map((ch, k) => (
-                  <span key={k} className="vp-ch" aria-hidden="true" style={{ '--k': k } as React.CSSProperties}>{ch}</span>
-                ))}
-              </span>
-              {v.text && <span className="vp-text">{v.text}</span>}
+            <span className="vt-letter" aria-hidden="true">{v.word.charAt(0)}</span>
+            <span className="vt-word" aria-label={v.word}>
+              {[...v.word].map((ch, k) => (
+                <span key={k} className="vt-ch" aria-hidden="true" style={{ '--k': k } as React.CSSProperties}>{ch}</span>
+              ))}
             </span>
+            {v.text && <span className="vt-text">{v.text}</span>}
           </button>
         );
       })}

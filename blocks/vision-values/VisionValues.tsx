@@ -27,11 +27,13 @@ export default function VisionValues({ id, props }: BlockComponentProps<z.infer<
             </figure>
           )}
         </div>
-        <div className="vv-values">
-          {props.valuesTitle && <h3 className="vv-values-title" data-reveal>{props.valuesTitle}</h3>}
-          <div data-reveal><ValuesPanels values={props.values} /></div>
-          {props.note && <p className="vv-note" data-reveal><RichText text={props.note} /></p>}
-        </div>
+        {props.values && props.values.length > 0 && (
+          <div className="vv-values">
+            {props.valuesTitle && <h3 className="eyebrow vv-values-label" data-reveal>{props.valuesTitle}</h3>}
+            <div data-reveal><ValuesPanels values={props.values} /></div>
+            {props.note && <p className="vv-note" data-reveal><RichText text={props.note} /></p>}
+          </div>
+        )}
       </div>
     </section>
   );

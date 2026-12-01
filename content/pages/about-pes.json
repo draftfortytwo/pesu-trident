@@ -37,7 +37,7 @@
       "id": "vision",
       "type": "vision-values",
       "props": {
-        "heading": "Vision and values",
+        "heading": "Vision",
         "background": "white",
         "quote": "To create professionally superior and ethically strong global workforce.",
         "visionText": "PES University aims to be a globally recognized institution of higher learning. The vision emphasizes the development of professionals equipped with the skills and knowledge to meet the challenges of the evolving global landscape.",
@@ -50,8 +50,15 @@
           },
           "name": "Late Dr. M. R. Doreswamy",
           "caption": "Founder Chairman, People’s Education Society (PES Group)"
-        },
-        "valuesTitle": "Our values",
+        }
+      }
+    },
+    {
+      "id": "values",
+      "type": "values",
+      "props": {
+        "heading": "Values",
+        "background": "ivory",
         "values": [
           {
             "word": "Perseverance"
@@ -70,7 +77,7 @@
       "type": "numbered-list",
       "props": {
         "heading": "Mission",
-        "background": "ivory",
+        "background": "white",
         "items": [
           {
             "text": "Provide students with a strong foundation in both theoretical and practical aspects of their chosen fields."
@@ -89,7 +96,7 @@
       "type": "feature-cards",
       "props": {
         "statement": "Two research centres, **one conference.**",
-        "background": "white",
+        "background": "ivory",
         "cards": [
           {
             "code": "C-ISFCR",
@@ -152,7 +159,7 @@
           "height": 560
         },
         "imageSide": "right",
-        "background": "ivory"
+        "background": "white"
       }
     },
     {

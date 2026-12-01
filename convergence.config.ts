@@ -13,6 +13,7 @@ import visionValues from './blocks/vision-values/schema';
 import featureCards from './blocks/feature-cards/schema';
 import mediaSplit from './blocks/media-split/schema';
 import numberedList from './blocks/numbered-list/schema';
+import values from './blocks/values/schema';
 
 const globals = {
   tracks: defineGlobal({
@@ -32,7 +33,7 @@ const globals = {
 
 const site = defineSite({
   name: 'pesu-trident',
-  blocks: [pageHero, peopleGrid, trackChairs, statStrip, visionValues, numberedList, featureCards, mediaSplit, cta],
+  blocks: [pageHero, peopleGrid, trackChairs, statStrip, visionValues, values, numberedList, featureCards, mediaSplit, cta],
   globals,
   uploadsDir: 'public/img/uploads',
   fixedPages: ['committee', 'about-pes'],
