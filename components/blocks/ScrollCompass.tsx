@@ -10,9 +10,9 @@ export default function ScrollCompass() {
   useGSAP(() => {
     const el = root.current!;
     gsap.matchMedia().add(MOTION_OK, () => {
-      gsap.fromTo(el.querySelector('img'), { rotation: -60 }, {
-        rotation: 120, ease: 'none',
-        scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+      gsap.fromTo(el.querySelector('img'), { rotation: -20 }, {
+        rotation: 25, ease: 'none',
+        scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1.5 },
       });
     });
   }, { scope: root });
