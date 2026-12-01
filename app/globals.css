@@ -1024,3 +1024,14 @@ img.brand-logo{display:block;width:auto}
 
 /* labelled Add to calendar buttons are secondary buttons too */
 .atc:not(.atc--compact) .atc-btn:hover,.atc:not(.atc--compact) .atc-btn[aria-expanded="true"]{background:#FFE8D1}
+
+/* smaller primary button, for buttons inside cards and rows */
+.btn--sm{min-height:44px;padding:0 20px;font-size:14.5px}
+.tool-btn{margin-top:auto;align-self:flex-start}
+
+/* FAQ plus: fills navy with a white plus on hover, like the arrow boxes on the Committee track rows */
+.faq-icon{width:40px;height:40px;transition:background .35s var(--ease),border-color .35s var(--ease)}
+.faq-icon::before,.faq-icon::after{width:13px;transition:background .35s var(--ease),transform .4s var(--ease)}
+.faq summary:hover .faq-icon,.faq summary:focus-visible .faq-icon{background:var(--navy);border-color:var(--navy)}
+.faq summary:hover .faq-icon::before,.faq summary:hover .faq-icon::after,
+.faq summary:focus-visible .faq-icon::before,.faq summary:focus-visible .faq-icon::after{background:#fff}

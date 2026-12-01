@@ -102,7 +102,7 @@ export default function CallForPapers() {
                     <div><dt>Chair</dt><dd>{t.chair}</dd></div>
                     <div><dt>Co-Chair</dt><dd>{t.coChair}</dd></div>
                   </dl>
-                  <Link className="text-link" href={`/tracks/${t.id}`}>Track page <Arrow /></Link>
+                  <Link className="btn btn--solid btn--sm" href={`/tracks/${t.id}`}>Track page <Arrow /></Link>
                 </div>
                 <ol className="topic-list" data-stagger>
                   {t.topics.map((topic, i) => (<li key={topic}><span>{String(i + 1).padStart(2, '0')}</span>{topic}</li>))}

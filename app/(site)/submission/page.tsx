@@ -41,7 +41,7 @@ export default function Submission() {
               <h1 className="statement" data-reveal>Submit your paper, <strong>step by step.</strong></h1>
               <p className="sec-intro" data-reveal>{submission.intro}</p>
               <div className="cfp-actions" data-reveal>
-                <a className="btn btn--ghost" href="#checklist-title">Start with the checklist</a>
+                <a className="btn btn--solid" href="#checklist-title">Start with the checklist <Arrow /></a>
                 <Link className="btn btn--ghost" href="/call-for-papers">Call for papers</Link>
               </div>
             </div>
@@ -91,14 +91,14 @@ export default function Submission() {
               <p className="tool-when">Before you submit</p>
               <h3>IEEE conference template</h3>
               <p>LaTeX is preferred. The current IEEE Word template is also accepted.</p>
-              <a className="tool-link" href={links.ieeeTemplates} target="_blank" rel="noopener noreferrer">Get the templates <Arrow /></a>
+              <a className="btn btn--solid btn--sm tool-btn" href={links.ieeeTemplates} target="_blank" rel="noopener noreferrer">Get the templates <Arrow /></a>
             </article>
             <article className="tool-card">
               <p className="tool-when">1 December to 15 February</p>
               <h3>Microsoft CMT</h3>
               <p>Where papers are submitted and reviewed. List every author here, in the final order.</p>
               {links.cmt
-                ? <a className="tool-link" href={links.cmt} target="_blank" rel="noopener noreferrer">Open the CMT portal <Arrow /></a>
+                ? <a className="btn btn--solid btn--sm tool-btn" href={links.cmt} target="_blank" rel="noopener noreferrer">Open the CMT portal <Arrow /></a>
                 : <span className="tool-pending">Link coming soon</span>}
             </article>
             <article className="tool-card">
@@ -109,14 +109,14 @@ export default function Submission() {
                 <span>Conference ID</span>
                 {links.pdfExpressId ? <CopyId value={links.pdfExpressId} /> : <b>To be announced</b>}
               </div>
-              <a className="tool-link" href={links.pdfExpress} target="_blank" rel="noopener noreferrer">Open PDF eXpress <Arrow /></a>
+              <a className="btn btn--solid btn--sm tool-btn" href={links.pdfExpress} target="_blank" rel="noopener noreferrer">Open PDF eXpress <Arrow /></a>
             </article>
             <article className="tool-card">
               <p className="tool-when">After acceptance</p>
               <h3>IEEE copyright form</h3>
               <p>The IEEE electronic copyright form, completed by the authors of each accepted paper.</p>
               {links.copyrightForm
-                ? <a className="tool-link" href={links.copyrightForm} target="_blank" rel="noopener noreferrer">Open the form <Arrow /></a>
+                ? <a className="btn btn--solid btn--sm tool-btn" href={links.copyrightForm} target="_blank" rel="noopener noreferrer">Open the form <Arrow /></a>
                 : <span className="tool-pending">Available after acceptance</span>}
             </article>
           </div>
