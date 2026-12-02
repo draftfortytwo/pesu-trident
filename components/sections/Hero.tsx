@@ -1,22 +1,34 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef } from 'react';
-import { conference, hosts, logo } from '@/content/site';
+import { useRef, useState } from 'react';
+import { conference, hosts, logo, milestones } from '@/content/site';
 import { Arrow } from '../Icons';
-import { gsap, useGSAP, MOTION_OK, MOTION_REDUCED } from '@/lib/gsap';
+import { gsap, useGSAP, MOTION_OK, MOTION_REDUCED, daysUntil } from '@/lib/gsap';
+
+const heroDates = milestones.filter(m => m.hero);
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  // index of the next date still to come (worked out on the visitor's device); -1 once all have passed
+  const [next, setNext] = useState<number | null>(null);
 
   useGSAP(() => {
     const el = root.current!;
     const mm = gsap.matchMedia();
+    const nextIdx = heroDates.findIndex(m => daysUntil(m.date) >= 0);
+    setNext(nextIdx);
+    // how far along the line the orange progress runs: up to the next dot
+    const progress = nextIdx === -1 ? 1 : nextIdx / (heroDates.length - 1);
+    const hd = el.querySelector('.hero-dates')!;
+    const hdTrack = hd.querySelector('.hd-track')!, hdFill = hd.querySelector('.hd-fill')!;
+    const hdDots = hd.querySelectorAll('.hd-dot'), hdText = hd.querySelectorAll('.hd-text, .hd-pill'), hdHead = hd.querySelector('.hd-head')!;
     const caps = Array.from(el.querySelectorAll('.cap'));
 
     mm.add(MOTION_REDUCED, () => {
       caps.forEach(c => c.classList.add('lit'));
-      gsap.set(el.querySelectorAll('.hero-in, .hero-title, .building'), { autoAlpha: 1 });
+      gsap.set(el.querySelectorAll('.hero-in, .hero-title, .building, .hero-dates'), { autoAlpha: 1 });
+      gsap.set(hdFill, { scaleX: progress });
     });
 
     mm.add(MOTION_OK, () => {
@@ -34,7 +46,14 @@ export default function Hero() {
         .from(title.querySelector('img'), { scale: 1.04, duration: 1.6, ease: 'power2.out', transformOrigin: '0% 50%' }, .35)
         .to(heroIn[0], { autoAlpha: 1, y: 0, duration: .8 }, 1.05)                                // full name
         .add(() => caps.forEach((c, i) => timers.push(setTimeout(() => c.classList.add('lit'), i * 130))), 1.35)
-        .to(heroIn.slice(1), { autoAlpha: 1, y: 0, duration: .8, stagger: .12 }, 1.3);
+        .to(heroIn.slice(1), { autoAlpha: 1, y: 0, duration: .8, stagger: .12 }, 1.3)
+        // the date line: heading, then the line draws across, the dots land, the dates follow
+        .set(hd, { autoAlpha: 1 }, 1.2)
+        .fromTo(hdHead, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .7 }, 1.2)
+        .fromTo(hdTrack, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, 1.35)
+        .fromTo(hdDots, { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2.2)', stagger: .22 }, 1.45)
+        .fromTo(hdText, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .6, stagger: .11 }, 1.55)
+        .fromTo(hdFill, { scaleX: 0 }, { scaleX: progress, duration: 1, ease: 'power2.inOut' }, 2.2);
 
       // the illustration drifts slightly slower than the page
       gsap.to(el.querySelector('.hero-visual'), { yPercent: -5, ease: 'none',
@@ -89,6 +108,27 @@ export default function Hero() {
         <figure className="hero-visual">
           <div className="building">
             <img src="/img/pes-building.webp" alt="Illustration of the PES University building" width={1243} height={560} decoding="async" fetchPriority="high" />
+          </div>
+          <div className="hero-dates">
+            <div className="hd-head">
+              <span className="hd-title">Important dates</span>
+              <Link className="hd-all" href="/#dates-title">All dates <Arrow /></Link>
+            </div>
+            <ol className="hd-line">
+              <span className="hd-track" aria-hidden="true"><span className="hd-fill" /></span>
+              {heroDates.map((m, i) => {
+                const state = next === null ? '' : next === -1 || i < next ? ' is-past' : i === next ? ' is-next' : '';
+                return (
+                  <li key={m.date} className={`hd-item${state}`}>
+                    <span className="hd-mark"><span className="hd-dot" />{i === next && <span className="hd-pill">Next</span>}</span>
+                    <span className="hd-text">
+                      <time dateTime={m.date}>{m.short}</time>
+                      <span>{m.hero}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </figure>
       </div>

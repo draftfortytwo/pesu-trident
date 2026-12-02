@@ -138,16 +138,17 @@ export const cfp = {
   ],
 };
 
-export type Milestone = { date: string; label: string; title: string; text: string; key?: boolean };
+/** `hero` + `short`: the milestone also appears in the home hero's date line, with that short title and date. */
+export type Milestone = { date: string; label: string; title: string; text: string; key?: boolean; hero?: string; short?: string };
 
 export const milestones: Milestone[] = [
   { date: '2026-12-01', label: '1 December 2026', title: 'Submissions open', text: 'Full-length manuscripts are accepted on Microsoft CMT.' },
-  { date: '2027-02-15', label: '15 February 2027', title: 'Paper submission deadline', text: 'Last date to submit a full-length manuscript.', key: true },
-  { date: '2027-04-15', label: '15 April 2027', title: 'Notification of acceptance', text: 'Authors hear whether their paper has been accepted.' },
+  { date: '2027-02-15', label: '15 February 2027', title: 'Paper submission deadline', text: 'Last date to submit a full-length manuscript.', key: true, hero: 'Paper submission', short: '15 Feb 2027' },
+  { date: '2027-04-15', label: '15 April 2027', title: 'Notification of acceptance', text: 'Authors hear whether their paper has been accepted.', hero: 'Acceptance notification', short: '15 Apr 2027' },
   { date: '2027-05-10', label: '10 May 2027', title: 'Early-bird registration closes', text: 'Register by this date for the early-bird fee.' },
   // registration close date to be confirmed with ISFCR (the old page says 5 June 2026)
-  { date: '2027-06-05', label: '5 June 2027', title: 'Camera-ready and copyright', text: 'Final manuscript checked with IEEE PDF eXpress, plus the IEEE copyright form. Registration also closes.' },
-  { date: '2027-07-05', label: '5-7 July 2027', title: 'The conference', text: 'Three days in person at PES University, Bengaluru.', key: true },
+  { date: '2027-06-05', label: '5 June 2027', title: 'Camera-ready and copyright', text: 'Final manuscript checked with IEEE PDF eXpress, plus the IEEE copyright form. Registration also closes.', hero: 'Camera-ready submission', short: '5 Jun 2027' },
+  { date: '2027-07-05', label: '5-7 July 2027', title: 'The conference', text: 'Three days in person at PES University, Bengaluru.', key: true, hero: 'Conference', short: '5-7 Jul 2027' },
 ];
 
 export const submissionSteps = [
