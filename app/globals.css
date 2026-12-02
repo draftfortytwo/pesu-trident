@@ -1052,3 +1052,8 @@ img.brand-logo{display:block;width:auto}
 .blk-compass img{display:block;width:100%;height:100%;opacity:.06;filter:grayscale(1) contrast(1.4)}
 .has-compass > .wrap{position:relative;z-index:1}
 @media (max-width:760px){.blk-compass{top:clamp(150px,40vw,190px);left:0;width:min(84vw,360px);transform:translate(-40%,-50%)}}
+
+/* footer: labelled email addresses */
+.foot-mail{display:flex;flex-direction:column;gap:2px}
+.foot-mail span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.foot-mail a{overflow-wrap:anywhere}

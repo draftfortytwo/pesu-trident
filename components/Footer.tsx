@@ -38,7 +38,8 @@ export default function Footer() {
           <div className="foot-col">
             <h4>Contact</h4>
             <ul>
-              {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+              {contact.email && <li className="foot-mail"><span>Queries</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+              {contact.chairEmail && <li className="foot-mail"><span>Conference chair</span><a href={`mailto:${contact.chairEmail}`}>{contact.chairEmail}</a></li>}
               {contact.phone && <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>}
               <li><Link href="/contact">Contact Us</Link></li>
             </ul>

@@ -174,7 +174,10 @@ export const links = {
 export const speakers: ({ name: string; role: string; photo: string } | null)[] = [null, null, null, null];
 
 export const contact = {
-  email: null as string | null, // e.g. 'trident@pes.edu'
+  /** For all conference communication. */
+  email: 'trident.support@pes.edu' as string | null,
+  /** The conference chair. */
+  chairEmail: 'trident.chair@pes.edu' as string | null,
   phone: null as string | null,
 };
 
