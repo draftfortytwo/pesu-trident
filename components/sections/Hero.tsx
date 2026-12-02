@@ -116,7 +116,6 @@ export default function Hero() {
           <div className="hero-dates">
             <div className="hd-head">
               <span className="hd-title">Important dates</span>
-              <Link className="hd-all" href="/#dates-title">All dates <Arrow /></Link>
             </div>
             <ol className="hd-line">
               <span className="hd-track" aria-hidden="true"><span className="hd-fill" /></span>

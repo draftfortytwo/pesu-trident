@@ -6,7 +6,6 @@ import PageReveal from '@/components/PageReveal';
 import HeroLattice from '@/components/blocks/HeroLattice';
 import ScheduleBoard from '@/components/schedule/ScheduleBoard';
 import AddToCalendar from '@/components/submission/AddToCalendar';
-import Cta from '@/components/sections/Cta';
 
 export const metadata: Metadata = {
   title: 'Schedule',
@@ -50,8 +49,6 @@ export default function Schedule() {
       <section className="band sched-band" aria-label="Programme">
         <ScheduleBoard />
       </section>
-
-      <Cta />
     </PageReveal>
   );
 }

@@ -10,7 +10,6 @@ import CopyId from '@/components/submission/CopyId';
 import FaqItem from '@/components/submission/FaqItem';
 import StageWalk from '@/components/submission/StageWalk';
 import AddToCalendar from '@/components/submission/AddToCalendar';
-import Cta from '@/components/sections/Cta';
 
 export const metadata: Metadata = {
   title: 'Submission',
@@ -159,8 +158,6 @@ export default function Submission() {
           </div>
         </div>
       </section>
-
-      <Cta />
     </PageReveal>
   );
 }

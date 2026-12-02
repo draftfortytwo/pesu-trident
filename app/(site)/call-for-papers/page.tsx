@@ -6,7 +6,6 @@ import PageReveal from '@/components/PageReveal';
 import HeroLattice from '@/components/blocks/HeroLattice';
 import ReviewStack from '@/components/ReviewStack';
 import TrackJumpNav from '@/components/TrackJumpNav';
-import Cta from '@/components/sections/Cta';
 
 export const metadata: Metadata = {
   title: 'Call for Papers',
@@ -166,8 +165,6 @@ export default function CallForPapers() {
           </ol>
         </div>
       </section>
-
-      <Cta />
     </PageReveal>
   );
 }

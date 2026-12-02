@@ -266,11 +266,6 @@
         "statement": "Chairs for **each track.**",
         "background": "ivory"
       }
-    },
-    {
-      "id": "submit",
-      "type": "cta",
-      "props": {}
     }
   ]
 }
