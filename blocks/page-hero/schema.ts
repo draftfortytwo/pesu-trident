@@ -9,5 +9,7 @@ export default defineBlock({
     statement: f.richText({ label: 'Statement', help: 'Large headline. Wrap the key words in **bold** to emphasise them.' }),
     pattern: f.toggle({ label: 'Star pattern', help: 'Show the animated PES-star lattice behind the hero' }).optional(),
     intro: f.longText({ label: 'Intro', help: 'One or two short paragraphs. Leave a blank line between paragraphs.', max: 800 }).optional(),
+    linkLabel: f.text({ label: 'Button label', help: 'Optional button under the intro, e.g. "Know more about PES"', max: 40 }).optional(),
+    link: f.url({ label: 'Button link', help: 'Where the button goes; outside links open in a new tab' }).optional(),
   }),
 });

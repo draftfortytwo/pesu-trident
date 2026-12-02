@@ -9,7 +9,9 @@
         "eyebrow": "About PES",
         "statement": "Five decades of **learning and research.**",
         "intro": "PES University, located in Bangalore, India, is one of the country's leading teaching and research universities. The University is committed to providing “navigation for the real world” that inspires students to find their true north.\n\nOur students graduate with the ability to adapt to an intellectually and technologically changing environment. Over the years, we have accomplished this with the participative efforts of the management, staff, students and parents.",
-        "pattern": true
+        "pattern": true,
+        "linkLabel": "Know more about PES",
+        "link": "https://www.pes.edu"
       }
     },
     {

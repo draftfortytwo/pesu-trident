@@ -1098,3 +1098,7 @@ img.brand-logo{display:block;width:auto}
   .hd-pill{order:3;margin-left:auto}
   .hd-item.is-next .hd-dot{box-shadow:0 0 0 4px rgba(247,148,29,.18)}
 }
+
+/* page hero: optional button under the intro */
+.ph-action{margin:32px 0 0}
+.ph-action .btn svg{width:16px;height:16px}

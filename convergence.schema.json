@@ -57,6 +57,21 @@
             "x-kind": "longText",
             "title": "Intro",
             "description": "One or two short paragraphs. Leave a blank line between paragraphs."
+          },
+          "linkLabel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "x-kind": "text",
+            "title": "Button label",
+            "description": "Optional button under the intro, e.g. \"Know more about PES\""
+          },
+          "link": {
+            "type": "string",
+            "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+            "x-kind": "url",
+            "title": "Button link",
+            "description": "Where the button goes; outside links open in a new tab"
           }
         },
         "required": [
@@ -1128,6 +1143,21 @@
                       "x-kind": "longText",
                       "title": "Intro",
                       "description": "One or two short paragraphs. Leave a blank line between paragraphs."
+                    },
+                    "linkLabel": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "x-kind": "text",
+                      "title": "Button label",
+                      "description": "Optional button under the intro, e.g. \"Know more about PES\""
+                    },
+                    "link": {
+                      "type": "string",
+                      "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                      "x-kind": "url",
+                      "title": "Button link",
+                      "description": "Where the button goes; outside links open in a new tab"
                     }
                   },
                   "required": [
