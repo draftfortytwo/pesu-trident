@@ -22,7 +22,9 @@ export default function Hero() {
     const progress = nextIdx === -1 ? 1 : nextIdx / (heroDates.length - 1);
     const hd = el.querySelector('.hero-dates')!;
     const hdTrack = hd.querySelector('.hd-track')!, hdFill = hd.querySelector('.hd-fill')!;
-    const hdDots = hd.querySelectorAll('.hd-dot'), hdText = hd.querySelectorAll('.hd-text, .hd-pill'), hdHead = hd.querySelector('.hd-head')!;
+    const narrow = window.matchMedia('(max-width:760px)').matches;   // phones: a plain list, so whole rows fade in
+    const hdDots = hd.querySelectorAll('.hd-dot'), hdHead = hd.querySelector('.hd-head')!;
+    const hdText = hd.querySelectorAll(narrow ? '.hd-item' : '.hd-text, .hd-pill');
     const caps = Array.from(el.querySelectorAll('.cap'));
 
     mm.add(MOTION_REDUCED, () => {
@@ -56,7 +58,7 @@ export default function Hero() {
         .fromTo(hdFill, { scaleX: 0 }, { scaleX: progress, duration: 1, ease: 'power2.inOut' }, 2.2);
 
       // the illustration drifts slightly slower than the page
-      gsap.to(el.querySelector('.hero-visual'), { yPercent: -5, ease: 'none',
+      gsap.to(el.querySelector('.hero-side'), { yPercent: -5, ease: 'none',
         scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } });
 
       return () => { timers.forEach(clearTimeout); };
@@ -105,10 +107,12 @@ export default function Hero() {
             <Link className="btn btn--ghost" href="/submission">How to submit</Link>
           </div>
         </div>
+        <div className="hero-side">
         <figure className="hero-visual">
           <div className="building">
             <img src="/img/pes-building.webp" alt="Illustration of the PES University building" width={1243} height={560} decoding="async" fetchPriority="high" />
           </div>
+        </figure>
           <div className="hero-dates">
             <div className="hd-head">
               <span className="hd-title">Important dates</span>
@@ -130,7 +134,7 @@ export default function Hero() {
               })}
             </ol>
           </div>
-        </figure>
+        </div>
       </div>
       <div className="scroll-cue" aria-hidden="true" />
     </section>

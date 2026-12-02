@@ -1076,13 +1076,25 @@ img.brand-logo{display:block;width:auto}
 .hd-pill{font-size:11px;font-weight:500;line-height:1;padding:5px 9px;border-radius:999px;background:var(--navy);color:#fff}
 .hd-text{display:flex;flex-direction:column;gap:4px}
 .hd-text time{font-size:15px;font-weight:700;color:var(--navy);white-space:nowrap}
-.hd-text span{font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
+.hd-text span{font-size:14px;font-weight:500;line-height:1.35;color:#2E3D5C}
 .hd-item.is-next .hd-dot{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 5px rgba(247,148,29,.18)}
 .hd-item.is-next time{color:var(--orange-text)}
 .hd-item.is-past .hd-dot{background:var(--orange);border-color:var(--orange)}
 .hd-item.is-past .hd-text{opacity:.5}
+.hero-side{min-width:0}
 @media (max-width:760px){
-  .hero-dates{margin:4px 0 24px}
-  .hd-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  /* phones: the dates come after the sponsors, as a plain list */
+  .hero-side{display:contents}
+  .hero-dates{order:3;width:100%;margin:36px 0 8px}
+  .hd-head{margin-bottom:6px}
+  .hd-line{display:block}
   .hd-track{display:none}
+  .hd-item{flex-direction:row;align-items:center;gap:12px;padding:14px 0}
+  .hd-item + .hd-item{border-top:1px solid rgba(0,45,116,.1)}
+  .hd-mark,.hd-text{display:contents}
+  .hd-dot{width:10px;height:10px;order:0}
+  .hd-text time{order:1;width:96px;font-size:15px}
+  .hd-text span{order:2}
+  .hd-pill{order:3;margin-left:auto}
+  .hd-item.is-next .hd-dot{box-shadow:0 0 0 4px rgba(247,148,29,.18)}
 }
