@@ -163,6 +163,11 @@ export default function CallForPapers() {
           <ol className="ethics-list" data-stagger>
             {cfp.ethics.map((e, i) => (<li key={e}><span>{String(i + 1).padStart(2, '0')}</span>{e}</li>))}
           </ol>
+          {/* acknowledgment (required by Microsoft CMT) */}
+          <div className="ack" data-reveal>
+            <h2>Acknowledgment</h2>
+            <p>{cfp.acknowledgment}</p>
+          </div>
         </div>
       </section>
     </PageReveal>

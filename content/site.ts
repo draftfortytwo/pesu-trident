@@ -136,6 +136,8 @@ export const cfp = {
     'Protect confidential information and respect privacy.',
     'Use only legal and ethical means throughout the conference.',
   ],
+  /** Required by Microsoft CMT; shown at the foot of the Call for Papers page. */
+  acknowledgment: 'The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.',
 };
 
 /** `hero` + `short`: the milestone also appears in the home hero's date line, with that short title and date. */
