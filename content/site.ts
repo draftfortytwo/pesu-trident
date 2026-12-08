@@ -1,44 +1,30 @@
 /**
- * All site content lives here. Edit text, dates, people and links in this file;
- * the components pick the changes up automatically.
+ * Site settings that belong to the design (logos, page switches), plus typed
+ * access to the site-wide content in content/globals/*.json.
+ *
+ * All editable content lives in content/pages/*.json (pages made of blocks)
+ * and content/globals/*.json (site-wide content), edited through Loop and
+ * checked by `npm run content:check` before every build.
  *
  * Dates use ISO format (YYYY-MM-DD). The "Next" pill on the timeline and the
- * countdown in the call-to-action panel are worked out from these dates on the
- * visitor's device, so nothing needs updating as deadlines pass.
+ * countdowns are worked out from these dates on the visitor's device, so
+ * nothing needs updating as deadlines pass.
  */
 
 import tracksJson from './globals/tracks.json';
+import conferenceJson from './globals/conference.json';
+import keyDatesJson from './globals/key-dates.json';
+import linksJson from './globals/links.json';
+import contactJson from './globals/contact.json';
+import menuJson from './globals/menu.json';
+import programmeJson from './globals/programme.json';
 
-export const conference = {
-  short: 'PESU TRIDENT',
-  year: '2027',
-  fullName:
-    'Trustworthy, Resilient, Intelligent Digital Ecosystems and Networked Technologies',
-  // the seven capitals that spell TRIDENT, lit in orange in the hero
-  acronymWords: ['Trustworthy,', 'Resilient,', 'Intelligent', 'Digital', 'Ecosystems', 'and', 'Networked', 'Technologies'],
-  dates: '5-7 July 2027', // to be confirmed with ISFCR (the old page also says 5-6 July)
-  venue: 'In person, Bengaluru',
-  paperDeadline: '2027-02-15',
-  paperDeadlineLabel: '15 February 2027',
-  submissionsOpen: '2026-12-01',
-  submissionsOpenLabel: '1 December 2026',
-};
+export const conference = conferenceJson;
 
 export type NavItem = { label: string; href: string };
+export const nav: NavItem[] = menuJson;
 
-export const nav: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About PES', href: '/about-pes' },
-  { label: 'Committee', href: '/committee' },
-  { label: 'Call for Papers', href: '/call-for-papers' },
-  { label: 'Submission', href: '/submission' },
-  { label: 'Registration', href: '/registration' },
-  { label: 'Key Speakers', href: '/key-speakers' },
-  { label: 'Schedule', href: '/schedule' },
-  { label: 'Contact Us', href: '/contact' },
-];
-
-/** Pages not built yet: they render a "coming soon" page in the site's style. */
+/** Pages not built yet: they render a "coming soon" page in the site's style. A content page with the same address replaces it. */
 export const comingSoon: Record<string, { title: string; intro: string }> = {
   registration: { title: 'Registration', intro: 'Fees by category, what registration includes, how to pay and the early-bird deadline.' },
   'key-speakers': { title: 'Key Speakers', intro: 'Keynote speakers from academia, industry and government, with their talks.' },
@@ -67,16 +53,6 @@ export const hosts = {
   ],
 };
 
-export const about = {
-  statement: ['Trusted, intelligent and resilient ', 'cyber-physical ecosystems.'],
-  facts: [
-    { value: '4', label: 'Research tracks' },
-    { value: '3', label: 'Days, in person in Bengaluru' },
-    { value: 'IEEE', label: 'Accepted papers submitted to IEEE Xplore' },
-    { value: 'Blind', label: 'Double-blind peer review for every submission' },
-  ],
-};
-
 export type Track = {
   id: string; // "01"…"04", also the URL: /tracks/01
   name: string;
@@ -86,238 +62,33 @@ export type Track = {
   summary: string;
   topics: string[];
 };
-
-/** Tracks now live in content/globals/tracks.json (edited through convergence, validated by `npm run content:check`). */
 export const tracks = tracksJson as Track[];
-
-/** Call for Papers page */
-export const cfp = {
-  scope: [
-    'TRIDENT builds on the strengths of PES University’s Center for Information Security, Forensics and Cyber Resilience and its Center for Internet of Things. It showcases the convergence of cybersecurity, cyber-physical systems, AI, IT-IoT-OT, digital forensics and resilient digital infrastructure, along with the sustainability of these technologies.',
-    'The conference seeks original, unpublished, technically rigorous research in one of four tracks.',
-  ],
-  welcome: [
-    'A clear technical contribution, backed by sound methods and results',
-    'Theoretical, experimental, systems-oriented or applied work',
-    'Original and unpublished research',
-  ],
-  declined: [
-    'Work outside the scope of the four tracks',
-    'Purely descriptive or survey-only papers without new insight',
-    'Work lacking technical depth or evaluation',
-  ],
-  primaryArea: 'Choose the primary subject area that best fits your contribution, so that reviewers with the right expertise are assigned.',
-  indicative: 'The topic lists are indicative, not exhaustive. Work aligned with a track’s broader theme is welcome even if its specific topic isn’t listed.',
-  review: [
-    { title: 'Plagiarism screening', text: 'Every manuscript is screened for plagiarism before review.' },
-    { title: 'Double-blind review', text: 'Remove names, affiliations, acknowledgements and anything else that identifies the authors. Write self-citations in the third person.' },
-    { title: 'Judged on five criteria', text: 'Originality, technical depth, clarity, significance and relevance to the conference scope.' },
-    { title: 'Author list is final', text: 'Authors can’t be reordered, added or removed after submission.' },
-    { title: 'Desk rejection', text: 'Papers that break the formatting, page-limit or anonymisation rules are rejected without review.' },
-    { title: 'Work-in-progress route', text: 'A paper that lacks sufficient depth may be moved to the work-in-progress and poster category. Authors then have one week to submit a shorter version.' },
-  ],
-  format: [
-    'English, up to six printed pages in 10-point font, including figures and tables',
-    'The IEEE conference template, strictly. LaTeX is preferred; the current IEEE Word template is accepted',
-    'No author names on the submission. Names, affiliations and email addresses go in the camera-ready version only',
-    'Submitted through Microsoft CMT, with every author listed in the portal',
-    'Camera-ready papers generated from the template and checked on IEEE PDF eXpress, using the conference ID from the organisers',
-    'The IEEE electronic copyright form, completed by authors of accepted papers when it becomes available',
-  ],
-  publication: 'Accepted and presented papers will be submitted to IEEE for possible inclusion in IEEE Xplore.',
-  presentation: 'Every registered paper must be presented at the conference. Papers that are not presented will not appear in the proceedings.',
-  ethics: [
-    'Maintain professional competence, conduct, ethics and integrity, and keep your knowledge and skills current.',
-    'Follow the conference rules, and avoid actions that could harm the public or the conference’s reputation.',
-    'Treat committee members, speakers, delegates, reviewers and volunteers fairly. Discrimination on any protected basis is a serious violation.',
-    'Act honestly, and don’t pursue personal gain at the conference’s expense.',
-    'Understand publication ethics and follow publishers’ copyright policies.',
-    'Don’t interfere with others’ contractual or legal rights, and avoid conflicts of interest.',
-    'Protect confidential information and respect privacy.',
-    'Use only legal and ethical means throughout the conference.',
-  ],
-  /** Required by Microsoft CMT; shown at the foot of the Call for Papers page. */
-  acknowledgment: 'The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.',
-};
 
 /** `hero` + `short`: the milestone also appears in the home hero's date line, with that short title and date. */
 export type Milestone = { date: string; label: string; title: string; text: string; key?: boolean; hero?: string; short?: string };
+export const milestones: Milestone[] = keyDatesJson;
 
-export const milestones: Milestone[] = [
-  { date: '2026-12-01', label: '1 December 2026', title: 'Submissions open', text: 'Full-length manuscripts are accepted on Microsoft CMT.' },
-  { date: '2027-02-15', label: '15 February 2027', title: 'Paper submission deadline', text: 'Last date to submit a full-length manuscript.', key: true, hero: 'Paper submission', short: '15 Feb 2027' },
-  { date: '2027-04-15', label: '15 April 2027', title: 'Notification of acceptance', text: 'Authors hear whether their paper has been accepted.', hero: 'Acceptance notification', short: '15 Apr 2027' },
-  { date: '2027-05-10', label: '10 May 2027', title: 'Early-bird registration closes', text: 'Register by this date for the early-bird fee.' },
-  // registration close date to be confirmed with ISFCR (the old page says 5 June 2026)
-  { date: '2027-06-05', label: '5 June 2027', title: 'Camera-ready and copyright', text: 'Final manuscript checked with IEEE PDF eXpress, plus the IEEE copyright form. Registration also closes.', hero: 'Camera-ready submission', short: '5 Jun 2027' },
-  { date: '2027-07-05', label: '5-7 July 2027', title: 'The conference', text: 'Three days in person at PES University, Bengaluru.', key: true, hero: 'Conference', short: '5-7 Jul 2027' },
-];
-
-export const submissionSteps = [
-  { title: 'Prepare', text: 'Up to six pages including figures and tables, in English, using the IEEE conference template. Remove author names and affiliations.' },
-  { title: 'Submit', text: 'Upload your manuscript on Microsoft CMT by', strong: '15 February 2027', after: '.' },
-  { title: 'Review', text: 'Every paper is screened for plagiarism, then reviewed double-blind for originality, depth and relevance.' },
-  { title: 'Camera-ready and present', text: 'Accepted papers are checked with IEEE PDF eXpress and sent with the IEEE copyright form by', strong: '5 June 2027', after: '. At least one author registers and presents in person.' },
-];
-
-export const links = {
-  ieeeTemplates: 'https://www.ieee.org/conferences/publishing/templates.html',
-  // paste the Microsoft CMT submission link here when ISFCR shares it; until then the buttons say it's coming
-  cmt: '',
-  pdfExpress: 'https://ieee-pdf-express.org',
-  // the IEEE PDF eXpress conference ID, e.g. '12345X'; empty shows "To be announced"
-  pdfExpressId: '',
-  // the IEEE electronic copyright form link, shared with authors of accepted papers
-  copyrightForm: '',
-  instagram: 'http://instagram.com/isfcr.pesu',
-  linkedin: 'https://www.linkedin.com/company/c-isfcr/',
-};
-
-/** Keynotes: replace `null` with { name, role, photo } as speakers are confirmed. */
-export const speakers: ({ name: string; role: string; photo: string } | null)[] = [null, null, null, null];
+export const links = { ...linksJson, pdfExpressId: (linksJson as { pdfExpressId?: string }).pdfExpressId ?? '' };
 
 export const contact = {
   /** For all conference communication. */
-  email: 'trident.support@pes.edu' as string | null,
+  email: (contactJson as { email?: string }).email ?? null,
   /** The conference chair. */
-  chairEmail: 'trident.chair@pes.edu' as string | null,
-  phone: null as string | null,
+  chairEmail: (contactJson as { chairEmail?: string }).chairEmail ?? null,
+  phone: (contactJson as { phone?: string }).phone ?? null,
 };
 
-/** Submission page: checklist, the four stages and common questions. */
-export const submission = {
-  intro: 'Everything you need to take a paper from draft to the conference: prepare it, submit it on Microsoft CMT, then send the camera-ready version once it’s accepted.',
-  checklist: [
-    { id: 'pages', text: 'Six pages or fewer in 10-point font, including figures and tables' },
-    { id: 'template', text: 'Uses the IEEE conference template, LaTeX or the current Word version' },
-    { id: 'english', text: 'Written in English' },
-    { id: 'names', text: 'No author names, affiliations or email addresses' },
-    { id: 'ack', text: 'Acknowledgements and anything else that identifies the authors removed' },
-    { id: 'cite', text: 'Your own earlier work cited in the third person' },
-    { id: 'track', text: 'The track that best fits the paper picked as its primary subject area' },
-    { id: 'authors', text: 'Every author ready to be listed in CMT, in the final order' },
-  ],
-  stages: [
-    {
-      title: 'Prepare the paper',
-      when: 'Before 15 February 2027',
-      points: [
-        'English, up to six printed pages in 10-point font, figures and tables included',
-        'The IEEE conference template, strictly. LaTeX is preferred; the current IEEE Word template is accepted',
-        'Anonymised for double-blind review: no names, affiliations, email addresses or acknowledgements, and self-citations in the third person',
-        'Choose the track that best fits, so reviewers with the right expertise are assigned',
-      ],
-    },
-    {
-      title: 'Submit on Microsoft CMT',
-      when: '1 December 2026 to 15 February 2027',
-      points: [
-        'Sign in to Microsoft CMT, or create an account',
-        'Find PESU TRIDENT 2027 and start a new submission',
-        'Choose your track as the primary subject area',
-        'Add every author, in order. The author list can’t be changed after submission',
-        'Upload the anonymised PDF and submit',
-      ],
-    },
-    {
-      title: 'Review and decision',
-      when: 'Notification by 15 April 2027',
-      points: [
-        'Every manuscript is screened for plagiarism, then reviewed double-blind',
-        'Papers are judged on originality, technical depth, clarity, significance and relevance to the conference scope',
-        'Papers that break the formatting, page-limit or anonymity rules are rejected without review',
-        'A paper that lacks sufficient depth may be moved to the work-in-progress and poster category, with one week to submit a shorter version',
-      ],
-    },
-    {
-      title: 'Camera-ready and present',
-      when: 'By 5 June 2027',
-      points: [
-        'Prepare the final version in the IEEE template, now with names, affiliations and email addresses',
-        'Check the PDF on IEEE PDF eXpress, using the conference ID from the organisers',
-        'Complete the IEEE electronic copyright form when it becomes available',
-        'Register for the conference',
-        'Present the paper in person at PES University. Papers that are not presented will not appear in the proceedings',
-      ],
-    },
-  ],
-  faq: [
-    { q: 'Can I change the author list after submitting?', a: 'No. Authors can’t be added, removed or reordered after submission, so list everyone in CMT, in the final order, before you submit.' },
-    { q: 'Can my paper be longer than six pages?', a: 'No. Six printed pages, including figures and tables, is the limit. Papers over the limit are rejected without review.' },
-    { q: 'Should my name be on the paper I submit?', a: 'No. Review is double-blind, so leave out names, affiliations, email addresses and acknowledgements, and cite your own work in the third person. Names go in only in the camera-ready version.' },
-    { q: 'Can I use Word instead of LaTeX?', a: 'Yes. LaTeX with the IEEE conference template is preferred, but the current IEEE Word template is accepted.' },
-    { q: 'What if my paper is moved to work-in-progress?', a: 'Reviewers may move a paper that lacks sufficient depth to the work-in-progress and poster category. You then have one week to submit a shorter version.' },
-    { q: 'What happens if a paper isn’t presented?', a: 'Every registered paper must be presented at the conference. Papers that are not presented will not appear in the proceedings.' },
-  ],
-};
-
-/**
- * Schedule. SAMPLE PROGRAMME: placeholder sessions until ISFCR publishes the real one.
- * Times are IST (24-hour). Sessions that share a start time run in parallel.
- * type: registration | ceremony | keynote | papers | posters | panel | break | social
- * track: '01'-'04' for paper sessions, so the track filter can find them.
- */
 export type SessionType = 'registration' | 'ceremony' | 'keynote' | 'papers' | 'posters' | 'panel' | 'break' | 'social';
 export type Session = { start: string; end: string; type: SessionType; title: string; room?: string; track?: string; note?: string };
-
-export const schedule = {
-  provisional: true,
-  provisionalNote: 'This is a provisional programme. Final sessions, timings and rooms will be published after paper notification on 15 April 2027.',
-  firstDay: '2027-07-05',
-  lastDay: '2027-07-07',
-  venue: {
-    name: 'PES University, RR Campus',
-    address: '100 Feet Ring Road, BSK III Stage, Bengaluru 560085',
-    maps: 'https://www.google.com/maps/search/?api=1&query=PES+University+Ring+Road+Campus+Bengaluru',
-  },
-  days: [
-    {
-      date: '2027-07-05', label: 'Day 1', theme: 'Opening and keynotes',
-      sessions: [
-        { start: '08:30', end: '09:30', type: 'registration', title: 'Registration and welcome kits', room: 'Main foyer' },
-        { start: '09:30', end: '10:30', type: 'ceremony', title: 'Inauguration', room: 'Main auditorium' },
-        { start: '10:30', end: '11:30', type: 'keynote', title: 'Keynote 1', room: 'Main auditorium', note: 'Speaker to be announced' },
-        { start: '11:30', end: '11:45', type: 'break', title: 'Tea break' },
-        { start: '11:45', end: '13:15', type: 'papers', title: 'Paper session 1A', track: '01', room: 'Hall A' },
-        { start: '11:45', end: '13:15', type: 'papers', title: 'Paper session 1B', track: '02', room: 'Hall B' },
-        { start: '13:15', end: '14:15', type: 'break', title: 'Lunch' },
-        { start: '14:15', end: '15:45', type: 'papers', title: 'Paper session 1C', track: '03', room: 'Hall A' },
-        { start: '14:15', end: '15:45', type: 'papers', title: 'Paper session 1D', track: '04', room: 'Hall B' },
-        { start: '15:45', end: '16:00', type: 'break', title: 'Tea break' },
-        { start: '16:00', end: '17:00', type: 'panel', title: 'Panel: Building trust into intelligent systems', room: 'Main auditorium' },
-      ],
-    },
-    {
-      date: '2027-07-06', label: 'Day 2', theme: 'Papers and posters',
-      sessions: [
-        { start: '09:00', end: '10:00', type: 'keynote', title: 'Keynote 2', room: 'Main auditorium', note: 'Speaker to be announced' },
-        { start: '10:00', end: '11:30', type: 'papers', title: 'Paper session 2A', track: '01', room: 'Hall A' },
-        { start: '10:00', end: '11:30', type: 'papers', title: 'Paper session 2B', track: '03', room: 'Hall B' },
-        { start: '11:30', end: '11:45', type: 'break', title: 'Tea break' },
-        { start: '11:45', end: '13:15', type: 'papers', title: 'Paper session 2C', track: '02', room: 'Hall A' },
-        { start: '11:45', end: '13:15', type: 'papers', title: 'Paper session 2D', track: '04', room: 'Hall B' },
-        { start: '13:15', end: '14:15', type: 'break', title: 'Lunch' },
-        { start: '14:15', end: '15:45', type: 'posters', title: 'Work-in-progress and poster session', room: 'Exhibition hall' },
-        { start: '15:45', end: '16:00', type: 'break', title: 'Tea break' },
-        { start: '16:00', end: '17:30', type: 'papers', title: 'Paper session 2E', track: '01', room: 'Hall A' },
-        { start: '16:00', end: '17:30', type: 'papers', title: 'Paper session 2F', track: '02', room: 'Hall B' },
-        { start: '19:00', end: '21:00', type: 'social', title: 'Conference dinner', room: 'Venue to be announced' },
-      ],
-    },
-    {
-      date: '2027-07-07', label: 'Day 3', theme: 'Keynote and closing',
-      sessions: [
-        { start: '09:00', end: '10:00', type: 'keynote', title: 'Keynote 3', room: 'Main auditorium', note: 'Speaker to be announced' },
-        { start: '10:00', end: '11:30', type: 'papers', title: 'Paper session 3A', track: '03', room: 'Hall A' },
-        { start: '10:00', end: '11:30', type: 'papers', title: 'Paper session 3B', track: '04', room: 'Hall B' },
-        { start: '11:30', end: '11:45', type: 'break', title: 'Tea break' },
-        { start: '11:45', end: '13:00', type: 'panel', title: 'Industry panel: Resilience at scale', room: 'Main auditorium' },
-        { start: '13:00', end: '14:00', type: 'break', title: 'Lunch' },
-        { start: '14:00', end: '15:00', type: 'ceremony', title: 'Best paper awards and valedictory', room: 'Main auditorium' },
-      ],
-    },
-  ] as { date: string; label: string; theme: string; sessions: Session[] }[],
+export type Programme = {
+  provisional: boolean;
+  provisionalNote?: string;
+  firstDay: string;
+  lastDay: string;
+  venue: { name: string; address: string; maps: string };
+  days: { date: string; label: string; theme: string; sessions: Session[] }[];
 };
+export const schedule = programmeJson as Programme;
 
 /** Committee: the page's content is in content/pages/committee.json. */
 export type Person = { name: string; role?: string; org: string; tag?: string; photo?: string };

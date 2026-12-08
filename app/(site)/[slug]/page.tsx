@@ -12,15 +12,19 @@ type Params = { slug: string };
 
 export const dynamicParams = false;
 
+/** The home page is served at / (app/(site)/page.tsx), not at /home. */
+const HOME = 'home';
+const pageSlugs = () => content.pageSlugs().filter(s => s !== HOME);
+
 /** Pages made of blocks (content/pages/*.json), then the planned pages that aren't built yet. */
 export function generateStaticParams(): Params[] {
-  const built = content.pageSlugs();
+  const built = pageSlugs();
   return [...built, ...Object.keys(comingSoon).filter(s => !built.includes(s))].map(slug => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  if (content.pageSlugs().includes(slug)) {
+  if (pageSlugs().includes(slug)) {
     const page = content.page(slug);
     return { title: page.title, description: page.description };
   }
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function SlugPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  if (content.pageSlugs().includes(slug)) {
+  if (pageSlugs().includes(slug)) {
     const page = content.page(slug);
     const globals = Object.fromEntries(page.blocks.flatMap(b => Object.entries(content.globalsFor(b.type))));
     return (

@@ -1,21 +1,10 @@
-import Hero from '@/components/sections/Hero';
-import About from '@/components/sections/About';
-import Tracks from '@/components/sections/Tracks';
-import Dates from '@/components/sections/Dates';
-import Publish from '@/components/sections/Publish';
-import Speakers from '@/components/sections/Speakers';
-import Cta from '@/components/sections/Cta';
+import { RenderBlocks } from '@draft42/convergence-kit/react';
+import { content } from '@/lib/content';
+import renderers from '@/blocks/renderers';
 
+/** The home page: content/pages/home.json. (Its sections animate themselves, so no PageReveal wrapper.) */
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <About />
-      <Tracks />
-      <Dates />
-      <Publish />
-      <Speakers />
-      <Cta />
-    </>
-  );
+  const page = content.page('home');
+  const globals = Object.fromEntries(page.blocks.flatMap(b => Object.entries(content.globalsFor(b.type))));
+  return <RenderBlocks blocks={page.blocks} renderers={renderers} globals={globals} />;
 }

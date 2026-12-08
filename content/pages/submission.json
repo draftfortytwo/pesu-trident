@@ -1,0 +1,215 @@
+{
+  "title": "Submission",
+  "description": "How to submit a paper to PESU TRIDENT 2027: a pre-submission checklist, Microsoft CMT, review, IEEE PDF eXpress, the copyright form and presentation.",
+  "blocks": [
+    {
+      "id": "intro",
+      "type": "submission-hero",
+      "props": {
+        "eyebrow": "Submission",
+        "statement": "Submit your paper, **step by step.**",
+        "intro": "Everything you need to take a paper from draft to the conference: prepare it, submit it on Microsoft CMT, then send the camera-ready version once it’s accepted.",
+        "primary": {
+          "label": "Start with the checklist",
+          "href": "#checklist-title"
+        },
+        "secondary": {
+          "label": "Call for papers",
+          "href": "/call-for-papers"
+        }
+      }
+    },
+    {
+      "id": "checklist",
+      "type": "checklist",
+      "props": {
+        "eyebrow": "Before you submit",
+        "statement": "Check your paper **before you send it.**",
+        "intro": "Papers that break the format, page-limit or anonymity rules are rejected without review. Tick each item as you go; your ticks stay in this browser.",
+        "items": [
+          {
+            "id": "pages",
+            "text": "Six pages or fewer in 10-point font, including figures and tables"
+          },
+          {
+            "id": "template",
+            "text": "Uses the IEEE conference template, LaTeX or the current Word version"
+          },
+          {
+            "id": "english",
+            "text": "Written in English"
+          },
+          {
+            "id": "names",
+            "text": "No author names, affiliations or email addresses"
+          },
+          {
+            "id": "ack",
+            "text": "Acknowledgements and anything else that identifies the authors removed"
+          },
+          {
+            "id": "cite",
+            "text": "Your own earlier work cited in the third person"
+          },
+          {
+            "id": "track",
+            "text": "The track that best fits the paper picked as its primary subject area"
+          },
+          {
+            "id": "authors",
+            "text": "Every author ready to be listed in CMT, in the final order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stages",
+      "type": "stage-walk",
+      "props": {
+        "eyebrow": "Step by step",
+        "statement": "Four stages, **one paper.**",
+        "stages": [
+          {
+            "title": "Prepare the paper",
+            "when": "Before 15 February 2027",
+            "points": [
+              "English, up to six printed pages in 10-point font, figures and tables included",
+              "The IEEE conference template, strictly. LaTeX is preferred; the current IEEE Word template is accepted",
+              "Anonymised for double-blind review: no names, affiliations, email addresses or acknowledgements, and self-citations in the third person",
+              "Choose the track that best fits, so reviewers with the right expertise are assigned"
+            ]
+          },
+          {
+            "title": "Submit on Microsoft CMT",
+            "when": "1 December 2026 to 15 February 2027",
+            "points": [
+              "Sign in to Microsoft CMT, or create an account",
+              "Find PESU TRIDENT 2027 and start a new submission",
+              "Choose your track as the primary subject area",
+              "Add every author, in order. The author list can’t be changed after submission",
+              "Upload the anonymised PDF and submit"
+            ]
+          },
+          {
+            "title": "Review and decision",
+            "when": "Notification by 15 April 2027",
+            "points": [
+              "Every manuscript is screened for plagiarism, then reviewed double-blind",
+              "Papers are judged on originality, technical depth, clarity, significance and relevance to the conference scope",
+              "Papers that break the formatting, page-limit or anonymity rules are rejected without review",
+              "A paper that lacks sufficient depth may be moved to the work-in-progress and poster category, with one week to submit a shorter version"
+            ]
+          },
+          {
+            "title": "Camera-ready and present",
+            "when": "By 5 June 2027",
+            "points": [
+              "Prepare the final version in the IEEE template, now with names, affiliations and email addresses",
+              "Check the PDF on IEEE PDF eXpress, using the conference ID from the organisers",
+              "Complete the IEEE electronic copyright form when it becomes available",
+              "Register for the conference",
+              "Present the paper in person at PES University. Papers that are not presented will not appear in the proceedings"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tools",
+      "type": "tools",
+      "props": {
+        "eyebrow": "Templates and tools",
+        "statement": "What you'll **need.**",
+        "templates": {
+          "when": "Before you submit",
+          "title": "IEEE conference template",
+          "text": "LaTeX is preferred. The current IEEE Word template is also accepted.",
+          "button": "Get the templates"
+        },
+        "cmt": {
+          "when": "1 December to 15 February",
+          "title": "Microsoft CMT",
+          "text": "Where papers are submitted and reviewed. List every author here, in the final order.",
+          "button": "Open the CMT portal",
+          "pending": "Link coming soon"
+        },
+        "pdfExpress": {
+          "when": "Camera-ready",
+          "title": "IEEE PDF eXpress",
+          "text": "Checks that the final PDF meets IEEE Xplore requirements. Sign in with the conference ID.",
+          "button": "Open PDF eXpress",
+          "idLabel": "Conference ID",
+          "idPending": "To be announced"
+        },
+        "copyright": {
+          "when": "After acceptance",
+          "title": "IEEE copyright form",
+          "text": "The IEEE electronic copyright form, completed by the authors of each accepted paper.",
+          "button": "Open the form",
+          "pending": "Available after acceptance"
+        }
+      }
+    },
+    {
+      "id": "sub-dates",
+      "type": "author-dates",
+      "props": {
+        "eyebrow": "Dates for authors",
+        "statement": "Four dates **to keep.**",
+        "intro": "The conference itself runs 5-7 July 2027. [See all important dates](/#dates-title).",
+        "dates": [
+          {
+            "date": "2026-12-01",
+            "title": "Submissions open"
+          },
+          {
+            "date": "2027-02-15",
+            "title": "Paper deadline"
+          },
+          {
+            "date": "2027-04-15",
+            "title": "Notification of acceptance"
+          },
+          {
+            "date": "2027-06-05",
+            "title": "Camera-ready and copyright form"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "props": {
+        "eyebrow": "Common questions",
+        "statement": "Good to **know.**",
+        "items": [
+          {
+            "q": "Can I change the author list after submitting?",
+            "a": "No. Authors can’t be added, removed or reordered after submission, so list everyone in CMT, in the final order, before you submit."
+          },
+          {
+            "q": "Can my paper be longer than six pages?",
+            "a": "No. Six printed pages, including figures and tables, is the limit. Papers over the limit are rejected without review."
+          },
+          {
+            "q": "Should my name be on the paper I submit?",
+            "a": "No. Review is double-blind, so leave out names, affiliations, email addresses and acknowledgements, and cite your own work in the third person. Names go in only in the camera-ready version."
+          },
+          {
+            "q": "Can I use Word instead of LaTeX?",
+            "a": "Yes. LaTeX with the IEEE conference template is preferred, but the current IEEE Word template is accepted."
+          },
+          {
+            "q": "What if my paper is moved to work-in-progress?",
+            "a": "Reviewers may move a paper that lacks sufficient depth to the work-in-progress and poster category. You then have one week to submit a shorter version."
+          },
+          {
+            "q": "What happens if a paper isn’t presented?",
+            "a": "Every registered paper must be presented at the conference. Papers that are not presented will not appear in the proceedings."
+          }
+        ]
+      }
+    }
+  ]
+}

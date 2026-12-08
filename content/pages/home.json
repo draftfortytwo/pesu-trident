@@ -1,0 +1,130 @@
+{
+  "title": "Home",
+  "description": "PESU TRIDENT 2027: Trustworthy, Resilient, Intelligent Digital Ecosystems and Networked Technologies. 5-7 July 2027, In person, Bengaluru.",
+  "blocks": [
+    {
+      "id": "hero",
+      "type": "home-hero",
+      "props": {
+        "primary": {
+          "label": "Call for papers",
+          "href": "/call-for-papers"
+        },
+        "secondary": {
+          "label": "How to submit",
+          "href": "/submission"
+        },
+        "datesTitle": "Important dates"
+      }
+    },
+    {
+      "id": "about",
+      "type": "about-intro",
+      "props": {
+        "eyebrow": "About the conference",
+        "statement": "Trusted, intelligent and resilient **cyber-physical ecosystems.**",
+        "paragraphs": [
+          "TRIDENT brings together researchers and practitioners working where cybersecurity, cyber-physical systems, artificial intelligence and IT-IoT-OT convergence meet.",
+          "Hosted by PES University's Center for Information Security, Forensics and Cyber Resilience (C-ISFCR) and its Center for Internet of Things (C-IoT), the conference also covers digital forensics, resilient digital infrastructure and the sustainability of these technologies."
+        ],
+        "button": {
+          "label": "Read the call for papers",
+          "href": "/call-for-papers"
+        },
+        "facts": [
+          {
+            "value": "4",
+            "label": "Research tracks"
+          },
+          {
+            "value": "3",
+            "label": "Days, in person in Bengaluru"
+          },
+          {
+            "value": "IEEE",
+            "label": "Accepted papers submitted to IEEE Xplore"
+          },
+          {
+            "value": "Blind",
+            "label": "Double-blind peer review for every submission"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tracks",
+      "type": "track-cards",
+      "props": {
+        "eyebrow": "Research tracks",
+        "statement": "Four tracks where the **research meets.**",
+        "intro": "Submissions are invited in four tracks. The topics are indicative: work aligned with a track's broader theme is welcome.",
+        "button": {
+          "label": "Read the full call for papers",
+          "href": "/call-for-papers"
+        }
+      }
+    },
+    {
+      "id": "dates",
+      "type": "timeline",
+      "props": {
+        "eyebrow": "Important dates",
+        "statement": "From first draft **to Bengaluru.**",
+        "intro": "All deadlines are end of day, Indian Standard Time. Submissions are made through Microsoft CMT."
+      }
+    },
+    {
+      "id": "publish",
+      "type": "steps",
+      "props": {
+        "eyebrow": "Publication and submission",
+        "statement": "Rigorous, original, **presented in person.**",
+        "intro": "Accepted and presented papers will be submitted to IEEE for possible inclusion in IEEE Xplore. Papers that are not presented at the conference are not included.",
+        "steps": [
+          {
+            "title": "Prepare",
+            "text": "Up to six pages including figures and tables, in English, using the IEEE conference template. Remove author names and affiliations."
+          },
+          {
+            "title": "Submit",
+            "text": "Upload your manuscript on Microsoft CMT by **15 February 2027**."
+          },
+          {
+            "title": "Review",
+            "text": "Every paper is screened for plagiarism, then reviewed double-blind for originality, depth and relevance."
+          },
+          {
+            "title": "Camera-ready and present",
+            "text": "Accepted papers are checked with IEEE PDF eXpress and sent with the IEEE copyright form by **5 June 2027**. At least one author registers and presents in person."
+          }
+        ],
+        "primary": {
+          "label": "Submission guidelines",
+          "href": "/submission"
+        },
+        "secondary": {
+          "label": "IEEE conference templates",
+          "href": "https://www.ieee.org/conferences/publishing/templates.html"
+        }
+      }
+    },
+    {
+      "id": "speakers",
+      "type": "speakers",
+      "props": {
+        "eyebrow": "Key speakers",
+        "statement": "Keynotes, **announced soon.**",
+        "intro": "Speakers from academia, industry and government will be announced in the coming months.",
+        "button": {
+          "label": "Key speakers",
+          "href": "/key-speakers"
+        }
+      }
+    },
+    {
+      "id": "submit",
+      "type": "cta",
+      "props": {}
+    }
+  ]
+}

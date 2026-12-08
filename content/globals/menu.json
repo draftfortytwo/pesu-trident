@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "About PES",
+    "href": "/about-pes"
+  },
+  {
+    "label": "Committee",
+    "href": "/committee"
+  },
+  {
+    "label": "Call for Papers",
+    "href": "/call-for-papers"
+  },
+  {
+    "label": "Submission",
+    "href": "/submission"
+  },
+  {
+    "label": "Registration",
+    "href": "/registration"
+  },
+  {
+    "label": "Key Speakers",
+    "href": "/key-speakers"
+  },
+  {
+    "label": "Schedule",
+    "href": "/schedule"
+  },
+  {
+    "label": "Contact Us",
+    "href": "/contact"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "title": "Schedule",
+  "description": "The programme for PESU TRIDENT 2027, 5-7 July 2027 at PES University, RR Campus: keynotes, paper sessions by track, posters and panels.",
+  "blocks": [
+    {
+      "id": "intro",
+      "type": "schedule-hero",
+      "props": {
+        "eyebrow": "Schedule",
+        "statement": "Three days at **PES University.**",
+        "intro": "Keynotes, paper sessions for each of the four tracks, a work-in-progress and poster session, and panels, all in person at the RR Campus in Bengaluru.",
+        "venueLabel": "Venue",
+        "format": "In person",
+        "directions": "Get directions"
+      }
+    },
+    {
+      "id": "board",
+      "type": "schedule-board",
+      "props": {}
+    }
+  ]
+}

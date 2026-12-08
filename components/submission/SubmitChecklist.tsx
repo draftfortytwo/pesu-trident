@@ -1,15 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { submission } from '@/content/site';
 
 const KEY = 'trident-submission-checklist';
 const R = 52;
 const C = 2 * Math.PI * R;
 
 /** Pre-submission checklist. Ticks are remembered in this browser only. */
-export default function SubmitChecklist() {
-  const items = submission.checklist;
+export default function SubmitChecklist({ items }: { items: { id: string; text: string }[] }) {
   const [done, setDone] = useState<string[]>([]);
 
   useEffect(() => {

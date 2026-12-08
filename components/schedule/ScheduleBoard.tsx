@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
-import { schedule, tracks, type Session } from '@/content/site';
+import type { Programme, Session, Track } from '@/content/site';
 import { TrackIcon } from '@/components/Icons';
 import PillScroller from '@/components/PillScroller';
 import AddToCalendar from '@/components/submission/AddToCalendar';
@@ -24,7 +24,7 @@ function nowIST() {
   return { date: `${get('year')}-${get('month')}-${get('day')}`, time: `${get('hour')}:${get('minute')}` };
 }
 
-export default function ScheduleBoard() {
+export default function ScheduleBoard({ schedule, tracks }: { schedule: Programme; tracks: Track[] }) {
   const { days, venue } = schedule;
   const [day, setDay] = useState(0);
   const [track, setTrack] = useState<string | null>(null);
@@ -42,7 +42,7 @@ export default function ScheduleBoard() {
     return () => clearInterval(id);
   }, [days]);
 
-  const current = days[day];
+  const current = days[Math.min(day, days.length - 1)];
   const isToday = now?.date === current.date;
 
   // sessions sharing a start time run in parallel, so group them into slots

@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import PillScroller from './PillScroller';
-import { tracks } from '@/content/site';
+import type { Track } from '@/content/site';
 import { ScrollTrigger } from '@/lib/gsap';
 
 /** Pinned pills that jump to each track and highlight the one being read. */
-export default function TrackJumpNav() {
+export default function TrackJumpNav({ tracks }: { tracks: Track[] }) {
   const [active, setActive] = useState<string | null>(null);
   const bar = useRef<HTMLElement>(null);
 
@@ -23,7 +23,7 @@ export default function TrackJumpNav() {
       onLeaveBack: () => setActive(null), onLeave: () => setActive(null),
     });
     return () => { triggers.forEach(t => t.kill()); outer.kill(); };
-  }, []);
+  }, [tracks]);
 
   // keep the active pill in view on narrow screens, where the row scrolls sideways
   useEffect(() => {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { conference, links } from '@/content/site';
+import type { Globals } from '@/convergence.config';
 import { daysUntil } from '@/lib/gsap';
 import { Arrow } from '@/components/Icons';
 import AddToCalendar from './AddToCalendar';
@@ -9,7 +9,7 @@ import AddToCalendar from './AddToCalendar';
 type Phase = 'soon' | 'open' | 'closed';
 
 /** Deadline card for the Submission intro. Worked out in the browser so it never goes stale in the static HTML. */
-export default function SubmitStatus() {
+export default function SubmitStatus({ conference, cmt }: { conference: Globals['conference']; cmt: string }) {
   const [state, setState] = useState<{ phase: Phase; days: number } | null>(null);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function SubmitStatus() {
     if (toOpen > 0) setState({ phase: 'soon', days: toOpen });
     else if (toClose >= 0) setState({ phase: 'open', days: toClose });
     else setState({ phase: 'closed', days: 0 });
-  }, []);
+  }, [conference.submissionsOpen, conference.paperDeadline]);
 
   const phase = state?.phase;
   const label = phase === 'soon' ? 'Submissions open in' : phase === 'open' ? 'Days left to submit' : phase === 'closed' ? 'Submissions' : 'Paper deadline';
@@ -41,8 +41,8 @@ export default function SubmitStatus() {
           <dd>{conference.paperDeadlineLabel}<AddToCalendar compact align="right" date={conference.paperDeadline} title="Paper deadline" details="Last date to submit a full-length manuscript on Microsoft CMT." /></dd>
         </div>
       </dl>
-      {phase === 'open' && links.cmt ? (
-        <a className="btn btn--solid" href={links.cmt} target="_blank" rel="noopener noreferrer">Submit on Microsoft CMT <Arrow /></a>
+      {phase === 'open' && cmt ? (
+        <a className="btn btn--solid" href={cmt} target="_blank" rel="noopener noreferrer">Submit on Microsoft CMT <Arrow /></a>
       ) : (
         <span className="btn btn--solid is-disabled" aria-disabled="true">
           {phase === 'closed' ? 'Submissions have closed' : phase === 'open' ? 'CMT link coming soon' : `Opens ${conference.submissionsOpenLabel}`}
