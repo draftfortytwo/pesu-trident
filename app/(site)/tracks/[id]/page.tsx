@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta, SITE_NAME } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { tracks } from '@/content/site';
@@ -16,7 +17,12 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { id } = await params;
   const t = tracks.find(x => x.id === id);
-  return t ? { title: `Track ${t.id}: ${t.name}` } : {};
+  if (!t) return {};
+  return pageMeta({
+    title: `Track ${t.id}: ${t.name}`,
+    description: `Call for papers, ${SITE_NAME} Track ${t.id}: ${t.summary}`,
+    path: `/tracks/${t.id}`,
+  });
 }
 
 export default async function TrackPage({ params }: { params: Promise<Params> }) {

@@ -6,6 +6,7 @@ import { Arrow } from '@/components/Icons';
 import PageReveal from '@/components/PageReveal';
 import { RenderBlocks } from '@draft42/convergence-kit/react';
 import { content } from '@/lib/content';
+import { pageMeta } from '@/lib/seo';
 import renderers from '@/blocks/renderers';
 
 type Params = { slug: string };
@@ -26,10 +27,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   if (pageSlugs().includes(slug)) {
     const page = content.page(slug);
-    return { title: page.title, description: page.description };
+    return pageMeta({ title: page.title, description: page.description, path: `/${slug}` });
   }
+  // pages not built yet stay out of search until they have real content
   const page = comingSoon[slug];
-  return page ? { title: page.title } : {};
+  return page ? pageMeta({ title: page.title, description: page.intro, path: `/${slug}`, noindex: true }) : {};
 }
 
 export default async function SlugPage({ params }: { params: Promise<Params> }) {

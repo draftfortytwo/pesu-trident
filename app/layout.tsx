@@ -5,11 +5,17 @@ import '@fontsource/roboto/400-italic.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 import './globals.css';
-import { conference } from '@/content/site';
+import { SITE_URL, SITE_NAME, HOME_DESCRIPTION, OG_IMAGE, GOOGLE_VERIFICATION } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { default: `${conference.short} ${conference.year}`, template: `%s · ${conference.short} ${conference.year}` },
-  description: `${conference.short} ${conference.year}, the International Conference on ${conference.fullName}, at PES University, Bengaluru.`,
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: ['TRIDENT 2027', 'PESU TRIDENT', 'IEEE conference', 'call for papers', 'cybersecurity conference', 'IoT conference', 'cyber-physical systems', 'trustworthy AI', 'digital forensics', 'PES University', 'Bengaluru', 'India', 'C-ISFCR', 'C-IoT'],
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_IN', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE.url] },
+  ...(GOOGLE_VERIFICATION ? { verification: { google: GOOGLE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#FBF9F5' };
