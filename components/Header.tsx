@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { nav, logo } from '@/content/site';
+import { nav, logo, registrationHref } from '@/content/site';
 import { Arrow } from './Icons';
 import { gsap } from '@/lib/gsap';
 
@@ -20,6 +20,9 @@ export default function Header() {
   const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
   // Registration is the header button, so the inline links skip it
   const inline = nav.filter(n => n.href !== '/registration');
+  // Registration opens the CMT portal in a new tab (see registrationHref)
+  const regExternal = /^https?:/.test(registrationHref);
+  const regProps = regExternal ? { href: registrationHref, target: '_blank', rel: 'noopener noreferrer' } : { href: registrationHref };
 
   // header hides on scroll down, returns on scroll up
   useEffect(() => {
@@ -85,7 +88,7 @@ export default function Header() {
               <Link key={n.href} href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</Link>
             ))}
           </nav>
-          <Link className="btn btn--solid" href="/registration">Registration</Link>
+          <a className="btn btn--solid" {...regProps}>Registration</a>
           <button ref={menuBtn} className="menu-btn" type="button" aria-label="Open menu" aria-expanded={open} aria-controls="overlay" onClick={() => setOpen(true)}>
             <span />
           </button>
@@ -100,9 +103,10 @@ export default function Header() {
           <button ref={closeBtn} className="close" type="button" aria-label="Close menu" onClick={close}>×</button>
         </div>
         <nav aria-label="Main, mobile">
-          {nav.map(n => (
-            <Link key={n.href} href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
-          ))}
+          {nav.map(n => n.href === '/registration'
+            ? <a key={n.href} {...regProps} onClick={() => setOpen(false)}>{n.label}</a>
+            : <Link key={n.href} href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
+          )}
         </nav>
         <Link className="btn btn--solid" href="/submission" onClick={() => setOpen(false)}>Submit a paper <Arrow /></Link>
       </div>

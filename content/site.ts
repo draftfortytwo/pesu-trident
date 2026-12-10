@@ -70,6 +70,9 @@ export const milestones: Milestone[] = keyDatesJson;
 
 export const links = { ...linksJson, pdfExpressId: (linksJson as { pdfExpressId?: string }).pdfExpressId ?? '' };
 
+/** Where every Registration link goes: the Microsoft CMT portal when it's set (Links → cmt), otherwise the Registration page. */
+export const registrationHref = links.cmt || '/registration';
+
 export const contact = {
   /** For all conference communication. */
   email: (contactJson as { email?: string }).email ?? null,

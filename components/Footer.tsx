@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { conference, hosts, links, contact, logo } from '@/content/site';
+import { conference, hosts, links, contact, logo, registrationHref } from '@/content/site';
 import { Arrow } from './Icons';
 
 export default function Footer() {
@@ -31,7 +31,9 @@ export default function Footer() {
             <ul>
               <li><Link href="/call-for-papers">Call for Papers</Link></li>
               <li><Link href="/submission">Submission</Link></li>
-              <li><Link href="/registration">Registration</Link></li>
+              <li>{/^https?:/.test(registrationHref)
+                ? <a href={registrationHref} target="_blank" rel="noopener noreferrer">Registration</a>
+                : <Link href={registrationHref}>Registration</Link>}</li>
               <li><Link href="/#dates-title">Important dates</Link></li>
             </ul>
           </nav>
