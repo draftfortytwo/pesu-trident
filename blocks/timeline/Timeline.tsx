@@ -60,22 +60,34 @@ export default function Timeline({ id, props, globals }: BlockProps<typeof block
       tl.querySelectorAll<HTMLElement>('.tl-track, .tl-fill').forEach(l => { l.style.top = l.style.bottom = l.style.height = ''; });
       const r = 104, y0 = 14, y = (k: number) => y0 + k * 2 * r;
       const xL = r + 14, xR = Math.max(Math.round(W * .55), xL + 360);
-      // the path ends at the last milestone, not at the edge
-      const d = `M 0 ${y(0)} H ${W - r} A ${r} ${r} 0 0 1 ${W - r} ${y(1)} H ${r} A ${r} ${r} 0 0 0 ${r} ${y(2)} H ${xR}`;
+      // two stops per row, as many rows as the dates need; odd rows run right to left
+      const rows = Math.ceil(items.length / 2);
+      const stops: [number, number][] = items.map((_, i) => {
+        const row = Math.floor(i / 2), first = i % 2 === 0;
+        return [row, row % 2 === 0 ? (first ? xL : xR) : (first ? xR : xL)];
+      });
+      const arc = Math.PI * r;
+      const rowStart = (k: number) => (k === 0 ? 0 : (W - r) + (k - 1) * (W - 2 * r) + k * arc);
+      const along = (row: number, x: number) => rowStart(row) + (row % 2 === 0 ? x - (row === 0 ? 0 : r) : (W - r) - x);
+      // the path snakes down the rows and ends at the last date, not at the edge
+      let d = `M 0 ${y(0)}`;
+      for (let k = 0; k < rows - 1; k++) {
+        d += k % 2 === 0
+          ? ` H ${W - r} A ${r} ${r} 0 0 1 ${W - r} ${y(k + 1)}`
+          : ` H ${r} A ${r} ${r} 0 0 0 ${r} ${y(k + 1)}`;
+      }
+      const [lastRow, lastX] = stops[stops.length - 1];
+      d += ` H ${lastX}`;
       track.setAttribute('d', d);
       fill.setAttribute('d', d);
-      svg.setAttribute('height', String(y(2) + 20));
-      const arc = Math.PI * r, L1 = W - r, L2 = W - 2 * r, L3 = xR - r;
-      total = L1 + arc + L2 + arc + L3;
-      // two stops per row; the middle row runs right to left, so its first stop is on the right
-      const stops: [number, number][] = [[0, xL], [0, xR], [1, xR], [1, xL], [2, xL], [2, xR]];
+      svg.setAttribute('height', String(y(lastRow) + 20));
+      total = along(lastRow, lastX);
       fracs = stops.map(([row, x], i) => {
         items[i].style.left = x + 'px';
         items[i].style.top = y(row) + 'px';
-        const len = row === 0 ? x : row === 1 ? L1 + arc + (W - r - x) : L1 + arc + L2 + arc + (x - r);
-        return len / total;
+        return along(row, x) / total;
       });
-      tl.style.height = (y(2) + 150) + 'px';
+      tl.style.height = (y(lastRow) + 150) + 'px';
       fill.style.strokeDasharray = String(total);
     }
 
