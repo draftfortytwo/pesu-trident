@@ -21,7 +21,7 @@ export default function AuthorDates({ id, props, globals }: BlockProps<typeof bl
         </div>
         <ol className="date-strip" data-stagger>
           {items.map(m => (
-            <li key={m.date} className={m.key ? 'is-key' : undefined}>
+            <li key={m.date + m.title} className={m.key ? 'is-key' : undefined}>
               <time dateTime={m.date}>{m.label}</time>
               <span>{m.title}</span>
               <AddToCalendar align="right" date={m.date} title={m.title} details={m.text} />

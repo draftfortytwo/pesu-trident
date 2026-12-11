@@ -32,17 +32,29 @@
     "date": "2027-06-05",
     "label": "5 June 2027",
     "title": "Camera-ready and copyright",
-    "text": "Final manuscript checked with IEEE PDF eXpress, plus the IEEE copyright form. Registration also closes.",
+    "text": "Final manuscript checked with IEEE PDF eXpress, plus the IEEE copyright form.",
     "hero": "Camera-ready submission",
     "short": "5 Jun 2027"
   },
   {
+    "date": "2027-06-05",
+    "label": "5 June 2027",
+    "title": "Registration closes",
+    "text": "Last date to register for the conference."
+  },
+  {
     "date": "2027-07-05",
-    "label": "5-7 July 2027",
+    "label": "5 July 2027",
+    "title": "Workshop",
+    "text": "Workshop day at PES University, Bengaluru."
+  },
+  {
+    "date": "2027-07-06",
+    "label": "6-7 July 2027",
     "title": "The conference",
-    "text": "Three days in person at PES University, Bengaluru.",
+    "text": "Two days in person at PES University, Bengaluru.",
     "key": true,
     "hero": "Conference",
-    "short": "5-7 Jul 2027"
+    "short": "6-7 Jul 2027"
   }
 ]

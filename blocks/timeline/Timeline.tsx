@@ -126,7 +126,7 @@ export default function Timeline({ id, props, globals }: BlockProps<typeof block
             {milestones.map((m, i) => {
               const st = statuses[i];
               return (
-                <li key={m.date} className={`tl-item${m.key ? ' is-key' : ''}`}>
+                <li key={m.date + m.title} className={`tl-item${m.key ? ' is-key' : ''}`}>
                   <span className="tl-dot" aria-hidden="true" />
                   <div className={`tl-body${st?.kind === 'done' ? ' is-past' : ''}`}>
                     <div className="tl-meta">

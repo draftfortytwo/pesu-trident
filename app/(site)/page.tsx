@@ -8,9 +8,12 @@ export const metadata = pageMeta({ title: HOME_TITLE, description: HOME_DESCRIPT
 
 /** What search engines read about the conference: an academic event with dates, venue, organisers and the call for papers. */
 function eventJsonLd() {
+  // the event runs from the workshop day to the last conference day
   const conf = milestones.find(m => m.hero === 'Conference');
-  const start = conf?.date ?? '2027-07-05';
-  const end = new Date(new Date(start).getTime() + 2 * 86400000).toISOString().slice(0, 10);
+  const workshop = milestones.find(m => m.title === 'Workshop');
+  const confStart = conf?.date ?? '2027-07-06';
+  const start = workshop?.date ?? confStart;
+  const end = new Date(new Date(confStart).getTime() + 86400000).toISOString().slice(0, 10);
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
