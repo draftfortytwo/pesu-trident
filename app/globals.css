@@ -1111,7 +1111,7 @@ img.brand-logo{display:block;width:auto}
 /* submission: CMT button locked until the checklist is done, with a tooltip */
 .sub-lock{position:relative;display:block}
 .sub-lock .btn.is-disabled{cursor:not-allowed}
-.sub-lock-tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,4px);width:max-content;max-width:min(360px,80vw);padding:10px 14px;border-radius:8px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:500;line-height:1.4;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;z-index:5}
+.sub-lock-tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,4px);width:max-content;max-width:min(420px,88vw);padding:10px 14px;border-radius:8px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:500;line-height:1.4;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;z-index:5}
 .sub-lock-tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--navy)}
 .sub-lock:hover .sub-lock-tip,.sub-lock:focus-within .sub-lock-tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
