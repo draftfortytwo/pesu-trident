@@ -59,7 +59,8 @@
             "id": "authors",
             "text": "Every author ready to be listed in CMT, in the final order"
           }
-        ]
+        ],
+        "note": "Papers that don't follow these requirements may be rejected."
       }
     },
     {

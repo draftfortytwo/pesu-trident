@@ -1302,6 +1302,14 @@
             "x-kind": "list",
             "x-item-label": "text",
             "title": "Items"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "x-kind": "text",
+            "title": "Warning note",
+            "description": "Small note in the bottom-left corner of the checklist box"
           }
         },
         "required": [
@@ -4932,6 +4940,14 @@
                       "x-kind": "list",
                       "x-item-label": "text",
                       "title": "Items"
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "x-kind": "text",
+                      "title": "Warning note",
+                      "description": "Small note in the bottom-left corner of the checklist box"
                     }
                   },
                   "required": [

@@ -11,5 +11,6 @@ export default defineBlock({
       id: f.text({ label: 'Short id', help: 'A few lowercase letters, unique in the list. Remembers ticks; don’t change it for an existing item.', max: 20 }),
       text: f.text({ label: 'Item' }),
     }), { label: 'Items', itemLabel: 'text', min: 1 }),
+    note: f.text({ label: 'Warning note', help: 'Small note in the bottom-left corner of the checklist box', max: 160 }).optional(),
   }),
 });

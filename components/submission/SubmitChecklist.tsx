@@ -1,21 +1,27 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-
-const KEY = 'trident-submission-checklist';
+import { CHECKLIST_KEY as KEY, announceChecklist } from '@/lib/checklist';
 const R = 52;
 const C = 2 * Math.PI * R;
 
 /** Pre-submission checklist. Ticks are remembered in this browser only. */
-export default function SubmitChecklist({ items }: { items: { id: string; text: string }[] }) {
+export default function SubmitChecklist({ items, note }: { items: { id: string; text: string }[]; note?: string }) {
   const [done, setDone] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
       if (Array.isArray(saved)) setDone(saved.filter((id: string) => items.some(i => i.id === id)));
     } catch { /* storage unavailable: start empty */ }
+    setLoaded(true);
   }, [items]);
+
+  // let the Submit button know how far along the checklist is
+  useEffect(() => {
+    if (loaded) announceChecklist({ done: done.length, total: items.length });
+  }, [done, items.length, loaded]);
 
   const save = (next: string[]) => {
     setDone(next);
@@ -57,6 +63,12 @@ export default function SubmitChecklist({ items }: { items: { id: string; text: 
           );
         })}
       </ul>
+      {note && (
+        <p className="checklist-note">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18.5 17h-17L10 2.5z" /><path d="M10 8v4M10 14.4v.1" /></svg>
+          <span>{note}</span>
+        </p>
+      )}
     </div>
   );
 }

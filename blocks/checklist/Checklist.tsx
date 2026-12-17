@@ -14,7 +14,7 @@ export default function Checklist({ id, props }: BlockProps<typeof block>) {
           </div>
           <p className="sec-intro" data-reveal>{props.intro}</p>
         </div>
-        <div data-reveal><SubmitChecklist items={props.items} /></div>
+        <div data-reveal><SubmitChecklist items={props.items} note={props.note} /></div>
       </div>
     </section>
   );
