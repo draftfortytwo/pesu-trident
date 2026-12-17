@@ -1119,8 +1119,8 @@ img.brand-logo{display:block;width:auto}
 .checklist{grid-template-rows:auto 1fr}
 .checklist-items{grid-column:2;grid-row:1 / span 2}
 .checklist-side{grid-column:1;grid-row:1}
-.checklist-note{grid-column:1;grid-row:2;align-self:end;display:flex;gap:10px;align-items:flex-start;margin:0;max-width:30ch;font-size:14px;font-weight:500;line-height:1.45;color:#2E3D5C}
-.checklist-note svg{flex:none;width:18px;height:18px;margin-top:1px}
+.checklist-note{grid-column:1;grid-row:2;align-self:end;display:flex;gap:10px;align-items:center;margin:0;max-width:30ch;font-size:14px;font-weight:500;line-height:1.45;color:#2E3D5C}
+.checklist-note svg{flex:none;width:18px;height:18px}
 .checklist-note path{fill:none;stroke:var(--orange);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:960px){
   .checklist{grid-template-rows:none}
