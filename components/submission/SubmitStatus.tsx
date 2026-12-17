@@ -56,7 +56,7 @@ export default function SubmitStatus({ conference, cmt }: { conference: Globals[
             Submit on Microsoft CMT
           </a>
           <span className="sub-lock-tip" id="sub-lock-tip" role="tooltip">
-            Tick every checklist item first{check ? ` (${check.done} of ${check.total} done)` : ''}
+            Please complete the checklist below before submitting.
           </span>
         </span>
       ) : (
